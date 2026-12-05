@@ -1,54 +1,16 @@
-.DS_Store
-*.log
+# Python
+.venv/
 __pycache__/
 *.pyc
 
-# Secrets — never commit real keys
-.env
-.env.*
-!.env.example
+# Generated locally; the viewer build (Vercel) reads the committed copies listed in TECHNICAL.md
+viewer/dist/
+reports/*
+!reports/report.json
 
-# Virtual environments (regenerable, huge)
-.venv/
-venv/
-market-sizing-sdk/
-modules/Module_4_Multi_Agent_Systems_Orchestration/advance-customer-support-agent-feature-A2A-MCP-ADK/handoff.md
+# Claude Code local state
+.claude/settings.local.json
 
-# Handoffs (local working notes)
-fde-past-assignments/handoff.md
-
-# Browser-driven screenshots / Playwright output
-.playwright-mcp/
-fde-widget-*.png
-
-# Node
-node_modules/
-
-# FDE Assignment 1 — generated / local artifacts (scaffold ships without these)
-*.db
-fde-past-assignments/Assignment_1_Live_Translate/eval/REPORT.md
-fde-past-assignments/Assignment_1_Live_Translate/eval/report.json
-fde-past-assignments/Assignment_1_Live_Translate/eval/_bench.json
-fde-past-assignments/Assignment_1_Live_Translate/benchmark/_bench.json
-fde-past-assignments/Assignment_1_Live_Translate/PRODUCT_EVAL.md
-fde-past-assignments/Assignment_1_Live_Translate/PRODUCT_EVAL.pdf
-fde-past-assignments/full-stack-developer-track.md
-
-# FDE decks — confidential, never in the public repo
-fde-decks/
-
-# Current cohort working folder — local only
-modules/2026-03/
-
-# Staff authoring notes: internal process, quotes student feedback, not student-facing
-AUTHORING.md
-
-# Module 3 staging copy — promoted into the canonical notebooks, kept locally only
-modules/Module_3_Production_Agentic_RAG_AI_Systems/updated-code/
-
-# Module 3 notebook run artifacts
-modules/Module_3_Production_Agentic_RAG_AI_Systems/cache.json
-modules/Module_3_Production_Agentic_RAG_AI_Systems/rag_cache.json
-modules/Module_3_Production_Agentic_RAG_AI_Systems/**/qdrant_data/.lock
-
-.github/scripts/node_modules/
+# OS
+.DS_Store
+Thumbs.db
