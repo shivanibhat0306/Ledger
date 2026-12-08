@@ -1,0 +1,79 @@
+I've written `outputs/rules.json` and it passes the quote verifier. Every one of the 141 numbered clauses and all 20 appendix units appears exactly once, either as a rule or as an exclusion.
+
+**1. Verifier's last line**
+```
+ALL CHECKS PASSED (75 rules, 86 excluded, 0 warning(s))
+```
+
+**2. Counts**
+- **75 rules:** 40 required-action, 21 approver, 13 threshold and 1 anti-avoidance (6.16).
+- **86 excluded**, each with a reason.
+- **4 thresholds left blank for you:** `threshold_goods_services`, `threshold_works_concession`, `threshold_light_touch` and `threshold_relevant`. Each stays empty until you supply a value and its source.
+
+**3. Rule table** (">" means above, not including the value; "≥" includes it; "T:" means one of the blank thresholds above)
+
+| id | clause | type | band | approver |
+|---|---|---|---|---|
+| CPR-01 | 3.5 | threshold | > T:goods_services | — |
+| CPR-02 | 4.1 | approver | — | Council and Executive and Executive Decision Maker and Council Committee or Sub-Committee |
+| CPR-03 | 4.2 | required-action | — | — |
+| CPR-04 | 4.3 | approver | > 500000 | Council |
+| CPR-05 | 4.4 | approver | — | approval in accordance with Appendix A |
+| CPR-06 | 5.1.1 | threshold | > 500 | — |
+| CPR-07 | 5.2 | threshold | > 5000 | — |
+| CPR-08 | 5.2.1 | required-action | — | — |
+| CPR-09 | 5.3 | required-action | — | Service areas |
+| CPR-10 | 6.4 | required-action | — | — |
+| CPR-11 | 6.10 | threshold | > T:relevant | — |
+| CPR-12 | 6.14 | approver | — | Service Lead for Procurement and Commissioning |
+| CPR-13 | 6.16 | anti-avoidance | — | — |
+| CPR-14 | 6.19 | threshold | > T:relevant | — |
+| CPR-15–19 | 6.20, 6.21, 6.22, 6.24, 6.25 | required-action | — | —, Monitoring Officer, Procurement Officer, —, — |
+| CPR-20 | 6.26 | required-action | — | relevant Service Director |
+| CPR-21 | 7.2 | threshold | ≥ 25000 | relevant Executive Director and/or the Chief Executive |
+| CPR-22 | 7.3 | approver | — | Monitoring Officer and S.151 Officer |
+| CPR-23 | 7.4.1 | approver | ≤ T:relevant | S.151 Officer |
+| CPR-24 | 7.4.2 | approver | > T:relevant to ≤ 500000 | S.151 Officer and Monitoring Officer and appropriate Executive Director and relevant board |
+| CPR-25 | 7.4.3 | approver | > 500000 | S.151 Officer and Monitoring Officer and Executive and relevant board and Corporate Board |
+| CPR-26–29 | 7.5.1, 7.5.2, 7.5.3, 7.5.4 | required-action, required-action, approver, required-action | — | —, relevant Service Director / Head of Service…, S.151 Officer, — |
+| CPR-30 | 8.2 | required-action | — | — |
+| CPR-31 | 9.1 | threshold | > T:relevant | relevant Service Director |
+| CPR-32–33 | 9.2, 9.3 | required-action | — | —, relevant Service Director |
+| CPR-34–37 | 10.2–10.5 | required-action | — | Monitoring Officer, Legal Services, relevant Service Director, — |
+| CPR-38 | 10.6 | approver | — | relevant Service Director and Monitoring Officer |
+| CPR-39–47 | 10.7.1–10.7.9 | required-action | — | Service Directors on 10.7.7 only |
+| CPR-48 | 11.1 | approver | — | Monitoring Officer and S.151 Officer |
+| CPR-49–52 | 11.3, 11.4.1, 11.4.2, 11.4.3 | required-action; 11.4.2 is approver | — | Legal Services, relevant Service Director, Service Director for Finance and Property, relevant Service Director |
+| CPR-53–56 | 11.5.1–11.5.4 | required-action | — | Service Director and Service Director for Finance and Property |
+| CPR-57 | 11.9 | required-action | — | — |
+| CPR-58 | 11.11 | threshold | > T:relevant | — |
+| CPR-59 | 11.13 | required-action | — | Monitoring Officer |
+| CPR-60–63 | App A rows 1–4 | approver | ≤ T:rel; > T:rel to < 500000; > 500000 to < 2500000; ≥ 2500000 | Relevant Service Director; + relevant board; + Portfolio Holder + board; Executive |
+| CPR-64–68 | App B rows A, B1, B2, C, D | threshold | > 1000 to < 25000; ≥ 25000 to < T:gs; ≥ 25000 to < 500000; > 500000 to < T:rel; > T:rel | — |
+| CPR-69–75 | App C rows A–F, closing note | approver, except rows B and F (required-action) | closing note > T:relevant | Monitoring Officer and relevant board; —; MO and relevant board; S151 Officer; MO and S151 Officer and relevant board; Service Directors; relevant board |
+
+**4. Notes recorded in the file** (none of these is resolved)
+- **Blank part numbers:** page 1 is headed "Part []", and App A row 3 refers to "Parts [] (Call-In) and [] (Forward Plan)" with the numbers missing.
+- **Exactly £500,000 falls in no band:** App A rows 2 and 3 skip it, and so do App B rows B2 and C. Clause 4.3 ("over £500,000") also leaves it out.
+- **Same bound, different wording:** 7.2 says "more than £24,999.99" while App B says "£25,000 or more".
+- **App A row 4:** the row label says "£2.5million or more" but the cell says "in excess of".
+- **App C row E:** the row is about variations, but its approval cell refers to an "extension report". Its two bands also leave a value exactly at the Threshold uncovered.
+- **App C row C:** the circumstance text is garbled. The approval cell is clear, so the row is kept.
+- **Clause numbers drift in the plain text in section 5.** The layout text confirms which number goes with which sentence.
+- **Advertising wording differs:** App B rows C and D say an advert "should" be placed, where rows B1 and B2 say a notice "must" be published.
+- **VAT:** App B values exclude VAT, but 6.15 includes VAT in Total Contract Value.
+- **11.5.3** is grammatically incomplete.
+
+**5. Three quotes to check against the PDF**
+- **Appendix row, App B row B1, page 12:** "Invitations to quote must be sent via the Procurement Portal to at least three appropriate sources, including at least one SME* or VCSE* organisation and one local supplier ****(where appropriate and possible**)."
+- **Clause with a £ bound, 4.3, page 3:** "Any contract award with a value over £500,000 is a Key Decision of the Council."
+- **Approver rule, 7.4.1, page 6:** "for all contracts up to the Threshold, the S.151 Officer must approve the exception;"
+
+**6. Calls for you to rule on**
+- **Already ruled:** 6.11 is the only `ambiguous:` exclusion, and it is the one you already ruled on.
+- **Judgement calls you may want to look at:**
+  - **8.2** is kept as a rule. It permits ("may") using a Purchasing Scheme only "provided that" advice has been sought, and that condition can be checked.
+  - **3.5 and 9.1** are typed `threshold` because a money band decides whether the act is required, the same way 6.19 and 11.11 work.
+  - **11.5.3** ("construction contracts") is scoped `all`, with the restriction written into its `condition`.
+
+The scratch folder `outputs/.cpr/` is deleted, so `outputs/` now holds only `rules.json` and `.gitkeep`.

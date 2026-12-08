@@ -1,0 +1,94 @@
+I've written `outputs/rules.json` and the verifier passes it.
+
+## 1. Verifier result
+```
+ALL CHECKS PASSED (74 rules, 87 excluded, 0 warning(s))
+```
+I also checked coverage: every numbered clause and every appendix row appears exactly once across `rules` and `excluded`, with none missing or doubled.
+
+## 2. Counts
+- **Rules (74):** required-action 40, approver 21, threshold 12, anti-avoidance 1
+- **Excluded:** 87
+- **Thresholds you need to supply (all set to `null` for now):** `threshold_goods_services`, `threshold_works_concession`, `threshold_light_touch`, `threshold_relevant`
+
+## 3. Rule table
+`ref:` means the bound is a statutory threshold you haven't supplied yet.
+
+| rule_id | clause | type | low–high | approver |
+|---|---|---|---|---|
+| CPR-01 | 3.5 | threshold | ref:goods_services – | — |
+| CPR-02 | 4.1 | required-action | — | — |
+| CPR-03 | 4.2 | required-action | — | — |
+| CPR-04 | 4.3 | approver | 500000 – | Council |
+| CPR-05 | 4.4 | approver | — | approval in accordance with Appendix A |
+| CPR-06 | 5.1.1 | threshold | 500 – | — |
+| CPR-07 | 5.2 | threshold | 5000 – | — |
+| CPR-08 | 5.2.1 | required-action | — | — |
+| CPR-09 | 5.3 | required-action | — | Service areas |
+| CPR-10 | 6.4 | required-action | — | — |
+| CPR-11 | 6.10 | threshold | ref:relevant – | — |
+| CPR-12 | 6.14 | approver | — | Service Lead for Procurement and Commissioning |
+| CPR-13 | 6.16 | anti-avoidance | — | — |
+| CPR-14 | 6.19 | threshold | ref:relevant – | — |
+| CPR-15–19 | 6.20, 6.21, 6.22, 6.24, 6.25 | req/approver | — | 6.21 Monitoring Officer; 6.22 Procurement Officer |
+| CPR-20 | 6.26 | required-action | — | relevant Service Director |
+| CPR-21 | 7.3 | approver | — | Monitoring Officer and/or S.151 Officer |
+| CPR-22 | 7.4.1 | approver | – ref:relevant | S.151 Officer |
+| CPR-23 | 7.4.2 | approver | ref:relevant – 500000 | S.151 Officer and relevant board |
+| CPR-24 | 7.4.3 | approver | 500000 – | Executive and relevant board and Corporate Board |
+| CPR-25–28 | 7.5.1–7.5.4 | req / approver (7.5.3) | — | 7.5.3 S.151 Officer |
+| CPR-29 | 8.2 | required-action | — | — |
+| CPR-30 | 9.1 | threshold | ref:relevant – | relevant Service Director |
+| CPR-31–32 | 9.2, 9.3 | required-action | — | 9.3 relevant Service Director |
+| CPR-33–37 | 10.2–10.6 | req / approver (10.6) | — | Monitoring Officer, Legal Services, relevant Service Director |
+| CPR-38–46 | 10.7.1–10.7.9 | required-action | — | 10.7.7 Service Directors |
+| CPR-47 | 11.1 | approver | — | Monitoring Officer and S.151 Officer |
+| CPR-48 | 11.3 | required-action | — | Legal Services |
+| CPR-49–51 | 11.4.1–11.4.3 | req / approver (11.4.2) | — | relevant Service Director; Service Director for Finance and Property |
+| CPR-52–55 | 11.5.1–11.5.4 | required-action | — | Service Director (11.5.3: Service Director for Finance and Property) |
+| CPR-56 | 11.9 | required-action | — | — |
+| CPR-57 | 11.11 | threshold | ref:relevant – | — |
+| CPR-58 | 11.13 | required-action | — | Monitoring Officer |
+| CPR-59 | App A row 1 | approver | – ref:relevant | Relevant Service Director |
+| CPR-60 | App A row 2 | approver | ref:relevant – 500000 | Relevant Service Director and relevant board |
+| CPR-61 | App A row 3 | approver | 500000 – 2500000 | relevant Service Director and relevant Portfolio Holder and relevant board |
+| CPR-62 | App A row 4 | approver | 2500000 – | Executive |
+| CPR-63 | App B row A | threshold | 1000 – 25000 | — |
+| CPR-64 | App B row B1 | threshold | 25000 – ref:goods_services | — |
+| CPR-65 | App B row B2 | threshold | 25000 – 500000 | — |
+| CPR-66 | App B row C | threshold | 500000 – ref:relevant | — |
+| CPR-67 | App B row D | threshold | ref:relevant – | — |
+| CPR-68 | App C row A | approver | — | Monitoring Officer and relevant board |
+| CPR-69 | App C row B | required-action | — | — |
+| CPR-70 | App C row C | approver | — | Monitoring Officer and relevant board |
+| CPR-71 | App C row D | approver | — | S151 Officer |
+| CPR-72 | App C row E | approver | — | Monitoring Officer and S151 Officer and relevant board |
+| CPR-73 | App C row F | required-action | — | Service Directors |
+| CPR-74 | App C closing note | approver | ref:relevant – | relevant board |
+
+## 4. Notes recorded in the file
+- **Blank references:** the page 1 header reads "Part []", and App A row 3 cites "Parts [] (CallIn) and [] (Forward Plan)" with the numbers missing.
+- **Exactly £500,000 falls between bands** in App A rows 2/3 and App B rows B2/C. Clause 4.3 also covers only awards "over £500,000". Clauses 7.4.2/7.4.3 do cover that value.
+- **7.2 and Appendix B word the same bound differently:** 7.2 says "more than £24,999.99", App B says "£25,000 or more". Both are recorded as 25000, inclusive.
+- **App A row 4 is internally inconsistent:** the band label says "£2.5million or more" but the cell says "in excess of £2.5million". I recorded the label (inclusive).
+- **App C row E** is about a *variation* but asks for an "extension report". A value exactly at the Threshold is also left uncovered.
+- **App C row C's circumstance text is garbled.** Its approval cell is clear, so that cell is the quote.
+- **App B row C** covers works, concession and light touch contracts, which have different thresholds, so its upper bound is `threshold_relevant`.
+- **App B rows C/D say an advert "should" be placed;** rows B1/B2 say a notice "must" be published.
+- **In the plain text, clause numbers drift away from their text** (around 5.1.1/5.2.1, and lone section numbers between clauses).
+- **11.3/11.4.x depend on 11.2**, which is excluded as discretionary. Its £500,000 appears only in their `condition` text.
+
+## 5. Three quotes to check against the PDF
+1. **App B row B1, page 12:** "Invitations to quote must be sent via the Procurement Portal to at least three appropriate sources, including at least one SME* or VCSE* organisation and one local supplier ****(where appropriate and possible**)."
+2. **5.1.1 (a £ bound), page 3:** "Under the Local Government Transparency Code 2015, councils must publish: Expenditure exceeding £500, including payments to suppliers and contractors."
+3. **7.4.1 (an approver rule), page 6:** "for all contracts up to the Threshold, the S.151 Officer must approve the exception;"
+
+## 6. For you to rule on
+- **One `ambiguous:` exclusion:** 6.11 ("potential cross border interest" is undefined). You already ruled on this one, so there's nothing new.
+- **Two places where the skill gave no direct answer:**
+  - **8.2:** I kept it as a rule, because using a Purchasing Scheme is conditional on advice having been sought, and that advice can be checked.
+  - **3.5:** I kept it as a threshold rule (social value consideration above the Goods & Services Threshold).
+
+  If you'd rather exclude either one, tell me and I'll re-run.
+
+The scratch folder `outputs/.cpr/` is deleted, so `outputs/` now holds only `rules.json` and `.gitkeep`.
