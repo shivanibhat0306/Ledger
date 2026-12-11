@@ -1,0 +1,303 @@
+{
+  "generated_at": "2026-12-10",
+  "scale": {
+    "source": "council",
+    "register_threshold_note": "Recommended in scope when the matrix score is 8 or more, the council's band whose response is 'Seek assurance that identified controls are effective'. The council's documents disagree on the Corporate Risk Register trigger (score 9 in Figure 4, the 15–25 band in Table 4; see D-03); this register marks both."
+  },
+  "risks": [
+    {
+      "id": "R-1",
+      "title": "Quotes and tenders at the thresholds",
+      "theme": "Payments clustering just below a quote or tender threshold",
+      "statement": "Payments cluster just below the council's quote and tender thresholds, which may indicate that the required quotes or tenders are not always being sought; much of the cluster is care and education placement spend, which the rules treat separately.",
+      "likelihood": {
+        "score": 3,
+        "justification": "The threshold clustering test flagged {{$.tests.threshold_clustering.rows_flagged}} payments in the bands just below the thresholds [metric:$.tests.threshold_clustering.rows_flagged], but the flagged population includes {{$.tests.threshold_clustering.by_threshold.T5000.tag_split.care_or_education_placement.rows}} placement payments below the tender-publication threshold [metric:$.tests.threshold_clustering.by_threshold.T5000.tag_split.care_or_education_placement.rows] that the placements exemption covers [rule:CPR-74], so the result is qualified (3) against the quote rules [rule:CPR-64] [rule:CPR-65]; no adverse audit on this theme, as Contract Letting gave Reasonable Assurance [history:AUD-01]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "Quotes or tenders not sought where the rules require them [rule:CPR-64] [rule:CPR-65] [rule:CPR-07] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field because the strategy's tables disagree on Medium's number [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.threshold_clustering.rows_flagged", "label": "payments flagged just below a threshold"},
+        {"cite": "metric:$.tests.threshold_clustering.by_threshold.T1000.below_count", "label": "payments just below the one-quote threshold"},
+        {"cite": "metric:$.tests.threshold_clustering.by_threshold.T5000.below_count", "label": "payments just below the tender-publication threshold"},
+        {"cite": "metric:$.tests.threshold_clustering.by_threshold.T25000.below_count", "label": "payments just below the three-quote threshold"},
+        {"cite": "metric:$.tests.threshold_clustering.by_threshold.T5000.tag_split.care_or_education_placement.rows", "label": "placement payments in the band below the tender-publication threshold"},
+        {"cite": "rule:CPR-64", "label": "one quote in the lowest band"},
+        {"cite": "rule:CPR-65", "label": "three quotes via the Procurement Portal"},
+        {"cite": "rule:CPR-07", "label": "publish invitations to tender"},
+        {"cite": "rule:CPR-74", "label": "placements exemption"},
+        {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"},
+        {"cite": "history:D-01"}
+      ],
+      "proposed_focus": "Test whether quotes or tenders were obtained and recorded, as the band requires, for a sample of non-placement payments just below each threshold.",
+      "sample_source": "outputs/analytics-full/threshold-clustering.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-2",
+      "title": "Splitting to avoid a threshold",
+      "theme": "Series of payments to one supplier that together reach a threshold none reaches alone",
+      "statement": "General procurement payments to the same supplier fall within short windows where each payment is below a threshold but together they reach it, which may indicate a requirement being split into smaller purchases; the pattern is a prompt to check whether the purchases were one requirement.",
+      "likelihood": {
+        "score": 4,
+        "justification": "The split purchases test found {{$.tests.split_purchases.headline_general_procurement_windows}} general procurement windows [metric:$.tests.split_purchases.headline_general_procurement_windows], {{$.tests.split_purchases.by_threshold.T25000.general_procurement.windows}} of them at the three-quote threshold [metric:$.tests.split_purchases.by_threshold.T25000.general_procurement.windows], with placements counted separately and no caveat on the block, so the pattern the anti-avoidance rule addresses [rule:CPR-13] scores 4 with no adverse audit on the theme [history:AUD-01]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "A split requirement that escapes the quote, tender or approval rules [rule:CPR-13] [rule:CPR-65] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.split_purchases.headline_general_procurement_windows", "label": "general procurement windows, all tested thresholds"},
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T1000.general_procurement.windows", "label": "general procurement windows at the one-quote threshold"},
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T5000.general_procurement.windows", "label": "general procurement windows at the tender-publication threshold"},
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T25000.general_procurement.windows", "label": "general procurement windows at the three-quote threshold"},
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows", "label": "general procurement windows at the Key Decision threshold"},
+        {"cite": "rule:CPR-13", "label": "no artificial splitting"},
+        {"cite": "rule:CPR-65", "label": "three quotes via the Procurement Portal"},
+        {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"}
+      ],
+      "proposed_focus": "For a sample of general procurement windows, test whether the payments were one requirement and, if so, whether the procurement route for the combined value was followed.",
+      "sample_source": "outputs/analytics-full/split-purchases-windows.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-3",
+      "title": "High-value suppliers without evidence of a compliant award",
+      "theme": "Suppliers paid above the publication threshold with no matching contract notice",
+      "statement": "Many suppliers paid above the contract-notice publication threshold have no exactly matching notice in the published contracts data, which is a prompt to check the council's own contract register and award records, never evidence of off-contract spend.",
+      "likelihood": {
+        "score": 3,
+        "justification": "The off-contract test found {{$.tests.off_contract.no_exact_match}} of {{$.tests.off_contract.suppliers_tested}} suppliers without an exact notice match [metric:$.tests.off_contract.no_exact_match], but the block carries the caveat \"{{$.tests.off_contract.caveat}}\" [metric:$.tests.off_contract.caveat], so the result is qualified (3) against the publication rules [rule:CPR-65] [rule:CPR-66]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "A contract awarded without the required quotes and published notice [rule:CPR-65] [rule:CPR-66] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.off_contract.suppliers_tested", "label": "suppliers tested at or above the publication threshold"},
+        {"cite": "metric:$.tests.off_contract.no_exact_match", "label": "suppliers with no exact notice match"},
+        {"cite": "metric:$.tests.off_contract.near_candidates", "label": "near-match candidates for manual checking"},
+        {"cite": "metric:$.tests.off_contract.caveat", "label": "the test's caveat"},
+        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.general_procurement.suppliers", "label": "context: high-value suppliers whose spend is mainly general procurement"},
+        {"cite": "metric:$.contracts.coverage_note", "label": "coverage of the contracts data"},
+        {"cite": "rule:CPR-65", "label": "goods and services: quotes and contract notice"},
+        {"cite": "rule:CPR-66", "label": "works, concession and light touch: quotes and contract notice"},
+        {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"}
+      ],
+      "proposed_focus": "For a sample of suppliers with no matching notice, check the council's contract register and award file for evidence of the required quotes, award decision and published notice.",
+      "sample_source": "outputs/analytics-full/off-contract.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-4",
+      "title": "Spend on contracts past their expiry",
+      "theme": "Payments to suppliers whose only matched notices ended before the period",
+      "statement": "Some suppliers were paid in the period although every contract notice matched to them had ended before it, which is a prompt to check whether an extension was approved and recorded.",
+      "likelihood": {
+        "score": 3,
+        "justification": "The expired-notice test found {{$.tests.expired_notice_spend.suppliers}} suppliers paid after every matched notice had ended [metric:$.tests.expired_notice_spend.suppliers], but the block carries a caveat that an extension may exist that the published data does not show [metric:$.tests.expired_notice_spend.caveat], so the result is qualified (3) against the extension approval rule [rule:CPR-72]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "Continuing a contract past its term without the extension approval the rules require [rule:CPR-72] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.expired_notice_spend.suppliers", "label": "suppliers paid after every matched notice ended"},
+        {"cite": "metric:$.tests.expired_notice_spend.total_gbp", "label": "spend with those suppliers in the period"},
+        {"cite": "metric:$.tests.expired_notice_spend.caveat", "label": "the test's caveat"},
+        {"cite": "rule:CPR-72", "label": "extension approved by the S151 Officer"},
+        {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"}
+      ],
+      "proposed_focus": "For each flagged supplier, test whether an extension or new award was approved by the S151 Officer and recorded before the payments were made.",
+      "sample_source": "outputs/analytics-full/expired-notice-spend.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-5",
+      "title": "Spend over the awarded value",
+      "theme": "Spend running ahead of the contract's award rate",
+      "statement": "For some suppliers matched to a single live contract, the estimated spend rate is well above the contract's average award rate, which may indicate a variation or extension that needs approval; it is a prompt to check the contract file.",
+      "likelihood": {
+        "score": 3,
+        "justification": "The spend-versus-award test flagged {{$.tests.spend_vs_award.flagged}} of {{$.tests.spend_vs_award.suppliers_compared}} suppliers compared [metric:$.tests.spend_vs_award.flagged], but the block carries the caveat that a variation, extension or uneven profile can explain the ratio [metric:$.tests.spend_vs_award.caveat], so the result is qualified (3) against the variation approval rule [rule:CPR-73]."
+      },
+      "impact": {
+        "score": 4,
+        "column": "financial",
+        "justification": "The flagged suppliers' spend in the period, {{$.tests.spend_vs_award.flagged_total_gbp}} [metric:$.tests.spend_vs_award.flagged_total_gbp], falls in the council's Major financial band [history:scoring_method], the consequence being payments beyond the approved contract value [rule:CPR-73]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.spend_vs_award.suppliers_compared", "label": "suppliers compared with a single live notice"},
+        {"cite": "metric:$.tests.spend_vs_award.flagged", "label": "suppliers whose spend rate exceeds the flag ratio"},
+        {"cite": "metric:$.tests.spend_vs_award.flagged_total_gbp", "label": "spend with flagged suppliers in the period"},
+        {"cite": "metric:$.tests.spend_vs_award.caveat", "label": "the test's caveat"},
+        {"cite": "rule:CPR-73", "label": "variation of scope approval"},
+        {"cite": "history:scoring_method", "label": "council impact scale, financial column"}
+      ],
+      "proposed_focus": "For each flagged supplier, compare cumulative payments with the awarded value and test whether any variation or extension was approved before the spend exceeded it.",
+      "sample_source": "outputs/analytics-full/spend-vs-award.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-6",
+      "title": "Duplicate payments",
+      "theme": "Payments of the same amount to the same supplier close together",
+      "statement": "Groups of payments of the same amount to the same supplier occur in the same payment run or within days of each other, which may indicate duplicate payments; many groups are placement payments, where repeated identical amounts can be regular charges, so each group is a prompt to check the invoices.",
+      "likelihood": {
+        "score": 4,
+        "justification": "The duplicates test found {{$.tests.duplicates.same_timestamp.groups}} same-run groups [metric:$.tests.duplicates.same_timestamp.groups] and {{$.tests.duplicates.different_time.groups}} near-date groups [metric:$.tests.duplicates.different_time.groups] with no caveat and no exemption on the block, so it scores 4; the test lists no rule, and the payment control was last audited as Accounts Payable with Reasonable Assurance, which is not adverse [history:AUD-15]."
+      },
+      "impact": {
+        "score": 5,
+        "column": "financial",
+        "justification": "The potential excess in same-run groups, {{$.tests.duplicates.same_timestamp.potential_excess_gbp}} [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp], falls in the council's Critical financial band [history:scoring_method], the consequence being money paid out twice."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.duplicates.same_timestamp.groups", "label": "same-run groups"},
+        {"cite": "metric:$.tests.duplicates.same_timestamp.potential_excess_gbp", "label": "potential excess, same-run groups"},
+        {"cite": "metric:$.tests.duplicates.same_timestamp.placement_groups", "label": "same-run groups that are placement payments"},
+        {"cite": "metric:$.tests.duplicates.same_timestamp.general_procurement_groups", "label": "same-run groups that are general procurement"},
+        {"cite": "metric:$.tests.duplicates.different_time.groups", "label": "near-date groups"},
+        {"cite": "metric:$.tests.duplicates.different_time.potential_excess_gbp", "label": "potential excess, near-date groups"},
+        {"cite": "history:AUD-15", "label": "Accounts Payable, Reasonable Assurance"},
+        {"cite": "history:AUD-03", "label": "Bank Reconciliation, Substantial Assurance"},
+        {"cite": "history:scoring_method", "label": "council impact scale, financial column"}
+      ],
+      "proposed_focus": "For a sample of groups, split between general procurement and placements, match each payment to a distinct valid invoice and test the duplicate-payment controls in accounts payable.",
+      "sample_source": "outputs/analytics-full/duplicates-groups.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-7",
+      "title": "Care and education placements and their exemption",
+      "theme": "Placement spend under the Appendix C exemption",
+      "statement": "A large share of spend is care and education placements, which the rules exempt from competition on condition that the reasons for the choice of provider are recorded and that higher-value arrangements go to the relevant board; the payment data cannot show whether those conditions were met.",
+      "likelihood": {
+        "score": 3,
+        "justification": "Placement payments form {{$.tests.split_purchases.by_threshold.T25000.placements.windows}} windows reaching the three-quote threshold [metric:$.tests.split_purchases.by_threshold.T25000.placements.windows] and {{$.tests.threshold_clustering.by_threshold.T25000.tag_split.care_or_education_placement.rows}} payments just below it [metric:$.tests.threshold_clustering.by_threshold.T25000.tag_split.care_or_education_placement.rows], scored as qualified (3) because the placements exemption permits this spend outside competition [rule:CPR-74]; the related care purchasing audit gave Reasonable Assurance, which is not adverse [history:AUD-18]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "An exemption applied without the recorded reasons or board approval the rules require [rule:CPR-74] [rule:CPR-75] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T25000.placements.windows", "label": "placement windows at the three-quote threshold"},
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T25000.placements.gbp", "label": "placement spend in those windows"},
+        {"cite": "metric:$.tests.threshold_clustering.by_threshold.T25000.tag_split.care_or_education_placement.rows", "label": "placement payments just below the three-quote threshold"},
+        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.care_or_education_placement.suppliers", "label": "high-value suppliers whose spend is mainly placements"},
+        {"cite": "rule:CPR-74", "label": "placements: reasons recorded on case notes"},
+        {"cite": "rule:CPR-75", "label": "exemption above the Threshold: relevant board approval"},
+        {"cite": "history:AUD-18", "label": "Purchase of Residential and Nursing Care Provision, Reasonable Assurance"},
+        {"cite": "history:RT-02", "label": "council risk theme: high demand for social care"}
+      ],
+      "proposed_focus": "For a sample of placement payments, test whether the reasons for the choice of provider are recorded on the case notes and whether higher-value arrangements were approved by the relevant board.",
+      "sample_source": "outputs/analytics-full/split-purchases-windows.csv",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-8",
+      "title": "Waivers and exceptions",
+      "theme": "Waivers of competition and exceptions to the rules",
+      "statement": "The payment data cannot show whether competition was waived or an exception applied, nor whether each waiver was approved in advance, documented and reported; this risk rests on the waiver and exception rules [rule:CPR-21] [rule:CPR-22] [rule:CPR-28].",
+      "likelihood": {
+        "score": 2,
+        "justification": "No test in the analytics can see a waiver, so this rule-only risk scores 2 on the waiver rules [rule:CPR-21] [rule:CPR-22] [rule:CPR-26]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "A waiver granted without the advance approval and record the rules require [rule:CPR-22] [rule:CPR-28] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "rule:CPR-21", "label": "waiver of competition only in the listed circumstances"},
+        {"cite": "rule:CPR-22", "label": "waiver in advance, by the Monitoring Officer and/or S.151 Officer"},
+        {"cite": "rule:CPR-26", "label": "every waiver fully documented"},
+        {"cite": "rule:CPR-27", "label": "written exception report to the relevant board"},
+        {"cite": "rule:CPR-28", "label": "S.151 Officer approval of every waiver"}
+      ],
+      "proposed_focus": "Obtain the waiver and exception log and test a sample for advance approval, documented reasons and reporting to the relevant board.",
+      "recommend_in_scope": false
+    },
+    {
+      "id": "R-9",
+      "title": "Key Decision and delegated-authority approvals at the higher bands",
+      "theme": "Approval of high-value awards at the right level",
+      "statement": "The payment data cannot show whether higher-value contracts were awarded as Key Decisions or by the Executive as the rules require; this risk rests on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].",
+      "likelihood": {
+        "score": 2,
+        "justification": "No test in the analytics can see the approval route of an award, so this rule-only risk scores 2 on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63]."
+      },
+      "impact": {
+        "score": 4,
+        "column": "compliance",
+        "justification": "A high-value award made without the Key Decision or Executive approval the rules require [rule:CPR-04] [rule:CPR-63] fits the council's Major compliance descriptor, a high possibility of legal challenge or regulatory intervention [history:scoring_method]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "rule:CPR-04", "label": "award as a Key Decision above the Key Decision threshold"},
+        {"cite": "rule:CPR-05", "label": "approval under Appendix A where delegation is lacking"},
+        {"cite": "rule:CPR-62", "label": "Key Decision band"},
+        {"cite": "rule:CPR-63", "label": "Executive approval band"},
+        {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"}
+      ],
+      "proposed_focus": "For a sample of the highest-value contracts, test whether the award decision was taken at the level Appendix A requires and recorded as a Key Decision where required.",
+      "recommend_in_scope": true
+    },
+    {
+      "id": "R-10",
+      "title": "Grants",
+      "theme": "Grant payments and the award route behind them",
+      "statement": "Many recipients are paid mainly grants above the lowest quote threshold, and the payment data cannot show whether each grant followed an approved award route; this is a prompt to check grant decisions and agreements.",
+      "likelihood": {
+        "score": 3,
+        "justification": "The high-value supplier test counts {{$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers}} recipients paid mainly grants [metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers], a population rather than a flag of non-compliance, so the result is qualified (3) against the decision and quote rules [rule:CPR-02] [rule:CPR-64]."
+      },
+      "impact": {
+        "score": 3,
+        "column": "compliance",
+        "justification": "A grant paid without a decision of the council or an authorised decision maker [rule:CPR-02] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
+      },
+      "repeat_finding": {"applied": false, "history_id": null, "note": null},
+      "evidence": [
+        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers", "label": "recipients paid mainly grants"},
+        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.grant.total_gbp", "label": "spend with those recipients in the period"},
+        {"cite": "rule:CPR-02", "label": "every contract entered by an authorised decision"},
+        {"cite": "rule:CPR-64", "label": "one quote in the lowest band"},
+        {"cite": "history:RT-01", "label": "council risk theme: pressure on the council's finances"}
+      ],
+      "proposed_focus": "For a sample of grant recipients, test whether each grant rests on an approved decision, a grant agreement and the route the rules require.",
+      "sample_source": "outputs/analytics-full/high-value-suppliers.csv",
+      "recommend_in_scope": true
+    }
+  ],
+  "excluded": [],
+  "limitations": [
+    "Statutory thresholds are null: threshold_goods_services, threshold_works_concession, threshold_light_touch and threshold_relevant are not supplied in rules.json, so the tiers at the statutory Threshold were not tested in threshold clustering or split purchases. They stay null until the auditor supplies them with a source; rules that depend on them (for example CPR-11, CPR-14, CPR-31, CPR-58, CPR-60, CPR-61, CPR-67, CPR-68, CPR-75) are untested.",
+    "Skipped test: threshold_clustering at the statutory Threshold (null parameter).",
+    "Skipped test: split_purchases at the statutory Threshold (null parameter).",
+    "R-8 (waivers and exceptions) and R-9 (Key Decision and delegated-authority approvals) are rule-only: the payment data cannot show a waiver or an approval route, so likelihood is set at 2 by the rubric, not by evidence.",
+    "R-10 (grants) is scored 3 because the grant count is a population above the lowest quote threshold, not a test of award compliance; no rule in rules.json addresses grants directly (clause 1.6.2, which counts funding or a grant as a contract, was excluded as a definition).",
+    "R-6 (duplicate payments): most groups are placement payments, where identical repeated amounts can be regular charges; the financial impact uses the script's potential excess, which is an upper bound, not a confirmed loss.",
+    "The spend data covers {{$.population.months_covered}} months; annualised estimates are estimates and are never used for scoring.",
+    "Payments to suppliers published as 'Redacted' ({{$.population.excluded.redacted.rows}} rows) are excluded from every supplier-level test.",
+    "The contracts data is a Contracts Finder notice export, not the council's register: {{$.contracts.coverage_note}} A missing notice is a prompt to check, never evidence.",
+    "No repeat-finding uplift was applied: no audit on a procurement theme recorded an adverse opinion; the adverse opinions in history.json are on schools and on personal budgets (direct payments), which are not the same activity as any risk here.",
+    "The council's documents disagree on the Corporate Risk Register trigger (D-03), on Medium impact's number (D-01) and on overlapping financial bands (D-04); impact scores use the impact_scale score field, and the register marks both CRR readings.",
+    "History gaps: the corporate and strategic risk registers, the planned audits appendix, agreed-action status and audit scope detail are not available, so risks cannot be aligned to the council's own register or to open audit actions."
+  ]
+}
