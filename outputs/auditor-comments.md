@@ -1,8 +1,8 @@
 # Auditor comments: risk register gate
 
-Reviewer: 
-Date: 
-Register reviewed: `outputs/risk-register.md`, generated 2026-12-10
+Reviewer: Shivani Bhat
+Date: 2026-12-11
+Register reviewed: `outputs/risk-register.md`, generated 2026-12-11 (revision 1)
 
 ## How to fill this in
 
@@ -24,16 +24,16 @@ register as a revision.
 
 | ID | Risk | Now | Scope now | Decision | Comment |
 |---|---|---|---|---|---|
-| R-6 | Duplicate payments | 4 × 5 = 20 | in |  |  |
-| R-2 | Splitting to avoid a threshold | 4 × 3 = 12 | in |  |  |
-| R-5 | Spend over the awarded value | 3 × 4 = 12 | in |  |  |
-| R-1 | Quotes and tenders at the thresholds | 3 × 3 = 9 | in |  |  |
-| R-10 | Grants | 3 × 3 = 9 | in |  |  |
-| R-3 | High-value suppliers without evidence of a compliant award | 3 × 3 = 9 | in |  |  |
-| R-4 | Spend on contracts past their expiry | 3 × 3 = 9 | in |  |  |
-| R-7 | Care and education placements and their exemption | 3 × 3 = 9 | in |  |  |
-| R-9 | Key Decision and delegated-authority approvals at the higher bands | 2 × 4 = 8 | in |  |  |
-| R-8 | Waivers and exceptions | 2 × 3 = 6 | out |  |  |
+| R-2 | Splitting to avoid a threshold | 4 × 3 = 12 | in | approve |  |
+| R-5 | Spend over the awarded value | 3 × 4 = 12 | in | approve |  |
+| R-1 | Quotes and tenders at the thresholds | 3 × 3 = 9 | in | approve |  |
+| R-3 | High-value suppliers without evidence of a compliant award | 3 × 3 = 9 | in | approve |  |
+| R-4 | Spend on contracts past their expiry | 3 × 3 = 9 | in | approve |  |
+| R-6 | Duplicate payments | 3 × 3 = 9 | in | amend | update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice |
+| R-7 | Care and education placements and their exemption | 3 × 3 = 9 | in | approve |  |
+| R-9 | Key Decision and delegated-authority approvals at the higher bands | 2 × 4 = 8 | in | approve |  |
+| R-8 | Waivers and exceptions | 2 × 3 = 6 | out | approve |  |
+| R-10 | Grants | not rated now | excluded | reject | there are no rules for grants |
 
 ## Scope and general comments
 

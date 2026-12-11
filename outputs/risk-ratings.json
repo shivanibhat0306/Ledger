@@ -1,5 +1,9 @@
 {
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-11",
+  "revision": {
+    "number": 1,
+    "changed": {"R-6": "amended", "R-10": "rejected"}
+  },
   "scale": {
     "source": "council",
     "register_threshold_note": "Recommended in scope when the matrix score is 8 or more, the council's band whose response is 'Seek assurance that identified controls are effective'. The council's documents disagree on the Corporate Risk Register trigger (score 9 in Figure 4, the 15–25 band in Table 4; see D-03); this register marks both."
@@ -155,13 +159,13 @@
       "theme": "Payments of the same amount to the same supplier close together",
       "statement": "Groups of payments of the same amount to the same supplier occur in the same payment run or within days of each other, which may indicate duplicate payments; many groups are placement payments, where repeated identical amounts can be regular charges, so each group is a prompt to check the invoices.",
       "likelihood": {
-        "score": 4,
-        "justification": "The duplicates test found {{$.tests.duplicates.same_timestamp.groups}} same-run groups [metric:$.tests.duplicates.same_timestamp.groups] and {{$.tests.duplicates.different_time.groups}} near-date groups [metric:$.tests.duplicates.different_time.groups] with no caveat and no exemption on the block, so it scores 4; the test lists no rule, and the payment control was last audited as Accounts Payable with Reasonable Assurance, which is not adverse [history:AUD-15]."
+        "score": 3,
+        "justification": "Auditor at the gate: \"update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice\"; the duplicates test found {{$.tests.duplicates.same_timestamp.groups}} same-run groups [metric:$.tests.duplicates.same_timestamp.groups] and {{$.tests.duplicates.different_time.groups}} near-date groups [metric:$.tests.duplicates.different_time.groups], and the payment control was last audited as Accounts Payable with Reasonable Assurance, which is not adverse [history:AUD-15]."
       },
       "impact": {
-        "score": 5,
+        "score": 3,
         "column": "financial",
-        "justification": "The potential excess in same-run groups, {{$.tests.duplicates.same_timestamp.potential_excess_gbp}} [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp], falls in the council's Critical financial band [history:scoring_method], the consequence being money paid out twice."
+        "justification": "Auditor at the gate: \"update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice\"; the potential excess in same-run groups, {{$.tests.duplicates.same_timestamp.potential_excess_gbp}} [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp], is an upper bound rather than a confirmed loss on the council's financial scale [history:scoring_method]."
       },
       "repeat_finding": {"applied": false, "history_id": null, "note": null},
       "evidence": [
@@ -177,7 +181,8 @@
       ],
       "proposed_focus": "For a sample of groups, split between general procurement and placements, match each payment to a distinct valid invoice and test the duplicate-payment controls in accounts payable.",
       "sample_source": "outputs/analytics-full/duplicates-groups.csv",
-      "recommend_in_scope": true
+      "recommend_in_scope": true,
+      "auditor_override": true
     },
     {
       "id": "R-7",
@@ -257,35 +262,11 @@
       ],
       "proposed_focus": "For a sample of the highest-value contracts, test whether the award decision was taken at the level Appendix A requires and recorded as a Key Decision where required.",
       "recommend_in_scope": true
-    },
-    {
-      "id": "R-10",
-      "title": "Grants",
-      "theme": "Grant payments and the award route behind them",
-      "statement": "Many recipients are paid mainly grants above the lowest quote threshold, and the payment data cannot show whether each grant followed an approved award route; this is a prompt to check grant decisions and agreements.",
-      "likelihood": {
-        "score": 3,
-        "justification": "The high-value supplier test counts {{$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers}} recipients paid mainly grants [metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers], a population rather than a flag of non-compliance, so the result is qualified (3) against the decision and quote rules [rule:CPR-02] [rule:CPR-64]."
-      },
-      "impact": {
-        "score": 3,
-        "column": "compliance",
-        "justification": "A grant paid without a decision of the council or an authorised decision maker [rule:CPR-02] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01]."
-      },
-      "repeat_finding": {"applied": false, "history_id": null, "note": null},
-      "evidence": [
-        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers", "label": "recipients paid mainly grants"},
-        {"cite": "metric:$.tests.high_value_suppliers.by_dominant_tag.grant.total_gbp", "label": "spend with those recipients in the period"},
-        {"cite": "rule:CPR-02", "label": "every contract entered by an authorised decision"},
-        {"cite": "rule:CPR-64", "label": "one quote in the lowest band"},
-        {"cite": "history:RT-01", "label": "council risk theme: pressure on the council's finances"}
-      ],
-      "proposed_focus": "For a sample of grant recipients, test whether each grant rests on an approved decision, a grant agreement and the route the rules require.",
-      "sample_source": "outputs/analytics-full/high-value-suppliers.csv",
-      "recommend_in_scope": true
     }
   ],
-  "excluded": [],
+  "excluded": [
+    {"id": "R-10", "title": "Grants", "reason": "Rejected by the auditor at the gate: \"there are no rules for grants\""}
+  ],
   "limitations": [
     "Statutory thresholds are null: threshold_goods_services, threshold_works_concession, threshold_light_touch and threshold_relevant are not supplied in rules.json, so the tiers at the statutory Threshold were not tested in threshold clustering or split purchases. They stay null until the auditor supplies them with a source; rules that depend on them (for example CPR-11, CPR-14, CPR-31, CPR-58, CPR-60, CPR-61, CPR-67, CPR-68, CPR-75) are untested.",
     "Skipped test: threshold_clustering at the statutory Threshold (null parameter).",

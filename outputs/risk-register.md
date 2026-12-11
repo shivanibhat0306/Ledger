@@ -1,6 +1,8 @@
 # Procurement audit planning: risk register
 
-*Generated 2026-12-10 from `rules.json`, `analytics.json`, `history.json` via `risk-ratings.json`. Status: DRAFT for auditor review (Phase 2 gate). Every rating below cites a rule, a named metric or a history item; all figures are inserted from analytics.json by the builder.*
+*Generated 2026-12-11 from `rules.json`, `analytics.json`, `history.json` via `risk-ratings.json`. Status: REVISION 1 for auditor sign-off. Every rating below cites a rule, a named metric or a history item; all figures are inserted from analytics.json by the builder.*
+
+*Revision 1, following auditor comments dated 2026-12-11. Changed: R-6 (amended), R-10 (rejected).*
 
 **Indicators, not findings.** Every risk describes a pattern in public data or a control to test. Nothing here asserts wrongdoing by the council, a department, an officer or a supplier.
 
@@ -39,44 +41,17 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1â€
 
 | ID | Risk | L | I | Score | Matrix label | Band | CRR rule | Recommend in scope |
 |---|---|---|---|---|---|---|---|---|
-| R-6 | Duplicate payments | 4 | 5 | 20 | Extreme | Extreme | yes | yes |
 | R-2 | Splitting to avoid a threshold | 4 | 3 | 12 | High | Medium - High | yes | yes |
 | R-5 | Spend over the awarded value | 3 | 4 | 12 | High | Medium - High | yes | yes |
 | R-1 | Quotes and tenders at the thresholds | 3 | 3 | 9 | High | Medium - High | yes | yes |
-| R-10 | Grants | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-3 | High-value suppliers without evidence of a compliant award | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-4 | Spend on contracts past their expiry | 3 | 3 | 9 | High | Medium - High | yes | yes |
+| R-6 | Duplicate payments | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-7 | Care and education placements and their exemption | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-9 | Key Decision and delegated-authority approvals at the higher bands | 2 | 4 | 8 | High | Medium - High | no | yes |
 | R-8 | Waivers and exceptions | 2 | 3 | 6 | Moderate | Moderate | no | no |
 
 ## Risks
-
-### R-6: Duplicate payments
-
-**Theme:** Payments of the same amount to the same supplier close together  
-**Score:** 20 (Extreme; band Extreme)
-
-**Risk.** Groups of payments of the same amount to the same supplier occur in the same payment run or within days of each other, which may indicate duplicate payments; many groups are placement payments, where repeated identical amounts can be regular charges, so each group is a prompt to check the invoices.
-
-**Likelihood 4 (Almost Certain).** The duplicates test found 527 same-run groups [metric:$.tests.duplicates.same_timestamp.groups] and 265 near-date groups [metric:$.tests.duplicates.different_time.groups] with no caveat and no exemption on the block, so it scores 4; the test lists no rule, and the payment control was last audited as Accounts Payable with Reasonable Assurance, which is not adverse [history:AUD-15].
-
-**Impact 5 (Critical; driving column: financial).** The potential excess in same-run groups, 3,722,011.84 [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp], falls in the council's Critical financial band [history:scoring_method], the consequence being money paid out twice.
-
-**Evidence.**
-
-- [metric:$.tests.duplicates.same_timestamp.groups] = **527**, same-run groups
-- [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp] = **3,722,011.84**, potential excess, same-run groups
-- [metric:$.tests.duplicates.same_timestamp.placement_groups] = **482**, same-run groups that are placement payments
-- [metric:$.tests.duplicates.same_timestamp.general_procurement_groups] = **33**, same-run groups that are general procurement
-- [metric:$.tests.duplicates.different_time.groups] = **265**, near-date groups
-- [metric:$.tests.duplicates.different_time.potential_excess_gbp] = **3,200,774.05**, potential excess, near-date groups
-- [history:AUD-15] Accounts Payable, Reasonable Assurance (audit-completed-work-2025-26-q3.pdf, p.1)
-- [history:AUD-03] Bank Reconciliation, Substantial Assurance (audit-completed-work-2024-25-annual.pdf, p.1)
-- [history:scoring_method] council impact scale, financial column (risk-management-strategy-2024-27.pdf, p.18)
-
-**Proposed focus.** For a sample of groups, split between general procurement and placements, match each payment to a distinct valid invoice and test the duplicate-payment controls in accounts payable.  
-**Sample source:** `outputs/analytics-full/duplicates-groups.csv`
 
 ### R-2: Splitting to avoid a threshold
 
@@ -154,28 +129,6 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1â€
 **Proposed focus.** Test whether quotes or tenders were obtained and recorded, as the band requires, for a sample of non-placement payments just below each threshold.  
 **Sample source:** `outputs/analytics-full/threshold-clustering.csv`
 
-### R-10: Grants
-
-**Theme:** Grant payments and the award route behind them  
-**Score:** 9 (High; band Medium - High)
-
-**Risk.** Many recipients are paid mainly grants above the lowest quote threshold, and the payment data cannot show whether each grant followed an approved award route; this is a prompt to check grant decisions and agreements.
-
-**Likelihood 3 (Likely).** The high-value supplier test counts 191 recipients paid mainly grants [metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers], a population rather than a flag of non-compliance, so the result is qualified (3) against the decision and quote rules [rule:CPR-02] [rule:CPR-64].
-
-**Impact 3 (Medium; driving column: compliance).** A grant paid without a decision of the council or an authorised decision maker [rule:CPR-02] fits the council's Medium compliance descriptor, a reasonable possibility of successful legal challenge or regulatory interest [history:scoring_method], scored by the impact_scale score field [history:D-01].
-
-**Evidence.**
-
-- [metric:$.tests.high_value_suppliers.by_dominant_tag.grant.suppliers] = **191**, recipients paid mainly grants
-- [metric:$.tests.high_value_suppliers.by_dominant_tag.grant.total_gbp] = **6,113,903.01**, spend with those recipients in the period
-- [rule:CPR-02] clause 4.1 (p.2): "All contracts must be in accordance with a decision:"
-- [rule:CPR-64] clause App B row A (p.12): "At least one quote must be sought from an appropriate source."
-- [history:RT-01] council risk theme: pressure on the council's finances (risk-management-strategy-2024-27.pdf, p.11)
-
-**Proposed focus.** For a sample of grant recipients, test whether each grant rests on an approved decision, a grant agreement and the route the rules require.  
-**Sample source:** `outputs/analytics-full/high-value-suppliers.csv`
-
 ### R-3: High-value suppliers without evidence of a compliant award
 
 **Theme:** Suppliers paid above the publication threshold with no matching contract notice  
@@ -223,6 +176,34 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1â€
 
 **Proposed focus.** For each flagged supplier, test whether an extension or new award was approved by the S151 Officer and recorded before the payments were made.  
 **Sample source:** `outputs/analytics-full/expired-notice-spend.csv`
+
+### R-6: Duplicate payments
+
+**Theme:** Payments of the same amount to the same supplier close together  
+**Score:** 9 (High; band Medium - High)
+
+**Auditor override.** This score was set by the auditor at the gate (see `outputs/auditor-comments.md`); the justification below quotes the decision and keeps its own citations.
+
+**Risk.** Groups of payments of the same amount to the same supplier occur in the same payment run or within days of each other, which may indicate duplicate payments; many groups are placement payments, where repeated identical amounts can be regular charges, so each group is a prompt to check the invoices.
+
+**Likelihood 3 (Likely).** Auditor at the gate: "update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice"; the duplicates test found 527 same-run groups [metric:$.tests.duplicates.same_timestamp.groups] and 265 near-date groups [metric:$.tests.duplicates.different_time.groups], and the payment control was last audited as Accounts Payable with Reasonable Assurance, which is not adverse [history:AUD-15].
+
+**Impact 3 (Medium; driving column: financial).** Auditor at the gate: "update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice"; the potential excess in same-run groups, 3,722,011.84 [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp], is an upper bound rather than a confirmed loss on the council's financial scale [history:scoring_method].
+
+**Evidence.**
+
+- [metric:$.tests.duplicates.same_timestamp.groups] = **527**, same-run groups
+- [metric:$.tests.duplicates.same_timestamp.potential_excess_gbp] = **3,722,011.84**, potential excess, same-run groups
+- [metric:$.tests.duplicates.same_timestamp.placement_groups] = **482**, same-run groups that are placement payments
+- [metric:$.tests.duplicates.same_timestamp.general_procurement_groups] = **33**, same-run groups that are general procurement
+- [metric:$.tests.duplicates.different_time.groups] = **265**, near-date groups
+- [metric:$.tests.duplicates.different_time.potential_excess_gbp] = **3,200,774.05**, potential excess, near-date groups
+- [history:AUD-15] Accounts Payable, Reasonable Assurance (audit-completed-work-2025-26-q3.pdf, p.1)
+- [history:AUD-03] Bank Reconciliation, Substantial Assurance (audit-completed-work-2024-25-annual.pdf, p.1)
+- [history:scoring_method] council impact scale, financial column (risk-management-strategy-2024-27.pdf, p.18)
+
+**Proposed focus.** For a sample of groups, split between general procurement and placements, match each payment to a distinct valid invoice and test the duplicate-payment controls in accounts payable.  
+**Sample source:** `outputs/analytics-full/duplicates-groups.csv`
 
 ### R-7: Care and education placements and their exemption
 
@@ -294,6 +275,10 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1â€
 **Sample source:** ``
 
 
+## Risks considered and excluded
+
+- **R-10: Grants**: Rejected by the auditor at the gate: "there are no rules for grants"
+
 ## Limitations and data gaps
 
 - Statutory thresholds are null: threshold_goods_services, threshold_works_concession, threshold_light_touch and threshold_relevant are not supplied in rules.json, so the tiers at the statutory Threshold were not tested in threshold clustering or split purchases. They stay null until the auditor supplies them with a source; rules that depend on them (for example CPR-11, CPR-14, CPR-31, CPR-58, CPR-60, CPR-61, CPR-67, CPR-68, CPR-75) are untested.
@@ -311,4 +296,17 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1â€
 
 ## Auditor decisions
 
-None recorded yet. For each risk, put **approve** (in scope as rated), **amend** (say what to change and why) or **reject** (out of scope, say why) in `outputs/auditor-comments.md`. The risk-assessor applies the decisions on its next run and marks the register as a revision.
+Read from `outputs/auditor-comments.md` dated 2026-12-11. Undecided risks are not listed.
+
+| ID | Decision | Comment | Applied as |
+|---|---|---|---|
+| R-1 | approve |  | kept as rated |
+| R-2 | approve |  | kept as rated |
+| R-3 | approve |  | kept as rated |
+| R-4 | approve |  | kept as rated |
+| R-5 | approve |  | kept as rated |
+| R-6 | amend | update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice | amended |
+| R-7 | approve |  | kept as rated |
+| R-8 | approve |  | kept as rated |
+| R-9 | approve |  | kept as rated |
+| R-10 | reject | there are no rules for grants | rejected |
