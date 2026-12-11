@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-10T22:01:39",
+  "script": "scripts/clean.py",
+  "workbooks": {
+    "Over500_2026_P02_-_published.xlsx": {
+      "header_row": 1,
+      "rows": 2892,
+      "gbp": 21785916.06,
+      "date_min": "2026-05-01",
+      "date_max": "2026-06-04",
+      "blank_rows_dropped": 0,
+      "sheet_row_checked_against_openpyxl": 1448
+    },
+    "Over500_2026_P03_-_published.xlsx": {
+      "header_row": 2,
+      "rows": 3547,
+      "gbp": 31295535.61,
+      "date_min": "2026-06-01",
+      "date_max": "2026-06-30",
+      "blank_rows_dropped": 0,
+      "sheet_row_checked_against_openpyxl": 1776
+    },
+    "Over500_2026_P04_-_published.xlsx": {
+      "header_row": 2,
+      "rows": 4168,
+      "gbp": 27345802.59,
+      "date_min": "2026-07-01",
+      "date_max": "2026-07-31",
+      "blank_rows_dropped": 0,
+      "sheet_row_checked_against_openpyxl": 2087
+    }
+  },
+  "exclusions": {
+    "redacted": {
+      "rows": 2015,
+      "gbp": 2746746.71,
+      "reason": "Supplier published as 'Redacted' (many payees); never used in a supplier-level test."
+    },
+    "pension_statutory": {
+      "rows": 12,
+      "gbp": 9235814.93,
+      "reason": "Pension / statutory payments matched by /LGPS|PENSION|SUPERANNUATION/ on supplier name or narrative.",
+      "pattern": "LGPS|PENSION|SUPERANNUATION"
+    },
+    "inter_authority": {
+      "rows": 50,
+      "gbp": 2178595.5,
+      "reason": "Payments to other public authorities (councils, NHS and similar) matched on supplier name.",
+      "pattern": "\\bCOUNCIL\\b|\\bNHS\\b|ROYAL BOROUGH|\\bICB\\b|INTEGRATED CARE BOARD|CLINICAL COMMISSIONING|\\bPOLICE\\b|FIRE (?:AND|&) RESCUE|\\bHMRC\\b|HM REVENUE|DEPARTMENT FOR|MINISTRY OF|ENVIRONMENT AGENCY|COMBINED AUTHORITY",
+      "top20_names": {
+        "HAMPSHIRE COUNTY COUNCIL": 10,
+        "READING BOROUGH COUNCIL": 10,
+        "BERKSHIRE HEALTHCARE NHS FOUNDATION TRUST": 5,
+        "OXFORDSHIRE COUNTY COUNCIL": 5,
+        "WEST BERKSHIRE COUNCIL": 4,
+        "WOKINGHAM BOROUGH COUNCIL": 3,
+        "SOUTHAMPTON CITY COUNCIL": 2,
+        "ROYAL BOROUGH OF WINDSOR & MAIDENHEAD": 1,
+        "SLOUGH BOROUGH COUNCIL": 1,
+        "University Hospitals Birmingham NHS Foundation Trust (C/O Togetherness (formally Solihull Approach)": 1,
+        "DEPARTMENT FOR SCIENCE, INNOVATION AND TECHNOLOGY": 1,
+        "DEVON COUNTY COUNCIL": 1,
+        "EAST SUSSEX COUNTY COUNCIL": 1,
+        "KENT COUNTY COUNCIL": 1,
+        "GREAT SHEFFORD PARISH COUNCIL": 1,
+        "THAMES VALLEY POLICE": 1,
+        "Buckinghamshire Council": 1,
+        "GLOUCESTERSHIRE COUNTY COUNCIL": 1
+      }
+    }
+  },
+  "tags": {
+    "order_first_match_wins": [
+      "care_or_education_placement",
+      "grant",
+      "agency_staff",
+      "premises_non_procurement",
+      "general_procurement"
+    ],
+    "keyword_rules": {
+      "care_or_education_placement": {
+        "narrative": "Allowances for provision care|Adult Placement|Payments to Carers|placement|residential|nursing|foster",
+        "or": "Expenditure category == 'Third Party Payments' AND Service ~ /Social Care|SEND|Education/ AND Narrative ~ /^(?:Private Contractors|Private Contractors Additional Cost|Voluntary Associations|Other agencies|Payment to contractor)$/"
+      },
+      "grant": {
+        "narrative": "Grant|Direct Payment|Rent Rebates",
+        "category": "^Transfer Payment$"
+      },
+      "agency_staff": {
+        "narrative": "Agency & Temporary|Temporary Staff|Locum|Interim"
+      },
+      "premises_non_procurement": {
+        "narrative": "^Rents$|Rates|Premises Insurance|Service Charge"
+      },
+      "general_procurement": {
+        "else": true
+      }
+    },
+    "counts": {
+      "care_or_education_placement": {
+        "rows": 5913,
+        "gbp": 31999090.26
+      },
+      "grant": {
+        "rows": 351,
+        "gbp": 6071784.18
+      },
+      "agency_staff": {
+        "rows": 24,
+        "gbp": 1285541.24
+      },
+      "premises_non_procurement": {
+        "rows": 200,
+        "gbp": 553723.95
+      },
+      "general_procurement": {
+        "rows": 2042,
+        "gbp": 26355957.49
+      }
+    }
+  },
+  "notices": {
+    "rows_read": 150,
+    "organisation_filter": "^\\s*west berkshire(?: council)?\\s*$",
+    "kept_for_council": 141,
+    "other_buyers_dropped": 9,
+    "notice_supplier_rows": 210,
+    "active_in_window_notices": 62,
+    "window_start": "2026-05-01",
+    "published_by_year": {
+      "2021": 7,
+      "2022": 10,
+      "2023": 39,
+      "2024": 52,
+      "2025": 28,
+      "2026": 5
+    },
+    "award_value_zero_notices": 7,
+    "warnings": [],
+    "caveat": "Contracts Finder carries only awards above its publication threshold. A missing contract notice is a prompt to check the council's register, never evidence of off-contract spend."
+  },
+  "warnings": [],
+  "credits": {
+    "rows": 0,
+    "gbp": 0.0,
+    "note": "Credits stay in the population; tests use Net amount > 0."
+  },
+  "rows_raw": 10607,
+  "rows_clean": 8530
+}

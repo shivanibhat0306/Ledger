@@ -1,0 +1,3179 @@
+{
+  "generated_at": "2026-12-10T22:02:13",
+  "scripts": [
+    "scripts/clean.py",
+    "scripts/rules_util.py",
+    "scripts/analyse.py",
+    "scripts/selfcheck.py"
+  ],
+  "population": {
+    "files": [
+      "Over500_2026_P02_-_published.xlsx",
+      "Over500_2026_P03_-_published.xlsx",
+      "Over500_2026_P04_-_published.xlsx"
+    ],
+    "rows_raw": 10607,
+    "rows_after_exclusions": 8530,
+    "date_min": "2026-05-01",
+    "date_max": "2026-07-31",
+    "months_covered": 3,
+    "annualisation_factor": 4.0,
+    "total_gbp": 66266097.12,
+    "excluded": {
+      "redacted": {
+        "rows": 2015,
+        "gbp": 2746746.71,
+        "reason": "Supplier published as 'Redacted' (many payees); never used in a supplier-level test."
+      },
+      "pension_statutory": {
+        "rows": 12,
+        "gbp": 9235814.93,
+        "reason": "Pension / statutory payments matched by /LGPS|PENSION|SUPERANNUATION/ on supplier name or narrative."
+      },
+      "inter_authority": {
+        "rows": 50,
+        "gbp": 2178595.5,
+        "reason": "Payments to other public authorities (councils, NHS and similar) matched on supplier name."
+      }
+    },
+    "tags": {
+      "care_or_education_placement": {
+        "rows": 5913,
+        "gbp": 31999090.26
+      },
+      "grant": {
+        "rows": 351,
+        "gbp": 6071784.18
+      },
+      "agency_staff": {
+        "rows": 24,
+        "gbp": 1285541.24
+      },
+      "premises_non_procurement": {
+        "rows": 200,
+        "gbp": 553723.95
+      },
+      "general_procurement": {
+        "rows": 2042,
+        "gbp": 26355957.49
+      }
+    },
+    "credits": {
+      "rows": 0,
+      "gbp": 0.0
+    },
+    "limitations": [
+      "The population is payments over \u00a3500 only (publication rule CPR-06), so split-purchase and duplicate counts are lower bounds.",
+      "Redacted suppliers (many payees) are excluded from every supplier-level test.",
+      "Annualised figures are estimates: total x 12 / months_covered, with months_covered = 3.",
+      "Every figure is a risk indicator to investigate, not a finding.",
+      "Supplier grouping relies on name normalisation; the same payee spelled differently is not grouped.",
+      "The threshold 500 is the spend-publication bound itself; its below-T band is empty by construction of the population.",
+      "Rules disagree on whether a payment exactly at 500000 reaches the band above: CPR-04(low: below), CPR-24(high: below), CPR-25(low: below), CPR-61(high: above), CPR-62(low: below), CPR-66(high: above), CPR-67(low: below); taken as inclusive=False from the lower bounds of competition-triggering rules."
+    ]
+  },
+  "thresholds": [
+    {
+      "value": 500.0,
+      "inclusive": false,
+      "competition_triggering": false,
+      "rule_ids": [
+        "CPR-06"
+      ]
+    },
+    {
+      "value": 1000.0,
+      "inclusive": false,
+      "competition_triggering": true,
+      "rule_ids": [
+        "CPR-64"
+      ]
+    },
+    {
+      "value": 5000.0,
+      "inclusive": false,
+      "competition_triggering": true,
+      "rule_ids": [
+        "CPR-07"
+      ]
+    },
+    {
+      "value": 25000.0,
+      "inclusive": true,
+      "competition_triggering": true,
+      "rule_ids": [
+        "CPR-21",
+        "CPR-64",
+        "CPR-65",
+        "CPR-66"
+      ]
+    },
+    {
+      "value": 500000.0,
+      "inclusive": false,
+      "competition_triggering": true,
+      "rule_ids": [
+        "CPR-04",
+        "CPR-24",
+        "CPR-25",
+        "CPR-61",
+        "CPR-62",
+        "CPR-66",
+        "CPR-67"
+      ]
+    },
+    {
+      "value": 2500000.0,
+      "inclusive": true,
+      "competition_triggering": false,
+      "rule_ids": [
+        "CPR-62",
+        "CPR-63"
+      ]
+    }
+  ],
+  "null_parameters": {
+    "threshold_goods_services": {
+      "rule_ids": [
+        "CPR-01",
+        "CPR-65"
+      ]
+    },
+    "threshold_works_concession": {
+      "rule_ids": []
+    },
+    "threshold_light_touch": {
+      "rule_ids": []
+    },
+    "threshold_relevant": {
+      "rule_ids": [
+        "CPR-11",
+        "CPR-14",
+        "CPR-23",
+        "CPR-24",
+        "CPR-31",
+        "CPR-58",
+        "CPR-60",
+        "CPR-61",
+        "CPR-67",
+        "CPR-68",
+        "CPR-75"
+      ]
+    }
+  },
+  "named_rules": {
+    "publication_threshold": {
+      "value": 25000.0,
+      "rule_ids": [
+        "CPR-65",
+        "CPR-66"
+      ]
+    },
+    "extension_rule": {
+      "rule_ids": [
+        "CPR-72"
+      ]
+    },
+    "variation_rule": {
+      "rule_ids": [
+        "CPR-73"
+      ]
+    },
+    "splitting_rule": {
+      "rule_ids": [
+        "CPR-13"
+      ]
+    }
+  },
+  "skipped": [
+    {
+      "test": "threshold_clustering:Threshold",
+      "reason": "parameter(s) threshold_goods_services, threshold_works_concession, threshold_light_touch, threshold_relevant are null in rules.json (statutory 'Threshold' not supplied); tiers at that threshold are skipped, never filled from memory"
+    },
+    {
+      "test": "split_purchases:Threshold",
+      "reason": "parameter(s) threshold_goods_services, threshold_works_concession, threshold_light_touch, threshold_relevant are null in rules.json (statutory 'Threshold' not supplied); tiers at that threshold are skipped, never filled from memory"
+    }
+  ],
+  "contracts": {
+    "contracts_present": true,
+    "rows_read": 150,
+    "organisation_filter": "^\\s*west berkshire(?: council)?\\s*$",
+    "kept_for_council": 141,
+    "notice_supplier_rows": 210,
+    "active_in_window_notices": 62,
+    "window_start": "2026-05-01",
+    "warnings": [],
+    "caveat": "A missing contract notice is a prompt to check the council's register, never evidence of off-contract spend.",
+    "coverage_note": "Contracts Finder carries only awards above its publication threshold; it is a notice export, not a register."
+  },
+  "matching": {
+    "exact": {
+      "suppliers": 45,
+      "total_gbp": 3200255.9,
+      "annualised_estimate": 12801023.6
+    },
+    "near_ratio": {
+      "suppliers": 3,
+      "total_gbp": 122597.03,
+      "annualised_estimate": 490388.12
+    },
+    "near_contain": {
+      "suppliers": 36,
+      "total_gbp": 1765443.35,
+      "annualised_estimate": 7061773.4
+    },
+    "none": {
+      "suppliers": 587,
+      "total_gbp": 60153022.91,
+      "annualised_estimate": 240612091.64
+    },
+    "population": "high-value suppliers whose annualised_estimate reaches the publication threshold",
+    "near_ratio_min": 0.85,
+    "near_contain_rule": "all distinctive tokens (len>=4, not generic) of one name contained in the other",
+    "note": "near_ratio and near_contain are candidates for manual checking, never counted as matches"
+  },
+  "tests": {
+    "threshold_clustering": {
+      "skipped": false,
+      "parameters": {
+        "thresholds": [
+          {
+            "value": 500.0,
+            "inclusive": false
+          },
+          {
+            "value": 1000.0,
+            "inclusive": false
+          },
+          {
+            "value": 5000.0,
+            "inclusive": false
+          },
+          {
+            "value": 25000.0,
+            "inclusive": true
+          },
+          {
+            "value": 500000.0,
+            "inclusive": false
+          },
+          {
+            "value": 2500000.0,
+            "inclusive": true
+          }
+        ],
+        "band_low": 0.9,
+        "band_high": 1.1,
+        "baseline_low": 0.8,
+        "baseline": "share of all payments in the same-width band [baseline_low*T, band_low*T)",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-04",
+        "CPR-06",
+        "CPR-07",
+        "CPR-21",
+        "CPR-24",
+        "CPR-25",
+        "CPR-61",
+        "CPR-62",
+        "CPR-63",
+        "CPR-64",
+        "CPR-65",
+        "CPR-66",
+        "CPR-67"
+      ],
+      "payments_considered": 8530,
+      "rows_flagged": 731,
+      "gbp_flagged": 3114076.74,
+      "by_threshold": {
+        "T500": {
+          "threshold": 500.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-06"
+          ],
+          "below_band": "[0.9T, T]",
+          "below_count": 0,
+          "below_gbp": 0.0,
+          "comparator_band": "(T, 1.1T)",
+          "comparator_count": 234,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 0,
+          "below_share": 0.0,
+          "comparator_share": 0.02743259085580305,
+          "baseline_share": 0.0,
+          "below_to_comparator_ratio": 0.0,
+          "below_to_baseline_ratio": null,
+          "top_supplier_rows": 0,
+          "top_supplier_share": 0.0,
+          "distinct_suppliers": 0,
+          "general_procurement_count": 0,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "care_or_education_placement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "general_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "grant": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "premises_non_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            }
+          }
+        },
+        "T1000": {
+          "threshold": 1000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-64"
+          ],
+          "below_band": "[0.9T, T]",
+          "below_count": 323,
+          "below_gbp": 307191.68,
+          "comparator_band": "(T, 1.1T)",
+          "comparator_count": 216,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 274,
+          "below_share": 0.037866354044548654,
+          "comparator_share": 0.025322391559202812,
+          "baseline_share": 0.03212192262602579,
+          "below_to_comparator_ratio": 1.4953703703703705,
+          "below_to_baseline_ratio": 1.1788321167883211,
+          "top_supplier_rows": 24,
+          "top_supplier_share": 0.07430340557275542,
+          "distinct_suppliers": 116,
+          "general_procurement_count": 86,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 3,
+              "gbp": 2878.24
+            },
+            "care_or_education_placement": {
+              "rows": 220,
+              "gbp": 208257.98
+            },
+            "general_procurement": {
+              "rows": 86,
+              "gbp": 82148.45
+            },
+            "grant": {
+              "rows": 12,
+              "gbp": 12000.0
+            },
+            "premises_non_procurement": {
+              "rows": 2,
+              "gbp": 1907.01
+            }
+          }
+        },
+        "T5000": {
+          "threshold": 5000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-07"
+          ],
+          "below_band": "[0.9T, T]",
+          "below_count": 363,
+          "below_gbp": 1731489.12,
+          "comparator_band": "(T, 1.1T)",
+          "comparator_count": 402,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 285,
+          "below_share": 0.04255568581477139,
+          "comparator_share": 0.04712778429073857,
+          "baseline_share": 0.03341148886283705,
+          "below_to_comparator_ratio": 0.9029850746268657,
+          "below_to_baseline_ratio": 1.2736842105263158,
+          "top_supplier_rows": 53,
+          "top_supplier_share": 0.14600550964187328,
+          "distinct_suppliers": 106,
+          "general_procurement_count": 46,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "care_or_education_placement": {
+              "rows": 292,
+              "gbp": 1393745.99
+            },
+            "general_procurement": {
+              "rows": 46,
+              "gbp": 219567.06
+            },
+            "grant": {
+              "rows": 22,
+              "gbp": 104136.07
+            },
+            "premises_non_procurement": {
+              "rows": 3,
+              "gbp": 14040.0
+            }
+          }
+        },
+        "T25000": {
+          "threshold": 25000.0,
+          "inclusive": true,
+          "rule_ids": [
+            "CPR-21",
+            "CPR-64",
+            "CPR-65",
+            "CPR-66"
+          ],
+          "below_band": "[0.9T, T)",
+          "below_count": 45,
+          "below_gbp": 1075395.94,
+          "comparator_band": "[T, 1.1T)",
+          "comparator_count": 52,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 99,
+          "below_share": 0.005275498241500586,
+          "comparator_share": 0.0060961313012895665,
+          "baseline_share": 0.011606096131301289,
+          "below_to_comparator_ratio": 0.8653846153846154,
+          "below_to_baseline_ratio": 0.45454545454545453,
+          "top_supplier_rows": 14,
+          "top_supplier_share": 0.3111111111111111,
+          "distinct_suppliers": 22,
+          "general_procurement_count": 8,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "care_or_education_placement": {
+              "rows": 31,
+              "gbp": 742725.63
+            },
+            "general_procurement": {
+              "rows": 8,
+              "gbp": 190535.07
+            },
+            "grant": {
+              "rows": 5,
+              "gbp": 118475.24
+            },
+            "premises_non_procurement": {
+              "rows": 1,
+              "gbp": 23660.0
+            }
+          }
+        },
+        "T500000": {
+          "threshold": 500000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-04",
+            "CPR-24",
+            "CPR-25",
+            "CPR-61",
+            "CPR-62",
+            "CPR-66",
+            "CPR-67"
+          ],
+          "below_band": "[0.9T, T]",
+          "below_count": 0,
+          "below_gbp": 0.0,
+          "comparator_band": "(T, 1.1T)",
+          "comparator_count": 0,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 1,
+          "below_share": 0.0,
+          "comparator_share": 0.0,
+          "baseline_share": 0.00011723329425556858,
+          "below_to_comparator_ratio": null,
+          "below_to_baseline_ratio": 0.0,
+          "top_supplier_rows": 0,
+          "top_supplier_share": 0.0,
+          "distinct_suppliers": 0,
+          "general_procurement_count": 0,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "care_or_education_placement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "general_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "grant": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "premises_non_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            }
+          }
+        },
+        "T2500000": {
+          "threshold": 2500000.0,
+          "inclusive": true,
+          "rule_ids": [
+            "CPR-62",
+            "CPR-63"
+          ],
+          "below_band": "[0.9T, T)",
+          "below_count": 0,
+          "below_gbp": 0.0,
+          "comparator_band": "[T, 1.1T)",
+          "comparator_count": 0,
+          "baseline_band": "[0.8T, 0.9T)",
+          "baseline_count": 2,
+          "below_share": 0.0,
+          "comparator_share": 0.0,
+          "baseline_share": 0.00023446658851113716,
+          "below_to_comparator_ratio": null,
+          "below_to_baseline_ratio": 0.0,
+          "top_supplier_rows": 0,
+          "top_supplier_share": 0.0,
+          "distinct_suppliers": 0,
+          "general_procurement_count": 0,
+          "tag_split": {
+            "agency_staff": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "care_or_education_placement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "general_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "grant": {
+              "rows": 0,
+              "gbp": 0.0
+            },
+            "premises_non_procurement": {
+              "rows": 0,
+              "gbp": 0.0
+            }
+          }
+        }
+      },
+      "top20": [
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:2239",
+          "threshold": 25000.0,
+          "amount": 24926.0,
+          "supplier_norm": "AFFINITY TRUST SUPPORT",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:2056",
+          "threshold": 25000.0,
+          "amount": 24850.39,
+          "supplier_norm": "CHARMAINE CAULFIELD",
+          "tag": "grant"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:2307",
+          "threshold": 25000.0,
+          "amount": 24788.75,
+          "supplier_norm": "SUKHBIR SINGH AND HARVINDER SINGH",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:1660",
+          "threshold": 25000.0,
+          "amount": 24719.02,
+          "supplier_norm": "FOCUS SUPPORT",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:2074",
+          "threshold": 25000.0,
+          "amount": 24705.36,
+          "supplier_norm": "BEANSHEAF COMMUNITY PRE SCHOO",
+          "tag": "grant"
+        },
+        {
+          "row_id": "Over500_2026_P02_-_published.xlsx:2241",
+          "threshold": 25000.0,
+          "amount": 24618.75,
+          "supplier_norm": "SUKHBIR SINGH AND HARVINDER SINGH",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:2106",
+          "threshold": 25000.0,
+          "amount": 24587.49,
+          "supplier_norm": "UNITY RESIDENTIAL CARE SERVICES",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P02_-_published.xlsx:2265",
+          "threshold": 25000.0,
+          "amount": 24578.67,
+          "supplier_norm": "ACORN CARE AND EDUCATION",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:1281",
+          "threshold": 25000.0,
+          "amount": 24476.02,
+          "supplier_norm": "BETTER GROUP",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P02_-_published.xlsx:2268",
+          "threshold": 25000.0,
+          "amount": 24453.39,
+          "supplier_norm": "HUCKLEBERRY HOUSE",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:3059",
+          "threshold": 25000.0,
+          "amount": 24383.88,
+          "supplier_norm": "UTOPIA SUPPORTED HOUSING",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:649",
+          "threshold": 25000.0,
+          "amount": 24244.0,
+          "supplier_norm": "TRIPLE VALUE IMPACT",
+          "tag": "general_procurement"
+        },
+        {
+          "row_id": "Over500_2026_P02_-_published.xlsx:560",
+          "threshold": 25000.0,
+          "amount": 24227.07,
+          "supplier_norm": "DEVCOMMS SOUTH EAST",
+          "tag": "general_procurement"
+        },
+        {
+          "row_id": "Over500_2026_P02_-_published.xlsx:2271",
+          "threshold": 25000.0,
+          "amount": 24110.58,
+          "supplier_norm": "ACORN CARE AND EDUCATION",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:13",
+          "threshold": 25000.0,
+          "amount": 24088.98,
+          "supplier_norm": "BETTER GROUP",
+          "tag": "general_procurement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:396",
+          "threshold": 25000.0,
+          "amount": 24000.0,
+          "supplier_norm": "BOOKINGLAB",
+          "tag": "general_procurement"
+        },
+        {
+          "row_id": "Over500_2026_P03_-_published.xlsx:3044",
+          "threshold": 25000.0,
+          "amount": 23989.77,
+          "supplier_norm": "CARE SERVICES TO YOU",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:3750",
+          "threshold": 25000.0,
+          "amount": 23989.77,
+          "supplier_norm": "CARE SERVICES TO YOU",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:3743",
+          "threshold": 25000.0,
+          "amount": 23989.77,
+          "supplier_norm": "CARE SERVICES TO YOU",
+          "tag": "care_or_education_placement"
+        },
+        {
+          "row_id": "Over500_2026_P04_-_published.xlsx:3165",
+          "threshold": 25000.0,
+          "amount": 23989.77,
+          "supplier_norm": "CARE SERVICES TO YOU",
+          "tag": "care_or_education_placement"
+        }
+      ],
+      "file": "outputs/analytics-full/threshold-clustering.csv"
+    },
+    "split_purchases": {
+      "skipped": false,
+      "parameters": {
+        "thresholds": [
+          {
+            "value": 1000.0,
+            "inclusive": false
+          },
+          {
+            "value": 5000.0,
+            "inclusive": false
+          },
+          {
+            "value": 25000.0,
+            "inclusive": true
+          },
+          {
+            "value": 500000.0,
+            "inclusive": false
+          }
+        ],
+        "window_days": 30,
+        "window_rule": "pay_date of last minus first <= window_days",
+        "min_payments": 2,
+        "every_payment": "below T (does not reach T given inclusivity)",
+        "window_total": "reaches T (>= T when inclusive, > T otherwise)",
+        "dedupe": "greedy non-overlapping windows per supplier per T; a payment counts in one window per T",
+        "excludes": "redacted suppliers (excluded in cleaning)",
+        "headline_tag": "general_procurement",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-04",
+        "CPR-07",
+        "CPR-13",
+        "CPR-21",
+        "CPR-24",
+        "CPR-25",
+        "CPR-61",
+        "CPR-62",
+        "CPR-64",
+        "CPR-65",
+        "CPR-66",
+        "CPR-67"
+      ],
+      "totals_note": "windows and gbp below are summed across thresholds; a payment can sit in one window per T, so per-T figures in by_threshold are the ones to cite",
+      "windows": 1039,
+      "gbp": 46447403.42,
+      "headline_general_procurement_windows": 321,
+      "headline_general_procurement_gbp": 11691257.19,
+      "by_threshold": {
+        "T1000": {
+          "threshold": 1000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-64"
+          ],
+          "windows": 273,
+          "rows": 1848,
+          "gbp": 1321297.09,
+          "general_procurement": {
+            "windows": 116,
+            "rows": 429,
+            "gbp": 301239.71,
+            "suppliers": 80
+          },
+          "placements": {
+            "windows": 141,
+            "rows": 1335,
+            "gbp": 960665.26
+          },
+          "other_tags": {
+            "windows": 16,
+            "rows": 84,
+            "gbp": 59392.12
+          }
+        },
+        "T5000": {
+          "threshold": 5000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-07"
+          ],
+          "windows": 453,
+          "rows": 4957,
+          "gbp": 9692831.14,
+          "general_procurement": {
+            "windows": 135,
+            "rows": 988,
+            "gbp": 1859878.06,
+            "suppliers": 97
+          },
+          "placements": {
+            "windows": 285,
+            "rows": 3771,
+            "gbp": 7465642.0
+          },
+          "other_tags": {
+            "windows": 33,
+            "rows": 198,
+            "gbp": 367311.08
+          }
+        },
+        "T25000": {
+          "threshold": 25000.0,
+          "inclusive": true,
+          "rule_ids": [
+            "CPR-21",
+            "CPR-64",
+            "CPR-65",
+            "CPR-66"
+          ],
+          "windows": 301,
+          "rows": 5463,
+          "gbp": 23613361.73,
+          "general_procurement": {
+            "windows": 66,
+            "rows": 800,
+            "gbp": 3483976.48,
+            "suppliers": 42
+          },
+          "placements": {
+            "windows": 225,
+            "rows": 4569,
+            "gbp": 19773655.01
+          },
+          "other_tags": {
+            "windows": 10,
+            "rows": 94,
+            "gbp": 355730.24
+          }
+        },
+        "T500000": {
+          "threshold": 500000.0,
+          "inclusive": false,
+          "rule_ids": [
+            "CPR-04",
+            "CPR-24",
+            "CPR-25",
+            "CPR-61",
+            "CPR-62",
+            "CPR-66",
+            "CPR-67"
+          ],
+          "windows": 12,
+          "rows": 751,
+          "gbp": 11819913.46,
+          "general_procurement": {
+            "windows": 4,
+            "rows": 128,
+            "gbp": 6046162.94,
+            "suppliers": 2
+          },
+          "placements": {
+            "windows": 6,
+            "rows": 611,
+            "gbp": 4697466.05
+          },
+          "other_tags": {
+            "windows": 2,
+            "rows": 12,
+            "gbp": 1076284.47
+          }
+        }
+      },
+      "top20": [
+        {
+          "window_id": "SW-01037",
+          "threshold": 500000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 2524806.85,
+          "n_payments": 55,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:691",
+            "Over500_2026_P02_-_published.xlsx:2174",
+            "Over500_2026_P02_-_published.xlsx:2175",
+            "Over500_2026_P02_-_published.xlsx:2177",
+            "Over500_2026_P02_-_published.xlsx:2178",
+            "Over500_2026_P02_-_published.xlsx:2181",
+            "Over500_2026_P02_-_published.xlsx:2183",
+            "Over500_2026_P02_-_published.xlsx:695",
+            "Over500_2026_P02_-_published.xlsx:709",
+            "Over500_2026_P02_-_published.xlsx:713",
+            "Over500_2026_P02_-_published.xlsx:717",
+            "Over500_2026_P02_-_published.xlsx:723",
+            "Over500_2026_P02_-_published.xlsx:727",
+            "Over500_2026_P02_-_published.xlsx:696",
+            "Over500_2026_P02_-_published.xlsx:700",
+            "Over500_2026_P02_-_published.xlsx:701",
+            "Over500_2026_P02_-_published.xlsx:710",
+            "Over500_2026_P02_-_published.xlsx:714",
+            "Over500_2026_P02_-_published.xlsx:720",
+            "Over500_2026_P02_-_published.xlsx:724",
+            "Over500_2026_P02_-_published.xlsx:692",
+            "Over500_2026_P02_-_published.xlsx:702",
+            "Over500_2026_P02_-_published.xlsx:703",
+            "Over500_2026_P02_-_published.xlsx:2173",
+            "Over500_2026_P02_-_published.xlsx:2176",
+            "Over500_2026_P02_-_published.xlsx:2179",
+            "Over500_2026_P02_-_published.xlsx:2184",
+            "Over500_2026_P02_-_published.xlsx:2193",
+            "Over500_2026_P02_-_published.xlsx:2170",
+            "Over500_2026_P02_-_published.xlsx:2185",
+            "Over500_2026_P02_-_published.xlsx:704",
+            "Over500_2026_P02_-_published.xlsx:705",
+            "Over500_2026_P02_-_published.xlsx:728",
+            "Over500_2026_P02_-_published.xlsx:731",
+            "Over500_2026_P02_-_published.xlsx:2172",
+            "Over500_2026_P02_-_published.xlsx:729",
+            "Over500_2026_P02_-_published.xlsx:730",
+            "Over500_2026_P02_-_published.xlsx:734",
+            "Over500_2026_P02_-_published.xlsx:2180",
+            "Over500_2026_P02_-_published.xlsx:2182",
+            "Over500_2026_P02_-_published.xlsx:697",
+            "Over500_2026_P02_-_published.xlsx:711",
+            "Over500_2026_P02_-_published.xlsx:712",
+            "Over500_2026_P02_-_published.xlsx:715",
+            "Over500_2026_P02_-_published.xlsx:716",
+            "Over500_2026_P02_-_published.xlsx:721",
+            "Over500_2026_P02_-_published.xlsx:725",
+            "Over500_2026_P02_-_published.xlsx:726",
+            "Over500_2026_P02_-_published.xlsx:693",
+            "Over500_2026_P02_-_published.xlsx:694",
+            "Over500_2026_P02_-_published.xlsx:698",
+            "Over500_2026_P02_-_published.xlsx:699",
+            "Over500_2026_P02_-_published.xlsx:706",
+            "Over500_2026_P02_-_published.xlsx:722",
+            "Over500_2026_P02_-_published.xlsx:707"
+          ]
+        },
+        {
+          "window_id": "SW-01038",
+          "threshold": 500000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 1690085.96,
+          "n_payments": 18,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2117",
+            "Over500_2026_P03_-_published.xlsx:2133",
+            "Over500_2026_P03_-_published.xlsx:2402",
+            "Over500_2026_P03_-_published.xlsx:683",
+            "Over500_2026_P03_-_published.xlsx:699",
+            "Over500_2026_P03_-_published.xlsx:700",
+            "Over500_2026_P03_-_published.xlsx:702",
+            "Over500_2026_P03_-_published.xlsx:703",
+            "Over500_2026_P03_-_published.xlsx:728",
+            "Over500_2026_P03_-_published.xlsx:729",
+            "Over500_2026_P03_-_published.xlsx:701",
+            "Over500_2026_P03_-_published.xlsx:2403",
+            "Over500_2026_P03_-_published.xlsx:2401",
+            "Over500_2026_P03_-_published.xlsx:684",
+            "Over500_2026_P03_-_published.xlsx:727",
+            "Over500_2026_P04_-_published.xlsx:1291",
+            "Over500_2026_P04_-_published.xlsx:3192",
+            "Over500_2026_P04_-_published.xlsx:792"
+          ]
+        },
+        {
+          "window_id": "SW-01039",
+          "threshold": 500000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 1308291.51,
+          "n_payments": 51,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1289",
+            "Over500_2026_P04_-_published.xlsx:3184",
+            "Over500_2026_P04_-_published.xlsx:3210",
+            "Over500_2026_P04_-_published.xlsx:3786",
+            "Over500_2026_P04_-_published.xlsx:602",
+            "Over500_2026_P04_-_published.xlsx:621",
+            "Over500_2026_P04_-_published.xlsx:736",
+            "Over500_2026_P04_-_published.xlsx:791",
+            "Over500_2026_P04_-_published.xlsx:799",
+            "Over500_2026_P04_-_published.xlsx:1295",
+            "Over500_2026_P04_-_published.xlsx:1310",
+            "Over500_2026_P04_-_published.xlsx:3186",
+            "Over500_2026_P04_-_published.xlsx:3303",
+            "Over500_2026_P04_-_published.xlsx:794",
+            "Over500_2026_P04_-_published.xlsx:795",
+            "Over500_2026_P04_-_published.xlsx:798",
+            "Over500_2026_P04_-_published.xlsx:1292",
+            "Over500_2026_P04_-_published.xlsx:1293",
+            "Over500_2026_P04_-_published.xlsx:3187",
+            "Over500_2026_P04_-_published.xlsx:3211",
+            "Over500_2026_P04_-_published.xlsx:3304",
+            "Over500_2026_P04_-_published.xlsx:3308",
+            "Over500_2026_P04_-_published.xlsx:3787",
+            "Over500_2026_P04_-_published.xlsx:619",
+            "Over500_2026_P04_-_published.xlsx:620",
+            "Over500_2026_P04_-_published.xlsx:739",
+            "Over500_2026_P04_-_published.xlsx:819",
+            "Over500_2026_P04_-_published.xlsx:821",
+            "Over500_2026_P04_-_published.xlsx:822",
+            "Over500_2026_P04_-_published.xlsx:1296",
+            "Over500_2026_P04_-_published.xlsx:3185",
+            "Over500_2026_P04_-_published.xlsx:3302",
+            "Over500_2026_P04_-_published.xlsx:3309",
+            "Over500_2026_P04_-_published.xlsx:618",
+            "Over500_2026_P04_-_published.xlsx:742",
+            "Over500_2026_P04_-_published.xlsx:777",
+            "Over500_2026_P04_-_published.xlsx:3784",
+            "Over500_2026_P04_-_published.xlsx:600",
+            "Over500_2026_P04_-_published.xlsx:796",
+            "Over500_2026_P04_-_published.xlsx:828",
+            "Over500_2026_P04_-_published.xlsx:599",
+            "Over500_2026_P04_-_published.xlsx:3212",
+            "Over500_2026_P04_-_published.xlsx:3305",
+            "Over500_2026_P04_-_published.xlsx:3306",
+            "Over500_2026_P04_-_published.xlsx:3785",
+            "Over500_2026_P04_-_published.xlsx:3188",
+            "Over500_2026_P04_-_published.xlsx:3213",
+            "Over500_2026_P04_-_published.xlsx:3307",
+            "Over500_2026_P04_-_published.xlsx:737",
+            "Over500_2026_P04_-_published.xlsx:778",
+            "Over500_2026_P04_-_published.xlsx:790"
+          ]
+        },
+        {
+          "window_id": "SW-01036",
+          "threshold": 500000.0,
+          "supplier_norm": "SOFTWAREONE",
+          "window_total": 522978.62,
+          "n_payments": 4,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:473",
+            "Over500_2026_P02_-_published.xlsx:474",
+            "Over500_2026_P02_-_published.xlsx:653",
+            "Over500_2026_P02_-_published.xlsx:654"
+          ]
+        },
+        {
+          "window_id": "SW-01007",
+          "threshold": 25000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 258306.28,
+          "n_payments": 32,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2174",
+            "Over500_2026_P02_-_published.xlsx:2177",
+            "Over500_2026_P02_-_published.xlsx:2178",
+            "Over500_2026_P02_-_published.xlsx:2181",
+            "Over500_2026_P02_-_published.xlsx:695",
+            "Over500_2026_P02_-_published.xlsx:713",
+            "Over500_2026_P02_-_published.xlsx:723",
+            "Over500_2026_P02_-_published.xlsx:727",
+            "Over500_2026_P02_-_published.xlsx:696",
+            "Over500_2026_P02_-_published.xlsx:701",
+            "Over500_2026_P02_-_published.xlsx:714",
+            "Over500_2026_P02_-_published.xlsx:724",
+            "Over500_2026_P02_-_published.xlsx:703",
+            "Over500_2026_P02_-_published.xlsx:2179",
+            "Over500_2026_P02_-_published.xlsx:2193",
+            "Over500_2026_P02_-_published.xlsx:2170",
+            "Over500_2026_P02_-_published.xlsx:2185",
+            "Over500_2026_P02_-_published.xlsx:728",
+            "Over500_2026_P02_-_published.xlsx:731",
+            "Over500_2026_P02_-_published.xlsx:2172",
+            "Over500_2026_P02_-_published.xlsx:730",
+            "Over500_2026_P02_-_published.xlsx:734",
+            "Over500_2026_P02_-_published.xlsx:2180",
+            "Over500_2026_P02_-_published.xlsx:2182",
+            "Over500_2026_P02_-_published.xlsx:697",
+            "Over500_2026_P02_-_published.xlsx:715",
+            "Over500_2026_P02_-_published.xlsx:716",
+            "Over500_2026_P02_-_published.xlsx:721",
+            "Over500_2026_P02_-_published.xlsx:726",
+            "Over500_2026_P02_-_published.xlsx:693",
+            "Over500_2026_P02_-_published.xlsx:694",
+            "Over500_2026_P02_-_published.xlsx:699"
+          ]
+        },
+        {
+          "window_id": "SW-01009",
+          "threshold": 25000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 223741.08,
+          "n_payments": 37,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1289",
+            "Over500_2026_P04_-_published.xlsx:3184",
+            "Over500_2026_P04_-_published.xlsx:3786",
+            "Over500_2026_P04_-_published.xlsx:602",
+            "Over500_2026_P04_-_published.xlsx:621",
+            "Over500_2026_P04_-_published.xlsx:736",
+            "Over500_2026_P04_-_published.xlsx:791",
+            "Over500_2026_P04_-_published.xlsx:799",
+            "Over500_2026_P04_-_published.xlsx:1295",
+            "Over500_2026_P04_-_published.xlsx:1310",
+            "Over500_2026_P04_-_published.xlsx:3186",
+            "Over500_2026_P04_-_published.xlsx:3303",
+            "Over500_2026_P04_-_published.xlsx:1293",
+            "Over500_2026_P04_-_published.xlsx:3187",
+            "Over500_2026_P04_-_published.xlsx:3211",
+            "Over500_2026_P04_-_published.xlsx:3304",
+            "Over500_2026_P04_-_published.xlsx:3787",
+            "Over500_2026_P04_-_published.xlsx:739",
+            "Over500_2026_P04_-_published.xlsx:819",
+            "Over500_2026_P04_-_published.xlsx:821",
+            "Over500_2026_P04_-_published.xlsx:822",
+            "Over500_2026_P04_-_published.xlsx:1296",
+            "Over500_2026_P04_-_published.xlsx:3185",
+            "Over500_2026_P04_-_published.xlsx:3309",
+            "Over500_2026_P04_-_published.xlsx:742",
+            "Over500_2026_P04_-_published.xlsx:777",
+            "Over500_2026_P04_-_published.xlsx:600",
+            "Over500_2026_P04_-_published.xlsx:796",
+            "Over500_2026_P04_-_published.xlsx:828",
+            "Over500_2026_P04_-_published.xlsx:599",
+            "Over500_2026_P04_-_published.xlsx:3212",
+            "Over500_2026_P04_-_published.xlsx:3305",
+            "Over500_2026_P04_-_published.xlsx:3306",
+            "Over500_2026_P04_-_published.xlsx:3188",
+            "Over500_2026_P04_-_published.xlsx:3213",
+            "Over500_2026_P04_-_published.xlsx:3307",
+            "Over500_2026_P04_-_published.xlsx:778"
+          ]
+        },
+        {
+          "window_id": "SW-00768",
+          "threshold": 25000.0,
+          "supplier_norm": "BETTER GROUP",
+          "window_total": 187440.02,
+          "n_payments": 15,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:10",
+            "Over500_2026_P02_-_published.xlsx:11",
+            "Over500_2026_P02_-_published.xlsx:9",
+            "Over500_2026_P03_-_published.xlsx:13",
+            "Over500_2026_P03_-_published.xlsx:16",
+            "Over500_2026_P03_-_published.xlsx:19",
+            "Over500_2026_P03_-_published.xlsx:20",
+            "Over500_2026_P03_-_published.xlsx:2396",
+            "Over500_2026_P03_-_published.xlsx:2397",
+            "Over500_2026_P03_-_published.xlsx:26",
+            "Over500_2026_P03_-_published.xlsx:379",
+            "Over500_2026_P03_-_published.xlsx:394",
+            "Over500_2026_P03_-_published.xlsx:395",
+            "Over500_2026_P03_-_published.xlsx:15",
+            "Over500_2026_P03_-_published.xlsx:27"
+          ]
+        },
+        {
+          "window_id": "SW-01016",
+          "threshold": 25000.0,
+          "supplier_norm": "WEAVAWAY TRAVEL",
+          "window_total": 94891.38,
+          "n_payments": 25,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:181",
+            "Over500_2026_P04_-_published.xlsx:183",
+            "Over500_2026_P04_-_published.xlsx:195",
+            "Over500_2026_P04_-_published.xlsx:196",
+            "Over500_2026_P04_-_published.xlsx:245",
+            "Over500_2026_P04_-_published.xlsx:246",
+            "Over500_2026_P04_-_published.xlsx:253",
+            "Over500_2026_P04_-_published.xlsx:300",
+            "Over500_2026_P04_-_published.xlsx:301",
+            "Over500_2026_P04_-_published.xlsx:302",
+            "Over500_2026_P04_-_published.xlsx:309",
+            "Over500_2026_P04_-_published.xlsx:450",
+            "Over500_2026_P04_-_published.xlsx:451",
+            "Over500_2026_P04_-_published.xlsx:452",
+            "Over500_2026_P04_-_published.xlsx:459",
+            "Over500_2026_P04_-_published.xlsx:192",
+            "Over500_2026_P04_-_published.xlsx:197",
+            "Over500_2026_P04_-_published.xlsx:198",
+            "Over500_2026_P04_-_published.xlsx:249",
+            "Over500_2026_P04_-_published.xlsx:250",
+            "Over500_2026_P04_-_published.xlsx:305",
+            "Over500_2026_P04_-_published.xlsx:310",
+            "Over500_2026_P04_-_published.xlsx:311",
+            "Over500_2026_P04_-_published.xlsx:456",
+            "Over500_2026_P04_-_published.xlsx:460"
+          ]
+        },
+        {
+          "window_id": "SW-01008",
+          "threshold": 25000.0,
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "window_total": 87809.91,
+          "n_payments": 10,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2117",
+            "Over500_2026_P03_-_published.xlsx:2133",
+            "Over500_2026_P03_-_published.xlsx:2402",
+            "Over500_2026_P03_-_published.xlsx:683",
+            "Over500_2026_P03_-_published.xlsx:702",
+            "Over500_2026_P03_-_published.xlsx:728",
+            "Over500_2026_P03_-_published.xlsx:2403",
+            "Over500_2026_P03_-_published.xlsx:727",
+            "Over500_2026_P04_-_published.xlsx:3192",
+            "Over500_2026_P04_-_published.xlsx:792"
+          ]
+        },
+        {
+          "window_id": "SW-00443",
+          "threshold": 5000.0,
+          "supplier_norm": "FD TRAVELS",
+          "window_total": 87493.83,
+          "n_payments": 40,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:344",
+            "Over500_2026_P02_-_published.xlsx:345",
+            "Over500_2026_P02_-_published.xlsx:346",
+            "Over500_2026_P02_-_published.xlsx:347",
+            "Over500_2026_P02_-_published.xlsx:265",
+            "Over500_2026_P02_-_published.xlsx:380",
+            "Over500_2026_P02_-_published.xlsx:381",
+            "Over500_2026_P02_-_published.xlsx:382",
+            "Over500_2026_P02_-_published.xlsx:383",
+            "Over500_2026_P02_-_published.xlsx:384",
+            "Over500_2026_P02_-_published.xlsx:385",
+            "Over500_2026_P02_-_published.xlsx:241",
+            "Over500_2026_P02_-_published.xlsx:242",
+            "Over500_2026_P02_-_published.xlsx:266",
+            "Over500_2026_P02_-_published.xlsx:289",
+            "Over500_2026_P02_-_published.xlsx:290",
+            "Over500_2026_P02_-_published.xlsx:387",
+            "Over500_2026_P02_-_published.xlsx:388",
+            "Over500_2026_P02_-_published.xlsx:389",
+            "Over500_2026_P02_-_published.xlsx:390",
+            "Over500_2026_P02_-_published.xlsx:251",
+            "Over500_2026_P02_-_published.xlsx:283",
+            "Over500_2026_P02_-_published.xlsx:284",
+            "Over500_2026_P02_-_published.xlsx:294",
+            "Over500_2026_P02_-_published.xlsx:422",
+            "Over500_2026_P02_-_published.xlsx:423",
+            "Over500_2026_P02_-_published.xlsx:424",
+            "Over500_2026_P02_-_published.xlsx:425",
+            "Over500_2026_P02_-_published.xlsx:426",
+            "Over500_2026_P02_-_published.xlsx:427",
+            "Over500_2026_P02_-_published.xlsx:428",
+            "Over500_2026_P02_-_published.xlsx:429",
+            "Over500_2026_P02_-_published.xlsx:430",
+            "Over500_2026_P03_-_published.xlsx:164",
+            "Over500_2026_P03_-_published.xlsx:184",
+            "Over500_2026_P03_-_published.xlsx:228",
+            "Over500_2026_P03_-_published.xlsx:229",
+            "Over500_2026_P03_-_published.xlsx:255",
+            "Over500_2026_P03_-_published.xlsx:333",
+            "Over500_2026_P03_-_published.xlsx:346"
+          ]
+        },
+        {
+          "window_id": "SW-00854",
+          "threshold": 25000.0,
+          "supplier_norm": "FD TRAVELS",
+          "window_total": 87493.83,
+          "n_payments": 40,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:344",
+            "Over500_2026_P02_-_published.xlsx:345",
+            "Over500_2026_P02_-_published.xlsx:346",
+            "Over500_2026_P02_-_published.xlsx:347",
+            "Over500_2026_P02_-_published.xlsx:265",
+            "Over500_2026_P02_-_published.xlsx:380",
+            "Over500_2026_P02_-_published.xlsx:381",
+            "Over500_2026_P02_-_published.xlsx:382",
+            "Over500_2026_P02_-_published.xlsx:383",
+            "Over500_2026_P02_-_published.xlsx:384",
+            "Over500_2026_P02_-_published.xlsx:385",
+            "Over500_2026_P02_-_published.xlsx:241",
+            "Over500_2026_P02_-_published.xlsx:242",
+            "Over500_2026_P02_-_published.xlsx:266",
+            "Over500_2026_P02_-_published.xlsx:289",
+            "Over500_2026_P02_-_published.xlsx:290",
+            "Over500_2026_P02_-_published.xlsx:387",
+            "Over500_2026_P02_-_published.xlsx:388",
+            "Over500_2026_P02_-_published.xlsx:389",
+            "Over500_2026_P02_-_published.xlsx:390",
+            "Over500_2026_P02_-_published.xlsx:251",
+            "Over500_2026_P02_-_published.xlsx:283",
+            "Over500_2026_P02_-_published.xlsx:284",
+            "Over500_2026_P02_-_published.xlsx:294",
+            "Over500_2026_P02_-_published.xlsx:422",
+            "Over500_2026_P02_-_published.xlsx:423",
+            "Over500_2026_P02_-_published.xlsx:424",
+            "Over500_2026_P02_-_published.xlsx:425",
+            "Over500_2026_P02_-_published.xlsx:426",
+            "Over500_2026_P02_-_published.xlsx:427",
+            "Over500_2026_P02_-_published.xlsx:428",
+            "Over500_2026_P02_-_published.xlsx:429",
+            "Over500_2026_P02_-_published.xlsx:430",
+            "Over500_2026_P03_-_published.xlsx:164",
+            "Over500_2026_P03_-_published.xlsx:184",
+            "Over500_2026_P03_-_published.xlsx:228",
+            "Over500_2026_P03_-_published.xlsx:229",
+            "Over500_2026_P03_-_published.xlsx:255",
+            "Over500_2026_P03_-_published.xlsx:333",
+            "Over500_2026_P03_-_published.xlsx:346"
+          ]
+        },
+        {
+          "window_id": "SW-00965",
+          "threshold": 25000.0,
+          "supplier_norm": "ROADSIDE TECHNOLOGIES",
+          "window_total": 84070.16,
+          "n_payments": 10,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1287",
+            "Over500_2026_P04_-_published.xlsx:1288",
+            "Over500_2026_P04_-_published.xlsx:598",
+            "Over500_2026_P04_-_published.xlsx:601",
+            "Over500_2026_P04_-_published.xlsx:733",
+            "Over500_2026_P04_-_published.xlsx:734",
+            "Over500_2026_P04_-_published.xlsx:735",
+            "Over500_2026_P04_-_published.xlsx:740",
+            "Over500_2026_P04_-_published.xlsx:789",
+            "Over500_2026_P04_-_published.xlsx:597"
+          ]
+        },
+        {
+          "window_id": "SW-00916",
+          "threshold": 25000.0,
+          "supplier_norm": "NEWBURY AND DISTRICT",
+          "window_total": 81261.8,
+          "n_payments": 9,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:434",
+            "Over500_2026_P02_-_published.xlsx:440",
+            "Over500_2026_P03_-_published.xlsx:268",
+            "Over500_2026_P03_-_published.xlsx:357",
+            "Over500_2026_P03_-_published.xlsx:171",
+            "Over500_2026_P03_-_published.xlsx:336",
+            "Over500_2026_P03_-_published.xlsx:341",
+            "Over500_2026_P03_-_published.xlsx:264",
+            "Over500_2026_P03_-_published.xlsx:269"
+          ]
+        },
+        {
+          "window_id": "SW-00855",
+          "threshold": 25000.0,
+          "supplier_norm": "FD TRAVELS",
+          "window_total": 77830.64,
+          "n_payments": 30,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:202",
+            "Over500_2026_P04_-_published.xlsx:223",
+            "Over500_2026_P04_-_published.xlsx:258",
+            "Over500_2026_P04_-_published.xlsx:316",
+            "Over500_2026_P04_-_published.xlsx:438",
+            "Over500_2026_P04_-_published.xlsx:467",
+            "Over500_2026_P04_-_published.xlsx:261",
+            "Over500_2026_P04_-_published.xlsx:434",
+            "Over500_2026_P04_-_published.xlsx:443",
+            "Over500_2026_P04_-_published.xlsx:160",
+            "Over500_2026_P04_-_published.xlsx:175",
+            "Over500_2026_P04_-_published.xlsx:203",
+            "Over500_2026_P04_-_published.xlsx:204",
+            "Over500_2026_P04_-_published.xlsx:225",
+            "Over500_2026_P04_-_published.xlsx:233",
+            "Over500_2026_P04_-_published.xlsx:265",
+            "Over500_2026_P04_-_published.xlsx:266",
+            "Over500_2026_P04_-_published.xlsx:267",
+            "Over500_2026_P04_-_published.xlsx:268",
+            "Over500_2026_P04_-_published.xlsx:319",
+            "Over500_2026_P04_-_published.xlsx:320",
+            "Over500_2026_P04_-_published.xlsx:321",
+            "Over500_2026_P04_-_published.xlsx:444",
+            "Over500_2026_P04_-_published.xlsx:448",
+            "Over500_2026_P04_-_published.xlsx:475",
+            "Over500_2026_P04_-_published.xlsx:476",
+            "Over500_2026_P04_-_published.xlsx:326",
+            "Over500_2026_P04_-_published.xlsx:327",
+            "Over500_2026_P04_-_published.xlsx:336",
+            "Over500_2026_P04_-_published.xlsx:345"
+          ]
+        },
+        {
+          "window_id": "SW-00444",
+          "threshold": 5000.0,
+          "supplier_norm": "FD TRAVELS",
+          "window_total": 77830.64,
+          "n_payments": 30,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:202",
+            "Over500_2026_P04_-_published.xlsx:223",
+            "Over500_2026_P04_-_published.xlsx:258",
+            "Over500_2026_P04_-_published.xlsx:316",
+            "Over500_2026_P04_-_published.xlsx:438",
+            "Over500_2026_P04_-_published.xlsx:467",
+            "Over500_2026_P04_-_published.xlsx:261",
+            "Over500_2026_P04_-_published.xlsx:434",
+            "Over500_2026_P04_-_published.xlsx:443",
+            "Over500_2026_P04_-_published.xlsx:160",
+            "Over500_2026_P04_-_published.xlsx:175",
+            "Over500_2026_P04_-_published.xlsx:203",
+            "Over500_2026_P04_-_published.xlsx:204",
+            "Over500_2026_P04_-_published.xlsx:225",
+            "Over500_2026_P04_-_published.xlsx:233",
+            "Over500_2026_P04_-_published.xlsx:265",
+            "Over500_2026_P04_-_published.xlsx:266",
+            "Over500_2026_P04_-_published.xlsx:267",
+            "Over500_2026_P04_-_published.xlsx:268",
+            "Over500_2026_P04_-_published.xlsx:319",
+            "Over500_2026_P04_-_published.xlsx:320",
+            "Over500_2026_P04_-_published.xlsx:321",
+            "Over500_2026_P04_-_published.xlsx:444",
+            "Over500_2026_P04_-_published.xlsx:448",
+            "Over500_2026_P04_-_published.xlsx:475",
+            "Over500_2026_P04_-_published.xlsx:476",
+            "Over500_2026_P04_-_published.xlsx:326",
+            "Over500_2026_P04_-_published.xlsx:327",
+            "Over500_2026_P04_-_published.xlsx:336",
+            "Over500_2026_P04_-_published.xlsx:345"
+          ]
+        },
+        {
+          "window_id": "SW-00769",
+          "threshold": 25000.0,
+          "supplier_norm": "BETTER GROUP",
+          "window_total": 77145.4,
+          "n_payments": 4,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:490",
+            "Over500_2026_P04_-_published.xlsx:495",
+            "Over500_2026_P04_-_published.xlsx:911",
+            "Over500_2026_P04_-_published.xlsx:1281"
+          ]
+        },
+        {
+          "window_id": "SW-00354",
+          "threshold": 5000.0,
+          "supplier_norm": "BROADWAY CARS",
+          "window_total": 76612.74,
+          "n_payments": 30,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:240",
+            "Over500_2026_P02_-_published.xlsx:288",
+            "Over500_2026_P02_-_published.xlsx:364",
+            "Over500_2026_P02_-_published.xlsx:367",
+            "Over500_2026_P02_-_published.xlsx:368",
+            "Over500_2026_P02_-_published.xlsx:369",
+            "Over500_2026_P02_-_published.xlsx:371",
+            "Over500_2026_P02_-_published.xlsx:372",
+            "Over500_2026_P02_-_published.xlsx:245",
+            "Over500_2026_P02_-_published.xlsx:297",
+            "Over500_2026_P02_-_published.xlsx:314",
+            "Over500_2026_P02_-_published.xlsx:391",
+            "Over500_2026_P02_-_published.xlsx:394",
+            "Over500_2026_P02_-_published.xlsx:395",
+            "Over500_2026_P02_-_published.xlsx:396",
+            "Over500_2026_P02_-_published.xlsx:403",
+            "Over500_2026_P02_-_published.xlsx:404",
+            "Over500_2026_P02_-_published.xlsx:249",
+            "Over500_2026_P02_-_published.xlsx:250",
+            "Over500_2026_P02_-_published.xlsx:292",
+            "Over500_2026_P02_-_published.xlsx:299",
+            "Over500_2026_P02_-_published.xlsx:326",
+            "Over500_2026_P02_-_published.xlsx:410",
+            "Over500_2026_P02_-_published.xlsx:411",
+            "Over500_2026_P02_-_published.xlsx:412",
+            "Over500_2026_P02_-_published.xlsx:414",
+            "Over500_2026_P02_-_published.xlsx:415",
+            "Over500_2026_P02_-_published.xlsx:416",
+            "Over500_2026_P02_-_published.xlsx:418",
+            "Over500_2026_P02_-_published.xlsx:419"
+          ]
+        },
+        {
+          "window_id": "SW-00780",
+          "threshold": 25000.0,
+          "supplier_norm": "BROADWAY CARS",
+          "window_total": 76612.74,
+          "n_payments": 30,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:240",
+            "Over500_2026_P02_-_published.xlsx:288",
+            "Over500_2026_P02_-_published.xlsx:364",
+            "Over500_2026_P02_-_published.xlsx:367",
+            "Over500_2026_P02_-_published.xlsx:368",
+            "Over500_2026_P02_-_published.xlsx:369",
+            "Over500_2026_P02_-_published.xlsx:371",
+            "Over500_2026_P02_-_published.xlsx:372",
+            "Over500_2026_P02_-_published.xlsx:245",
+            "Over500_2026_P02_-_published.xlsx:297",
+            "Over500_2026_P02_-_published.xlsx:314",
+            "Over500_2026_P02_-_published.xlsx:391",
+            "Over500_2026_P02_-_published.xlsx:394",
+            "Over500_2026_P02_-_published.xlsx:395",
+            "Over500_2026_P02_-_published.xlsx:396",
+            "Over500_2026_P02_-_published.xlsx:403",
+            "Over500_2026_P02_-_published.xlsx:404",
+            "Over500_2026_P02_-_published.xlsx:249",
+            "Over500_2026_P02_-_published.xlsx:250",
+            "Over500_2026_P02_-_published.xlsx:292",
+            "Over500_2026_P02_-_published.xlsx:299",
+            "Over500_2026_P02_-_published.xlsx:326",
+            "Over500_2026_P02_-_published.xlsx:410",
+            "Over500_2026_P02_-_published.xlsx:411",
+            "Over500_2026_P02_-_published.xlsx:412",
+            "Over500_2026_P02_-_published.xlsx:414",
+            "Over500_2026_P02_-_published.xlsx:415",
+            "Over500_2026_P02_-_published.xlsx:416",
+            "Over500_2026_P02_-_published.xlsx:418",
+            "Over500_2026_P02_-_published.xlsx:419"
+          ]
+        },
+        {
+          "window_id": "SW-01015",
+          "threshold": 25000.0,
+          "supplier_norm": "WEAVAWAY TRAVEL",
+          "window_total": 74460.22,
+          "n_payments": 20,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:305",
+            "Over500_2026_P02_-_published.xlsx:306",
+            "Over500_2026_P02_-_published.xlsx:307",
+            "Over500_2026_P02_-_published.xlsx:308",
+            "Over500_2026_P02_-_published.xlsx:310",
+            "Over500_2026_P02_-_published.xlsx:331",
+            "Over500_2026_P02_-_published.xlsx:332",
+            "Over500_2026_P02_-_published.xlsx:333",
+            "Over500_2026_P02_-_published.xlsx:334",
+            "Over500_2026_P02_-_published.xlsx:335",
+            "Over500_2026_P03_-_published.xlsx:170",
+            "Over500_2026_P03_-_published.xlsx:177",
+            "Over500_2026_P03_-_published.xlsx:178",
+            "Over500_2026_P03_-_published.xlsx:206",
+            "Over500_2026_P03_-_published.xlsx:207",
+            "Over500_2026_P03_-_published.xlsx:214",
+            "Over500_2026_P03_-_published.xlsx:215",
+            "Over500_2026_P03_-_published.xlsx:245",
+            "Over500_2026_P03_-_published.xlsx:337",
+            "Over500_2026_P03_-_published.xlsx:340"
+          ]
+        },
+        {
+          "window_id": "SW-00846",
+          "threshold": 25000.0,
+          "supplier_norm": "ELIOR",
+          "window_total": 72328.76,
+          "n_payments": 4,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:440",
+            "Over500_2026_P03_-_published.xlsx:433",
+            "Over500_2026_P04_-_published.xlsx:532",
+            "Over500_2026_P04_-_published.xlsx:983"
+          ]
+        }
+      ],
+      "files": [
+        "outputs/analytics-full/split-purchases-windows.csv",
+        "outputs/analytics-full/split-purchases-rows.csv"
+      ]
+    },
+    "high_value_suppliers": {
+      "skipped": false,
+      "parameters": {
+        "threshold": 1000.0,
+        "inclusive": false,
+        "basis": "lowest competition-triggering threshold",
+        "annualised_estimate": "total x 12 / months_covered (factor 4.0); an estimate",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-64"
+      ],
+      "suppliers": 1079,
+      "total_gbp": 66266097.12,
+      "annualised_estimate": 265064388.48,
+      "by_dominant_tag": {
+        "agency_staff": {
+          "suppliers": 6,
+          "total_gbp": 1285001.24
+        },
+        "care_or_education_placement": {
+          "suppliers": 367,
+          "total_gbp": 32268718.14
+        },
+        "general_procurement": {
+          "suppliers": 490,
+          "total_gbp": 26047189.93
+        },
+        "grant": {
+          "suppliers": 191,
+          "total_gbp": 6113903.01
+        },
+        "premises_non_procurement": {
+          "suppliers": 25,
+          "total_gbp": 551284.8
+        }
+      },
+      "top20": [
+        {
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "total_gbp": 7377922.21,
+          "annualised_estimate": 29511688.84,
+          "dominant_tag": "general_procurement",
+          "n_payments": 126,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:691",
+            "Over500_2026_P02_-_published.xlsx:692",
+            "Over500_2026_P02_-_published.xlsx:693",
+            "Over500_2026_P02_-_published.xlsx:694",
+            "Over500_2026_P02_-_published.xlsx:695",
+            "Over500_2026_P02_-_published.xlsx:696",
+            "Over500_2026_P02_-_published.xlsx:697",
+            "Over500_2026_P02_-_published.xlsx:698",
+            "Over500_2026_P02_-_published.xlsx:699",
+            "Over500_2026_P02_-_published.xlsx:700"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "VEOLIA ES WEST BERKSHIRE",
+          "total_gbp": 6186065.04,
+          "annualised_estimate": 24744260.16,
+          "dominant_tag": "general_procurement",
+          "n_payments": 3,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2196",
+            "Over500_2026_P03_-_published.xlsx:2146",
+            "Over500_2026_P04_-_published.xlsx:3194"
+          ],
+          "row_ids_truncated": false
+        },
+        {
+          "supplier_norm": "MILLBROOK HEALTHCARE",
+          "total_gbp": 3459365.35,
+          "annualised_estimate": 13837461.4,
+          "dominant_tag": "general_procurement",
+          "n_payments": 4,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2144",
+            "Over500_2026_P03_-_published.xlsx:2216",
+            "Over500_2026_P04_-_published.xlsx:3311",
+            "Over500_2026_P04_-_published.xlsx:3789"
+          ],
+          "row_ids_truncated": false
+        },
+        {
+          "supplier_norm": "BUPA CARE SERVICES",
+          "total_gbp": 1874166.5,
+          "annualised_estimate": 7496666.0,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 370,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:868",
+            "Over500_2026_P02_-_published.xlsx:869",
+            "Over500_2026_P02_-_published.xlsx:870",
+            "Over500_2026_P02_-_published.xlsx:871",
+            "Over500_2026_P02_-_published.xlsx:872",
+            "Over500_2026_P02_-_published.xlsx:875",
+            "Over500_2026_P02_-_published.xlsx:958",
+            "Over500_2026_P02_-_published.xlsx:959",
+            "Over500_2026_P02_-_published.xlsx:960",
+            "Over500_2026_P02_-_published.xlsx:961"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "COMENSURA",
+          "total_gbp": 1275552.15,
+          "annualised_estimate": 5102208.6,
+          "dominant_tag": "agency_staff",
+          "n_payments": 14,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:5",
+            "Over500_2026_P02_-_published.xlsx:6",
+            "Over500_2026_P02_-_published.xlsx:7",
+            "Over500_2026_P03_-_published.xlsx:9",
+            "Over500_2026_P03_-_published.xlsx:10",
+            "Over500_2026_P03_-_published.xlsx:11",
+            "Over500_2026_P03_-_published.xlsx:12",
+            "Over500_2026_P03_-_published.xlsx:14",
+            "Over500_2026_P04_-_published.xlsx:5",
+            "Over500_2026_P04_-_published.xlsx:6"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "AFFINITY TRUST SUPPORT",
+          "total_gbp": 1098336.76,
+          "annualised_estimate": 4393347.04,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 263,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1720",
+            "Over500_2026_P02_-_published.xlsx:1722",
+            "Over500_2026_P02_-_published.xlsx:1723",
+            "Over500_2026_P02_-_published.xlsx:1724",
+            "Over500_2026_P02_-_published.xlsx:1802",
+            "Over500_2026_P02_-_published.xlsx:1803",
+            "Over500_2026_P02_-_published.xlsx:1804",
+            "Over500_2026_P02_-_published.xlsx:1862",
+            "Over500_2026_P02_-_published.xlsx:2016",
+            "Over500_2026_P02_-_published.xlsx:2017"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "total_gbp": 1026661.89,
+          "annualised_estimate": 4106647.56,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 54,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2164",
+            "Over500_2026_P03_-_published.xlsx:2165",
+            "Over500_2026_P03_-_published.xlsx:2166",
+            "Over500_2026_P03_-_published.xlsx:2167",
+            "Over500_2026_P03_-_published.xlsx:2169",
+            "Over500_2026_P03_-_published.xlsx:2170",
+            "Over500_2026_P03_-_published.xlsx:2171",
+            "Over500_2026_P03_-_published.xlsx:2172",
+            "Over500_2026_P03_-_published.xlsx:2173",
+            "Over500_2026_P03_-_published.xlsx:2174"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "RUSKIN MILL TRUST",
+          "total_gbp": 795197.64,
+          "annualised_estimate": 3180790.56,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 9,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:823",
+            "Over500_2026_P02_-_published.xlsx:1822",
+            "Over500_2026_P03_-_published.xlsx:801",
+            "Over500_2026_P03_-_published.xlsx:802",
+            "Over500_2026_P03_-_published.xlsx:2676",
+            "Over500_2026_P04_-_published.xlsx:877",
+            "Over500_2026_P04_-_published.xlsx:1512",
+            "Over500_2026_P04_-_published.xlsx:3252",
+            "Over500_2026_P04_-_published.xlsx:3332"
+          ],
+          "row_ids_truncated": false
+        },
+        {
+          "supplier_norm": "AMEGREEN CHILDRENS SERVICES",
+          "total_gbp": 750437.33,
+          "annualised_estimate": 3001749.32,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 27,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2076",
+            "Over500_2026_P02_-_published.xlsx:2088",
+            "Over500_2026_P02_-_published.xlsx:2089",
+            "Over500_2026_P02_-_published.xlsx:2091",
+            "Over500_2026_P02_-_published.xlsx:2092",
+            "Over500_2026_P02_-_published.xlsx:2095",
+            "Over500_2026_P02_-_published.xlsx:2105",
+            "Over500_2026_P02_-_published.xlsx:2108",
+            "Over500_2026_P03_-_published.xlsx:1921",
+            "Over500_2026_P03_-_published.xlsx:1926"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "BRIGHTER LIVING CARE",
+          "total_gbp": 747183.47,
+          "annualised_estimate": 2988733.88,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 74,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1705",
+            "Over500_2026_P02_-_published.xlsx:1719",
+            "Over500_2026_P02_-_published.xlsx:1728",
+            "Over500_2026_P02_-_published.xlsx:1729",
+            "Over500_2026_P02_-_published.xlsx:1730",
+            "Over500_2026_P02_-_published.xlsx:1731",
+            "Over500_2026_P02_-_published.xlsx:1732",
+            "Over500_2026_P02_-_published.xlsx:1733",
+            "Over500_2026_P02_-_published.xlsx:1734",
+            "Over500_2026_P02_-_published.xlsx:1735"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "SUKHBIR SINGH AND HARVINDER SINGH",
+          "total_gbp": 639381.6,
+          "annualised_estimate": 2557526.4,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 26,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2042",
+            "Over500_2026_P02_-_published.xlsx:2043",
+            "Over500_2026_P02_-_published.xlsx:2044",
+            "Over500_2026_P02_-_published.xlsx:2045",
+            "Over500_2026_P02_-_published.xlsx:2046",
+            "Over500_2026_P02_-_published.xlsx:2238",
+            "Over500_2026_P02_-_published.xlsx:2239",
+            "Over500_2026_P02_-_published.xlsx:2240",
+            "Over500_2026_P02_-_published.xlsx:2241",
+            "Over500_2026_P03_-_published.xlsx:1932"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "WE ARE CARE COMPANY",
+          "total_gbp": 589012.31,
+          "annualised_estimate": 2356049.24,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 349,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:881",
+            "Over500_2026_P02_-_published.xlsx:882",
+            "Over500_2026_P02_-_published.xlsx:888",
+            "Over500_2026_P02_-_published.xlsx:889",
+            "Over500_2026_P02_-_published.xlsx:890",
+            "Over500_2026_P02_-_published.xlsx:891",
+            "Over500_2026_P02_-_published.xlsx:892",
+            "Over500_2026_P02_-_published.xlsx:910",
+            "Over500_2026_P02_-_published.xlsx:911",
+            "Over500_2026_P02_-_published.xlsx:912"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "BETTER GROUP",
+          "total_gbp": 588490.08,
+          "annualised_estimate": 2353960.32,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 26,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:9",
+            "Over500_2026_P02_-_published.xlsx:10",
+            "Over500_2026_P02_-_published.xlsx:11",
+            "Over500_2026_P02_-_published.xlsx:665",
+            "Over500_2026_P02_-_published.xlsx:666",
+            "Over500_2026_P02_-_published.xlsx:667",
+            "Over500_2026_P03_-_published.xlsx:13",
+            "Over500_2026_P03_-_published.xlsx:15",
+            "Over500_2026_P03_-_published.xlsx:16",
+            "Over500_2026_P03_-_published.xlsx:18"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "GCH",
+          "total_gbp": 571361.01,
+          "annualised_estimate": 2285444.04,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 109,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:955",
+            "Over500_2026_P02_-_published.xlsx:956",
+            "Over500_2026_P02_-_published.xlsx:1008",
+            "Over500_2026_P02_-_published.xlsx:1009",
+            "Over500_2026_P02_-_published.xlsx:1010",
+            "Over500_2026_P02_-_published.xlsx:1011",
+            "Over500_2026_P02_-_published.xlsx:1012",
+            "Over500_2026_P02_-_published.xlsx:1013",
+            "Over500_2026_P02_-_published.xlsx:1014",
+            "Over500_2026_P02_-_published.xlsx:1015"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "PHOENIX CHILD CARE GRANGE SCHOOL",
+          "total_gbp": 567708.85,
+          "annualised_estimate": 2270835.4,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 25,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2242",
+            "Over500_2026_P02_-_published.xlsx:2243",
+            "Over500_2026_P02_-_published.xlsx:2244",
+            "Over500_2026_P02_-_published.xlsx:2245",
+            "Over500_2026_P02_-_published.xlsx:2246",
+            "Over500_2026_P02_-_published.xlsx:2247",
+            "Over500_2026_P02_-_published.xlsx:2248",
+            "Over500_2026_P02_-_published.xlsx:2249",
+            "Over500_2026_P02_-_published.xlsx:2250",
+            "Over500_2026_P02_-_published.xlsx:2251"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "VOYAGE CARE",
+          "total_gbp": 554678.88,
+          "annualised_estimate": 2218715.52,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 80,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1638",
+            "Over500_2026_P02_-_published.xlsx:1639",
+            "Over500_2026_P02_-_published.xlsx:1640",
+            "Over500_2026_P02_-_published.xlsx:1641",
+            "Over500_2026_P02_-_published.xlsx:1642",
+            "Over500_2026_P02_-_published.xlsx:1643",
+            "Over500_2026_P02_-_published.xlsx:1644",
+            "Over500_2026_P02_-_published.xlsx:1645",
+            "Over500_2026_P02_-_published.xlsx:1646",
+            "Over500_2026_P02_-_published.xlsx:1695"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "SOFTWAREONE",
+          "total_gbp": 522978.62,
+          "annualised_estimate": 2091914.48,
+          "dominant_tag": "general_procurement",
+          "n_payments": 4,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:473",
+            "Over500_2026_P02_-_published.xlsx:474",
+            "Over500_2026_P02_-_published.xlsx:653",
+            "Over500_2026_P02_-_published.xlsx:654"
+          ],
+          "row_ids_truncated": false
+        },
+        {
+          "supplier_norm": "LIVITY LIFE",
+          "total_gbp": 513074.85,
+          "annualised_estimate": 2052299.4,
+          "dominant_tag": "general_procurement",
+          "n_payments": 9,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2199",
+            "Over500_2026_P02_-_published.xlsx:2200",
+            "Over500_2026_P03_-_published.xlsx:2218",
+            "Over500_2026_P03_-_published.xlsx:3087",
+            "Over500_2026_P03_-_published.xlsx:3088",
+            "Over500_2026_P04_-_published.xlsx:3196",
+            "Over500_2026_P04_-_published.xlsx:3197",
+            "Over500_2026_P04_-_published.xlsx:3215",
+            "Over500_2026_P04_-_published.xlsx:3310"
+          ],
+          "row_ids_truncated": false
+        },
+        {
+          "supplier_norm": "WEST BERKSHIRE MENCAP",
+          "total_gbp": 505286.21,
+          "annualised_estimate": 2021144.84,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 115,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:628",
+            "Over500_2026_P02_-_published.xlsx:787",
+            "Over500_2026_P02_-_published.xlsx:788",
+            "Over500_2026_P02_-_published.xlsx:789",
+            "Over500_2026_P02_-_published.xlsx:790",
+            "Over500_2026_P02_-_published.xlsx:809",
+            "Over500_2026_P02_-_published.xlsx:810",
+            "Over500_2026_P02_-_published.xlsx:811",
+            "Over500_2026_P02_-_published.xlsx:812",
+            "Over500_2026_P02_-_published.xlsx:813"
+          ],
+          "row_ids_truncated": true
+        },
+        {
+          "supplier_norm": "PURLEY PARK TRUST",
+          "total_gbp": 471283.82,
+          "annualised_estimate": 1885135.28,
+          "dominant_tag": "care_or_education_placement",
+          "n_payments": 94,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:768",
+            "Over500_2026_P02_-_published.xlsx:774",
+            "Over500_2026_P02_-_published.xlsx:775",
+            "Over500_2026_P02_-_published.xlsx:776",
+            "Over500_2026_P02_-_published.xlsx:777",
+            "Over500_2026_P02_-_published.xlsx:778",
+            "Over500_2026_P02_-_published.xlsx:779",
+            "Over500_2026_P02_-_published.xlsx:780",
+            "Over500_2026_P02_-_published.xlsx:781",
+            "Over500_2026_P02_-_published.xlsx:824"
+          ],
+          "row_ids_truncated": true
+        }
+      ],
+      "file": "outputs/analytics-full/high-value-suppliers.csv"
+    },
+    "off_contract": {
+      "skipped": false,
+      "parameters": {
+        "publication_threshold": 25000.0,
+        "inclusive": true,
+        "near_ratio_min": 0.85,
+        "notices_matched": "all council notices in contracts.csv",
+        "annualised_estimate": "total x 12 / months_covered; an estimate",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-65",
+        "CPR-66"
+      ],
+      "suppliers_tested": 671,
+      "exact_matched": 45,
+      "no_exact_match": 626,
+      "no_exact_match_total_gbp": 62041063.29,
+      "no_exact_match_annualised_estimate": 248164253.16,
+      "near_candidates": 39,
+      "none": 587,
+      "none_total_gbp": 60153022.91,
+      "caveat": "A missing contract notice is a prompt to check the council's register, never evidence of off-contract spend.",
+      "top20": [
+        {
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "match_class": "none",
+          "annualised_estimate": 29511688.84,
+          "dominant_tag": "general_procurement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:691",
+            "Over500_2026_P02_-_published.xlsx:692",
+            "Over500_2026_P02_-_published.xlsx:693",
+            "Over500_2026_P02_-_published.xlsx:694",
+            "Over500_2026_P02_-_published.xlsx:695",
+            "Over500_2026_P02_-_published.xlsx:696",
+            "Over500_2026_P02_-_published.xlsx:697",
+            "Over500_2026_P02_-_published.xlsx:698",
+            "Over500_2026_P02_-_published.xlsx:699",
+            "Over500_2026_P02_-_published.xlsx:700"
+          ]
+        },
+        {
+          "supplier_norm": "VEOLIA ES WEST BERKSHIRE",
+          "match_class": "none",
+          "annualised_estimate": 24744260.16,
+          "dominant_tag": "general_procurement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2196",
+            "Over500_2026_P03_-_published.xlsx:2146",
+            "Over500_2026_P04_-_published.xlsx:3194"
+          ]
+        },
+        {
+          "supplier_norm": "MILLBROOK HEALTHCARE",
+          "match_class": "none",
+          "annualised_estimate": 13837461.4,
+          "dominant_tag": "general_procurement",
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2144",
+            "Over500_2026_P03_-_published.xlsx:2216",
+            "Over500_2026_P04_-_published.xlsx:3311",
+            "Over500_2026_P04_-_published.xlsx:3789"
+          ]
+        },
+        {
+          "supplier_norm": "BUPA CARE SERVICES",
+          "match_class": "none",
+          "annualised_estimate": 7496666.0,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:868",
+            "Over500_2026_P02_-_published.xlsx:869",
+            "Over500_2026_P02_-_published.xlsx:870",
+            "Over500_2026_P02_-_published.xlsx:871",
+            "Over500_2026_P02_-_published.xlsx:872",
+            "Over500_2026_P02_-_published.xlsx:875",
+            "Over500_2026_P02_-_published.xlsx:958",
+            "Over500_2026_P02_-_published.xlsx:959",
+            "Over500_2026_P02_-_published.xlsx:960",
+            "Over500_2026_P02_-_published.xlsx:961"
+          ]
+        },
+        {
+          "supplier_norm": "COMENSURA",
+          "match_class": "none",
+          "annualised_estimate": 5102208.6,
+          "dominant_tag": "agency_staff",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:5",
+            "Over500_2026_P02_-_published.xlsx:6",
+            "Over500_2026_P02_-_published.xlsx:7",
+            "Over500_2026_P03_-_published.xlsx:9",
+            "Over500_2026_P03_-_published.xlsx:10",
+            "Over500_2026_P03_-_published.xlsx:11",
+            "Over500_2026_P03_-_published.xlsx:12",
+            "Over500_2026_P03_-_published.xlsx:14",
+            "Over500_2026_P04_-_published.xlsx:5",
+            "Over500_2026_P04_-_published.xlsx:6"
+          ]
+        },
+        {
+          "supplier_norm": "AFFINITY TRUST SUPPORT",
+          "match_class": "none",
+          "annualised_estimate": 4393347.04,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1720",
+            "Over500_2026_P02_-_published.xlsx:1722",
+            "Over500_2026_P02_-_published.xlsx:1723",
+            "Over500_2026_P02_-_published.xlsx:1724",
+            "Over500_2026_P02_-_published.xlsx:1802",
+            "Over500_2026_P02_-_published.xlsx:1803",
+            "Over500_2026_P02_-_published.xlsx:1804",
+            "Over500_2026_P02_-_published.xlsx:1862",
+            "Over500_2026_P02_-_published.xlsx:2016",
+            "Over500_2026_P02_-_published.xlsx:2017"
+          ]
+        },
+        {
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "match_class": "none",
+          "annualised_estimate": 4106647.56,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2164",
+            "Over500_2026_P03_-_published.xlsx:2165",
+            "Over500_2026_P03_-_published.xlsx:2166",
+            "Over500_2026_P03_-_published.xlsx:2167",
+            "Over500_2026_P03_-_published.xlsx:2169",
+            "Over500_2026_P03_-_published.xlsx:2170",
+            "Over500_2026_P03_-_published.xlsx:2171",
+            "Over500_2026_P03_-_published.xlsx:2172",
+            "Over500_2026_P03_-_published.xlsx:2173",
+            "Over500_2026_P03_-_published.xlsx:2174"
+          ]
+        },
+        {
+          "supplier_norm": "RUSKIN MILL TRUST",
+          "match_class": "none",
+          "annualised_estimate": 3180790.56,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:823",
+            "Over500_2026_P02_-_published.xlsx:1822",
+            "Over500_2026_P03_-_published.xlsx:801",
+            "Over500_2026_P03_-_published.xlsx:802",
+            "Over500_2026_P03_-_published.xlsx:2676",
+            "Over500_2026_P04_-_published.xlsx:877",
+            "Over500_2026_P04_-_published.xlsx:1512",
+            "Over500_2026_P04_-_published.xlsx:3252",
+            "Over500_2026_P04_-_published.xlsx:3332"
+          ]
+        },
+        {
+          "supplier_norm": "AMEGREEN CHILDRENS SERVICES",
+          "match_class": "none",
+          "annualised_estimate": 3001749.32,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2076",
+            "Over500_2026_P02_-_published.xlsx:2088",
+            "Over500_2026_P02_-_published.xlsx:2089",
+            "Over500_2026_P02_-_published.xlsx:2091",
+            "Over500_2026_P02_-_published.xlsx:2092",
+            "Over500_2026_P02_-_published.xlsx:2095",
+            "Over500_2026_P02_-_published.xlsx:2105",
+            "Over500_2026_P02_-_published.xlsx:2108",
+            "Over500_2026_P03_-_published.xlsx:1921",
+            "Over500_2026_P03_-_published.xlsx:1926"
+          ]
+        },
+        {
+          "supplier_norm": "BRIGHTER LIVING CARE",
+          "match_class": "none",
+          "annualised_estimate": 2988733.88,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1705",
+            "Over500_2026_P02_-_published.xlsx:1719",
+            "Over500_2026_P02_-_published.xlsx:1728",
+            "Over500_2026_P02_-_published.xlsx:1729",
+            "Over500_2026_P02_-_published.xlsx:1730",
+            "Over500_2026_P02_-_published.xlsx:1731",
+            "Over500_2026_P02_-_published.xlsx:1732",
+            "Over500_2026_P02_-_published.xlsx:1733",
+            "Over500_2026_P02_-_published.xlsx:1734",
+            "Over500_2026_P02_-_published.xlsx:1735"
+          ]
+        },
+        {
+          "supplier_norm": "SUKHBIR SINGH AND HARVINDER SINGH",
+          "match_class": "none",
+          "annualised_estimate": 2557526.4,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2042",
+            "Over500_2026_P02_-_published.xlsx:2043",
+            "Over500_2026_P02_-_published.xlsx:2044",
+            "Over500_2026_P02_-_published.xlsx:2045",
+            "Over500_2026_P02_-_published.xlsx:2046",
+            "Over500_2026_P02_-_published.xlsx:2238",
+            "Over500_2026_P02_-_published.xlsx:2239",
+            "Over500_2026_P02_-_published.xlsx:2240",
+            "Over500_2026_P02_-_published.xlsx:2241",
+            "Over500_2026_P03_-_published.xlsx:1932"
+          ]
+        },
+        {
+          "supplier_norm": "WE ARE CARE COMPANY",
+          "match_class": "none",
+          "annualised_estimate": 2356049.24,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:881",
+            "Over500_2026_P02_-_published.xlsx:882",
+            "Over500_2026_P02_-_published.xlsx:888",
+            "Over500_2026_P02_-_published.xlsx:889",
+            "Over500_2026_P02_-_published.xlsx:890",
+            "Over500_2026_P02_-_published.xlsx:891",
+            "Over500_2026_P02_-_published.xlsx:892",
+            "Over500_2026_P02_-_published.xlsx:910",
+            "Over500_2026_P02_-_published.xlsx:911",
+            "Over500_2026_P02_-_published.xlsx:912"
+          ]
+        },
+        {
+          "supplier_norm": "BETTER GROUP",
+          "match_class": "none",
+          "annualised_estimate": 2353960.32,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:9",
+            "Over500_2026_P02_-_published.xlsx:10",
+            "Over500_2026_P02_-_published.xlsx:11",
+            "Over500_2026_P02_-_published.xlsx:665",
+            "Over500_2026_P02_-_published.xlsx:666",
+            "Over500_2026_P02_-_published.xlsx:667",
+            "Over500_2026_P03_-_published.xlsx:13",
+            "Over500_2026_P03_-_published.xlsx:15",
+            "Over500_2026_P03_-_published.xlsx:16",
+            "Over500_2026_P03_-_published.xlsx:18"
+          ]
+        },
+        {
+          "supplier_norm": "GCH",
+          "match_class": "none",
+          "annualised_estimate": 2285444.04,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:955",
+            "Over500_2026_P02_-_published.xlsx:956",
+            "Over500_2026_P02_-_published.xlsx:1008",
+            "Over500_2026_P02_-_published.xlsx:1009",
+            "Over500_2026_P02_-_published.xlsx:1010",
+            "Over500_2026_P02_-_published.xlsx:1011",
+            "Over500_2026_P02_-_published.xlsx:1012",
+            "Over500_2026_P02_-_published.xlsx:1013",
+            "Over500_2026_P02_-_published.xlsx:1014",
+            "Over500_2026_P02_-_published.xlsx:1015"
+          ]
+        },
+        {
+          "supplier_norm": "PHOENIX CHILD CARE GRANGE SCHOOL",
+          "match_class": "none",
+          "annualised_estimate": 2270835.4,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2242",
+            "Over500_2026_P02_-_published.xlsx:2243",
+            "Over500_2026_P02_-_published.xlsx:2244",
+            "Over500_2026_P02_-_published.xlsx:2245",
+            "Over500_2026_P02_-_published.xlsx:2246",
+            "Over500_2026_P02_-_published.xlsx:2247",
+            "Over500_2026_P02_-_published.xlsx:2248",
+            "Over500_2026_P02_-_published.xlsx:2249",
+            "Over500_2026_P02_-_published.xlsx:2250",
+            "Over500_2026_P02_-_published.xlsx:2251"
+          ]
+        },
+        {
+          "supplier_norm": "VOYAGE CARE",
+          "match_class": "none",
+          "annualised_estimate": 2218715.52,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:1638",
+            "Over500_2026_P02_-_published.xlsx:1639",
+            "Over500_2026_P02_-_published.xlsx:1640",
+            "Over500_2026_P02_-_published.xlsx:1641",
+            "Over500_2026_P02_-_published.xlsx:1642",
+            "Over500_2026_P02_-_published.xlsx:1643",
+            "Over500_2026_P02_-_published.xlsx:1644",
+            "Over500_2026_P02_-_published.xlsx:1645",
+            "Over500_2026_P02_-_published.xlsx:1646",
+            "Over500_2026_P02_-_published.xlsx:1695"
+          ]
+        },
+        {
+          "supplier_norm": "SOFTWAREONE",
+          "match_class": "none",
+          "annualised_estimate": 2091914.48,
+          "dominant_tag": "general_procurement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:473",
+            "Over500_2026_P02_-_published.xlsx:474",
+            "Over500_2026_P02_-_published.xlsx:653",
+            "Over500_2026_P02_-_published.xlsx:654"
+          ]
+        },
+        {
+          "supplier_norm": "LIVITY LIFE",
+          "match_class": "none",
+          "annualised_estimate": 2052299.4,
+          "dominant_tag": "general_procurement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2199",
+            "Over500_2026_P02_-_published.xlsx:2200",
+            "Over500_2026_P03_-_published.xlsx:2218",
+            "Over500_2026_P03_-_published.xlsx:3087",
+            "Over500_2026_P03_-_published.xlsx:3088",
+            "Over500_2026_P04_-_published.xlsx:3196",
+            "Over500_2026_P04_-_published.xlsx:3197",
+            "Over500_2026_P04_-_published.xlsx:3215",
+            "Over500_2026_P04_-_published.xlsx:3310"
+          ]
+        },
+        {
+          "supplier_norm": "WEST BERKSHIRE MENCAP",
+          "match_class": "none",
+          "annualised_estimate": 2021144.84,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:628",
+            "Over500_2026_P02_-_published.xlsx:787",
+            "Over500_2026_P02_-_published.xlsx:788",
+            "Over500_2026_P02_-_published.xlsx:789",
+            "Over500_2026_P02_-_published.xlsx:790",
+            "Over500_2026_P02_-_published.xlsx:809",
+            "Over500_2026_P02_-_published.xlsx:810",
+            "Over500_2026_P02_-_published.xlsx:811",
+            "Over500_2026_P02_-_published.xlsx:812",
+            "Over500_2026_P02_-_published.xlsx:813"
+          ]
+        },
+        {
+          "supplier_norm": "PURLEY PARK TRUST",
+          "match_class": "none",
+          "annualised_estimate": 1885135.28,
+          "dominant_tag": "care_or_education_placement",
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:768",
+            "Over500_2026_P02_-_published.xlsx:774",
+            "Over500_2026_P02_-_published.xlsx:775",
+            "Over500_2026_P02_-_published.xlsx:776",
+            "Over500_2026_P02_-_published.xlsx:777",
+            "Over500_2026_P02_-_published.xlsx:778",
+            "Over500_2026_P02_-_published.xlsx:779",
+            "Over500_2026_P02_-_published.xlsx:780",
+            "Over500_2026_P02_-_published.xlsx:781",
+            "Over500_2026_P02_-_published.xlsx:824"
+          ]
+        }
+      ],
+      "file": "outputs/analytics-full/off-contract.csv"
+    },
+    "duplicates": {
+      "skipped": false,
+      "parameters": {
+        "window_days": 7,
+        "match": "same supplier_norm and same amount to the penny",
+        "same_timestamp": "identical Date (payment-run timestamp)",
+        "different_time": "distinct timestamps whose pay_date lies within window_days of the cluster's first",
+        "excludes": "redacted suppliers (excluded in cleaning)",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [],
+      "same_timestamp": {
+        "groups": 527,
+        "rows": 1529,
+        "gbp_total": 5428629.88,
+        "potential_excess_gbp": 3722011.84,
+        "general_procurement_groups": 33,
+        "general_procurement_potential_excess_gbp": 62766.98,
+        "placement_groups": 482
+      },
+      "different_time": {
+        "groups": 265,
+        "rows": 790,
+        "gbp_total": 4757754.13,
+        "potential_excess_gbp": 3200774.05,
+        "general_procurement_groups": 37,
+        "general_procurement_potential_excess_gbp": 297355.44,
+        "placement_groups": 211
+      },
+      "top20": [
+        {
+          "group_id": "DG-00533",
+          "tier": "different_time",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 36,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2164",
+            "Over500_2026_P03_-_published.xlsx:2313",
+            "Over500_2026_P03_-_published.xlsx:2315",
+            "Over500_2026_P03_-_published.xlsx:2316",
+            "Over500_2026_P03_-_published.xlsx:2317",
+            "Over500_2026_P03_-_published.xlsx:2321",
+            "Over500_2026_P03_-_published.xlsx:2322",
+            "Over500_2026_P03_-_published.xlsx:2312",
+            "Over500_2026_P03_-_published.xlsx:2323",
+            "Over500_2026_P03_-_published.xlsx:3107",
+            "Over500_2026_P03_-_published.xlsx:3109",
+            "Over500_2026_P03_-_published.xlsx:3110",
+            "Over500_2026_P03_-_published.xlsx:3111",
+            "Over500_2026_P03_-_published.xlsx:3112",
+            "Over500_2026_P03_-_published.xlsx:3113",
+            "Over500_2026_P03_-_published.xlsx:3106",
+            "Over500_2026_P03_-_published.xlsx:2311",
+            "Over500_2026_P03_-_published.xlsx:2204",
+            "Over500_2026_P03_-_published.xlsx:2203",
+            "Over500_2026_P03_-_published.xlsx:2165",
+            "Over500_2026_P03_-_published.xlsx:2166",
+            "Over500_2026_P03_-_published.xlsx:2167",
+            "Over500_2026_P03_-_published.xlsx:2169",
+            "Over500_2026_P03_-_published.xlsx:2170",
+            "Over500_2026_P03_-_published.xlsx:2173",
+            "Over500_2026_P03_-_published.xlsx:2175",
+            "Over500_2026_P03_-_published.xlsx:2176",
+            "Over500_2026_P03_-_published.xlsx:2177",
+            "Over500_2026_P03_-_published.xlsx:2189",
+            "Over500_2026_P03_-_published.xlsx:2190",
+            "Over500_2026_P03_-_published.xlsx:2195",
+            "Over500_2026_P03_-_published.xlsx:2199",
+            "Over500_2026_P03_-_published.xlsx:2200",
+            "Over500_2026_P03_-_published.xlsx:2201",
+            "Over500_2026_P03_-_published.xlsx:3114",
+            "Over500_2026_P03_-_published.xlsx:3115"
+          ]
+        },
+        {
+          "group_id": "DG-00537",
+          "tier": "different_time",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20534.9,
+          "n_payments": 13,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2171",
+            "Over500_2026_P03_-_published.xlsx:2172",
+            "Over500_2026_P03_-_published.xlsx:2191",
+            "Over500_2026_P03_-_published.xlsx:2192",
+            "Over500_2026_P03_-_published.xlsx:2193",
+            "Over500_2026_P03_-_published.xlsx:2196",
+            "Over500_2026_P03_-_published.xlsx:2198",
+            "Over500_2026_P03_-_published.xlsx:2310",
+            "Over500_2026_P03_-_published.xlsx:2314",
+            "Over500_2026_P03_-_published.xlsx:2319",
+            "Over500_2026_P03_-_published.xlsx:2320",
+            "Over500_2026_P03_-_published.xlsx:3108",
+            "Over500_2026_P03_-_published.xlsx:3116"
+          ]
+        },
+        {
+          "group_id": "DG-00557",
+          "tier": "different_time",
+          "supplier_norm": "PHOENIX CHILD CARE GRANGE SCHOOL",
+          "amount": 21988.16,
+          "n_payments": 10,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2242",
+            "Over500_2026_P02_-_published.xlsx:2243",
+            "Over500_2026_P02_-_published.xlsx:2247",
+            "Over500_2026_P02_-_published.xlsx:2249",
+            "Over500_2026_P02_-_published.xlsx:2252",
+            "Over500_2026_P02_-_published.xlsx:2253",
+            "Over500_2026_P02_-_published.xlsx:2255",
+            "Over500_2026_P02_-_published.xlsx:2257",
+            "Over500_2026_P02_-_published.xlsx:2260",
+            "Over500_2026_P02_-_published.xlsx:2263"
+          ]
+        },
+        {
+          "group_id": "DG-00528",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 9,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2164",
+            "Over500_2026_P03_-_published.xlsx:2165",
+            "Over500_2026_P03_-_published.xlsx:2166",
+            "Over500_2026_P03_-_published.xlsx:2167",
+            "Over500_2026_P03_-_published.xlsx:2189",
+            "Over500_2026_P03_-_published.xlsx:2190",
+            "Over500_2026_P03_-_published.xlsx:2311",
+            "Over500_2026_P03_-_published.xlsx:3106",
+            "Over500_2026_P03_-_published.xlsx:3107"
+          ]
+        },
+        {
+          "group_id": "DG-00241",
+          "tier": "same_timestamp",
+          "supplier_norm": "BUPA CARE SERVICES",
+          "amount": 8476.52,
+          "n_payments": 18,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1040",
+            "Over500_2026_P04_-_published.xlsx:1041",
+            "Over500_2026_P04_-_published.xlsx:1071",
+            "Over500_2026_P04_-_published.xlsx:1086",
+            "Over500_2026_P04_-_published.xlsx:1087",
+            "Over500_2026_P04_-_published.xlsx:1105",
+            "Over500_2026_P04_-_published.xlsx:1107",
+            "Over500_2026_P04_-_published.xlsx:1115",
+            "Over500_2026_P04_-_published.xlsx:1154",
+            "Over500_2026_P04_-_published.xlsx:1155",
+            "Over500_2026_P04_-_published.xlsx:1158",
+            "Over500_2026_P04_-_published.xlsx:1825",
+            "Over500_2026_P04_-_published.xlsx:1826",
+            "Over500_2026_P04_-_published.xlsx:1831",
+            "Over500_2026_P04_-_published.xlsx:1846",
+            "Over500_2026_P04_-_published.xlsx:1904",
+            "Over500_2026_P04_-_published.xlsx:1905",
+            "Over500_2026_P04_-_published.xlsx:2678"
+          ]
+        },
+        {
+          "group_id": "DG-00532",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 8,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2177",
+            "Over500_2026_P03_-_published.xlsx:2203",
+            "Over500_2026_P03_-_published.xlsx:2204",
+            "Over500_2026_P03_-_published.xlsx:2321",
+            "Over500_2026_P03_-_published.xlsx:2322",
+            "Over500_2026_P03_-_published.xlsx:2323",
+            "Over500_2026_P03_-_published.xlsx:3114",
+            "Over500_2026_P03_-_published.xlsx:3115"
+          ]
+        },
+        {
+          "group_id": "DG-00530",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 7,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2173",
+            "Over500_2026_P03_-_published.xlsx:2195",
+            "Over500_2026_P03_-_published.xlsx:2315",
+            "Over500_2026_P03_-_published.xlsx:2316",
+            "Over500_2026_P03_-_published.xlsx:2317",
+            "Over500_2026_P03_-_published.xlsx:3110",
+            "Over500_2026_P03_-_published.xlsx:3111"
+          ]
+        },
+        {
+          "group_id": "DG-00531",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 7,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2175",
+            "Over500_2026_P03_-_published.xlsx:2176",
+            "Over500_2026_P03_-_published.xlsx:2199",
+            "Over500_2026_P03_-_published.xlsx:2200",
+            "Over500_2026_P03_-_published.xlsx:2201",
+            "Over500_2026_P03_-_published.xlsx:3112",
+            "Over500_2026_P03_-_published.xlsx:3113"
+          ]
+        },
+        {
+          "group_id": "DG-00703",
+          "tier": "different_time",
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "amount": 101925.86,
+          "n_payments": 2,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:3308",
+            "Over500_2026_P04_-_published.xlsx:618"
+          ]
+        },
+        {
+          "group_id": "DG-00649",
+          "tier": "different_time",
+          "supplier_norm": "SUKHBIR SINGH AND HARVINDER SINGH",
+          "amount": 18768.75,
+          "n_payments": 6,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2157",
+            "Over500_2026_P03_-_published.xlsx:2158",
+            "Over500_2026_P03_-_published.xlsx:2159",
+            "Over500_2026_P03_-_published.xlsx:2306",
+            "Over500_2026_P03_-_published.xlsx:3102",
+            "Over500_2026_P03_-_published.xlsx:3103"
+          ]
+        },
+        {
+          "group_id": "DG-00210",
+          "tier": "same_timestamp",
+          "supplier_norm": "BUPA CARE SERVICES",
+          "amount": 5097.52,
+          "n_payments": 19,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:837",
+            "Over500_2026_P03_-_published.xlsx:893",
+            "Over500_2026_P03_-_published.xlsx:894",
+            "Over500_2026_P03_-_published.xlsx:903",
+            "Over500_2026_P03_-_published.xlsx:919",
+            "Over500_2026_P03_-_published.xlsx:944",
+            "Over500_2026_P03_-_published.xlsx:946",
+            "Over500_2026_P03_-_published.xlsx:961",
+            "Over500_2026_P03_-_published.xlsx:975",
+            "Over500_2026_P03_-_published.xlsx:987",
+            "Over500_2026_P03_-_published.xlsx:1011",
+            "Over500_2026_P03_-_published.xlsx:1027",
+            "Over500_2026_P03_-_published.xlsx:1028",
+            "Over500_2026_P03_-_published.xlsx:1336",
+            "Over500_2026_P03_-_published.xlsx:1477",
+            "Over500_2026_P03_-_published.xlsx:1759",
+            "Over500_2026_P03_-_published.xlsx:2709",
+            "Over500_2026_P03_-_published.xlsx:2710",
+            "Over500_2026_P03_-_published.xlsx:2844"
+          ]
+        },
+        {
+          "group_id": "DG-00209",
+          "tier": "same_timestamp",
+          "supplier_norm": "BUPA CARE SERVICES",
+          "amount": 5080.18,
+          "n_payments": 19,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:868",
+            "Over500_2026_P02_-_published.xlsx:959",
+            "Over500_2026_P02_-_published.xlsx:960",
+            "Over500_2026_P02_-_published.xlsx:961",
+            "Over500_2026_P02_-_published.xlsx:962",
+            "Over500_2026_P02_-_published.xlsx:964",
+            "Over500_2026_P02_-_published.xlsx:965",
+            "Over500_2026_P02_-_published.xlsx:969",
+            "Over500_2026_P02_-_published.xlsx:970",
+            "Over500_2026_P02_-_published.xlsx:971",
+            "Over500_2026_P02_-_published.xlsx:1035",
+            "Over500_2026_P02_-_published.xlsx:1037",
+            "Over500_2026_P02_-_published.xlsx:1038",
+            "Over500_2026_P02_-_published.xlsx:1039",
+            "Over500_2026_P02_-_published.xlsx:1040",
+            "Over500_2026_P02_-_published.xlsx:1455",
+            "Over500_2026_P02_-_published.xlsx:1456",
+            "Over500_2026_P02_-_published.xlsx:1457",
+            "Over500_2026_P02_-_published.xlsx:1850"
+          ]
+        },
+        {
+          "group_id": "DG-00211",
+          "tier": "same_timestamp",
+          "supplier_norm": "BUPA CARE SERVICES",
+          "amount": 5097.52,
+          "n_payments": 18,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:887",
+            "Over500_2026_P04_-_published.xlsx:1033",
+            "Over500_2026_P04_-_published.xlsx:1034",
+            "Over500_2026_P04_-_published.xlsx:1037",
+            "Over500_2026_P04_-_published.xlsx:1072",
+            "Over500_2026_P04_-_published.xlsx:1081",
+            "Over500_2026_P04_-_published.xlsx:1083",
+            "Over500_2026_P04_-_published.xlsx:1104",
+            "Over500_2026_P04_-_published.xlsx:1136",
+            "Over500_2026_P04_-_published.xlsx:1137",
+            "Over500_2026_P04_-_published.xlsx:1820",
+            "Over500_2026_P04_-_published.xlsx:1821",
+            "Over500_2026_P04_-_published.xlsx:1823",
+            "Over500_2026_P04_-_published.xlsx:1848",
+            "Over500_2026_P04_-_published.xlsx:1926",
+            "Over500_2026_P04_-_published.xlsx:1927",
+            "Over500_2026_P04_-_published.xlsx:2664",
+            "Over500_2026_P04_-_published.xlsx:2717"
+          ]
+        },
+        {
+          "group_id": "DG-00534",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20534.9,
+          "n_payments": 5,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2191",
+            "Over500_2026_P03_-_published.xlsx:2192",
+            "Over500_2026_P03_-_published.xlsx:2193",
+            "Over500_2026_P03_-_published.xlsx:2314",
+            "Over500_2026_P03_-_published.xlsx:3108"
+          ]
+        },
+        {
+          "group_id": "DG-00529",
+          "tier": "same_timestamp",
+          "supplier_norm": "OAKLANDS SEN SCHOOL BERKSHIRE",
+          "amount": 20337.45,
+          "n_payments": 5,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:2169",
+            "Over500_2026_P03_-_published.xlsx:2170",
+            "Over500_2026_P03_-_published.xlsx:2312",
+            "Over500_2026_P03_-_published.xlsx:2313",
+            "Over500_2026_P03_-_published.xlsx:3109"
+          ]
+        },
+        {
+          "group_id": "DG-00560",
+          "tier": "different_time",
+          "supplier_norm": "PHOENIX CHILD CARE GRANGE SCHOOL",
+          "amount": 32711.33,
+          "n_payments": 3,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2246",
+            "Over500_2026_P02_-_published.xlsx:2248",
+            "Over500_2026_P02_-_published.xlsx:2251"
+          ]
+        },
+        {
+          "group_id": "DG-00420",
+          "tier": "different_time",
+          "supplier_norm": "HUCKLEBERRY HOUSE",
+          "amount": 30918.75,
+          "n_payments": 3,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2266",
+            "Over500_2026_P02_-_published.xlsx:2267",
+            "Over500_2026_P02_-_published.xlsx:2269"
+          ]
+        },
+        {
+          "group_id": "DG-00202",
+          "tier": "same_timestamp",
+          "supplier_norm": "BUPA CARE SERVICES",
+          "amount": 4548.75,
+          "n_payments": 13,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:890",
+            "Over500_2026_P03_-_published.xlsx:891",
+            "Over500_2026_P03_-_published.xlsx:915",
+            "Over500_2026_P03_-_published.xlsx:916",
+            "Over500_2026_P03_-_published.xlsx:917",
+            "Over500_2026_P03_-_published.xlsx:937",
+            "Over500_2026_P03_-_published.xlsx:938",
+            "Over500_2026_P03_-_published.xlsx:951",
+            "Over500_2026_P03_-_published.xlsx:1018",
+            "Over500_2026_P03_-_published.xlsx:1322",
+            "Over500_2026_P03_-_published.xlsx:1857",
+            "Over500_2026_P03_-_published.xlsx:2830",
+            "Over500_2026_P03_-_published.xlsx:2845"
+          ]
+        },
+        {
+          "group_id": "DG-00702",
+          "tier": "different_time",
+          "supplier_norm": "VOLKERHIGHWAYS",
+          "amount": 54241.36,
+          "n_payments": 2,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:3210",
+            "Over500_2026_P04_-_published.xlsx:3302"
+          ]
+        },
+        {
+          "group_id": "DG-00396",
+          "tier": "same_timestamp",
+          "supplier_norm": "GCH",
+          "amount": 5700.0,
+          "n_payments": 10,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1048",
+            "Over500_2026_P04_-_published.xlsx:1097",
+            "Over500_2026_P04_-_published.xlsx:1114",
+            "Over500_2026_P04_-_published.xlsx:1126",
+            "Over500_2026_P04_-_published.xlsx:1146",
+            "Over500_2026_P04_-_published.xlsx:1917",
+            "Over500_2026_P04_-_published.xlsx:1941",
+            "Over500_2026_P04_-_published.xlsx:1942",
+            "Over500_2026_P04_-_published.xlsx:2023",
+            "Over500_2026_P04_-_published.xlsx:2670"
+          ]
+        }
+      ],
+      "files": [
+        "outputs/analytics-full/duplicates-groups.csv",
+        "outputs/analytics-full/duplicates-rows.csv"
+      ]
+    },
+    "expired_notice_spend": {
+      "skipped": false,
+      "parameters": {
+        "window_start": "2026-05-01",
+        "condition": "exact supplier_norm match; every notice end_date before window_start",
+        "annualised_estimate": "total x 12 / months_covered; an estimate",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-72"
+      ],
+      "suppliers": 8,
+      "total_gbp": 243364.42,
+      "annualised_estimate": 973457.68,
+      "caveat": "A missing contract notice is a prompt to check the council's register, never evidence of off-contract spend. An extension may exist that Contracts Finder does not show.",
+      "top20": [
+        {
+          "supplier_norm": "HOPE AND CLAY",
+          "total_gbp": 91306.75,
+          "latest_end_date": "2024-10-11",
+          "notice_ids": [
+            "IT-402-1300-P00001300 - AWARD",
+            "IT-402-864-P00000864 - AWARD"
+          ],
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:704"
+          ]
+        },
+        {
+          "supplier_norm": "BERKSHIRE MECHANICAL SERVICES",
+          "total_gbp": 68040.0,
+          "latest_end_date": "2024-03-31",
+          "notice_ids": [
+            "IT-402-1083-P00001083 - AWARD"
+          ],
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:30",
+            "Over500_2026_P02_-_published.xlsx:31",
+            "Over500_2026_P02_-_published.xlsx:32",
+            "Over500_2026_P02_-_published.xlsx:33",
+            "Over500_2026_P02_-_published.xlsx:34",
+            "Over500_2026_P02_-_published.xlsx:35",
+            "Over500_2026_P02_-_published.xlsx:36",
+            "Over500_2026_P02_-_published.xlsx:37",
+            "Over500_2026_P02_-_published.xlsx:38",
+            "Over500_2026_P02_-_published.xlsx:39"
+          ]
+        },
+        {
+          "supplier_norm": "BERKSHIRE WOMENS AID",
+          "total_gbp": 52997.5,
+          "latest_end_date": "2026-03-31",
+          "notice_ids": [
+            "P00000926"
+          ],
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:721",
+            "Over500_2026_P04_-_published.xlsx:856"
+          ]
+        },
+        {
+          "supplier_norm": "G7 BUSINESS SOLUTIONS",
+          "total_gbp": 16364.56,
+          "latest_end_date": "2023-01-18",
+          "notice_ids": [
+            "G-Cloud 12 Framework"
+          ],
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:467",
+            "Over500_2026_P02_-_published.xlsx:468",
+            "Over500_2026_P02_-_published.xlsx:762",
+            "Over500_2026_P03_-_published.xlsx:531",
+            "Over500_2026_P03_-_published.xlsx:721",
+            "Over500_2026_P04_-_published.xlsx:426",
+            "Over500_2026_P04_-_published.xlsx:903",
+            "Over500_2026_P04_-_published.xlsx:1309"
+          ]
+        },
+        {
+          "supplier_norm": "CACI",
+          "total_gbp": 12071.67,
+          "latest_end_date": "2025-04-30",
+          "notice_ids": [
+            "Youth Justice - ChildView"
+          ],
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:459"
+          ]
+        },
+        {
+          "supplier_norm": "MORTON PATTISON",
+          "total_gbp": 1102.0,
+          "latest_end_date": "2024-10-18",
+          "notice_ids": [
+            "IT-402-1354-P00001354 - AWARD"
+          ],
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:686"
+          ]
+        },
+        {
+          "supplier_norm": "DAVIS AND ASSOCIATES CONSULTANCY",
+          "total_gbp": 800.0,
+          "latest_end_date": "2023-09-30",
+          "notice_ids": [
+            "P00000986"
+          ],
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:821"
+          ]
+        },
+        {
+          "supplier_norm": "TACTICAL FACILITIES MANAGEMENT",
+          "total_gbp": 681.94,
+          "latest_end_date": "2023-09-30",
+          "notice_ids": [
+            "P00001043"
+          ],
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:58"
+          ]
+        }
+      ],
+      "file": "outputs/analytics-full/expired-notice-spend.csv"
+    },
+    "spend_vs_award": {
+      "skipped": false,
+      "parameters": {
+        "ratio_flag": 1.25,
+        "eligibility": "exact match to exactly one live single-supplier notice with award > 0",
+        "award_annual_rate": "awarded_value / ((end_date - start_date) days / 365.25)",
+        "annualised_estimate": "total x 12 / months_covered; an estimate",
+        "amount_filter": "Net amount > 0"
+      },
+      "rule_ids": [
+        "CPR-73"
+      ],
+      "suppliers_compared": 19,
+      "skipped_no_dates": 0,
+      "flagged": 8,
+      "flagged_total_gbp": 736650.97,
+      "flagged_annualised_estimate": 2946603.88,
+      "caveat": "The ratio compares an annualised estimate of three-month spend to an average award rate; a variation, extension or uneven profile can explain it.",
+      "top20": [
+        {
+          "supplier_norm": "NEC SOFTWARE SOLUTIONS",
+          "notice_id": "RM6259/CL766",
+          "ratio": 6.1247370342889855,
+          "annualised_estimate": 1257534.28,
+          "award_annual_rate": 205320.53,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:427",
+            "Over500_2026_P04_-_published.xlsx:487",
+            "Over500_2026_P04_-_published.xlsx:488",
+            "Over500_2026_P04_-_published.xlsx:489",
+            "Over500_2026_P04_-_published.xlsx:492",
+            "Over500_2026_P04_-_published.xlsx:493",
+            "Over500_2026_P04_-_published.xlsx:494",
+            "Over500_2026_P04_-_published.xlsx:904",
+            "Over500_2026_P04_-_published.xlsx:905",
+            "Over500_2026_P04_-_published.xlsx:906"
+          ]
+        },
+        {
+          "supplier_norm": "BOOKINGLAB",
+          "notice_id": "IT-402-1498-P00001498 - AWARD",
+          "ratio": 3.883253611233101,
+          "annualised_estimate": 96000.0,
+          "award_annual_rate": 24721.54,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:396"
+          ]
+        },
+        {
+          "supplier_norm": "EXACOM SYSTEMS",
+          "notice_id": "G-Cloud 14 RM1557.14",
+          "ratio": 3.843699590059065,
+          "annualised_estimate": 48423.4,
+          "award_annual_rate": 12598.12,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:384"
+          ]
+        },
+        {
+          "supplier_norm": "WCL",
+          "notice_id": "P00001021",
+          "ratio": 3.024403475580192,
+          "annualised_estimate": 411531.12,
+          "award_annual_rate": 136070.18,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:1276"
+          ]
+        },
+        {
+          "supplier_norm": "SMS ENVIRONMENTAL",
+          "notice_id": "IT-402-1599-P00001599 - AWARD",
+          "ratio": 2.380471636816993,
+          "annualised_estimate": 31035.64,
+          "award_annual_rate": 13037.6,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:17",
+            "Over500_2026_P02_-_published.xlsx:19",
+            "Over500_2026_P02_-_published.xlsx:55",
+            "Over500_2026_P03_-_published.xlsx:29",
+            "Over500_2026_P03_-_published.xlsx:276",
+            "Over500_2026_P04_-_published.xlsx:80",
+            "Over500_2026_P04_-_published.xlsx:365"
+          ]
+        },
+        {
+          "supplier_norm": "SOFTCAT",
+          "notice_id": "IT-402-1666-P00001666 - AWARD",
+          "ratio": 2.2789923473200617,
+          "annualised_estimate": 44020.0,
+          "award_annual_rate": 19315.55,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:460",
+            "Over500_2026_P03_-_published.xlsx:375"
+          ]
+        },
+        {
+          "supplier_norm": "IDOX SOFTWARE",
+          "notice_id": "P00000844",
+          "ratio": 2.0067914696720495,
+          "annualised_estimate": 204905.64,
+          "award_annual_rate": 102106.09,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:462",
+            "Over500_2026_P03_-_published.xlsx:371"
+          ]
+        },
+        {
+          "supplier_norm": "TWO SAINTS",
+          "notice_id": "IT-402-1432-P00001432 - AWARD",
+          "ratio": 1.7060740192197126,
+          "annualised_estimate": 853153.8,
+          "award_annual_rate": 500068.46,
+          "flagged": true,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:2160",
+            "Over500_2026_P02_-_published.xlsx:2161",
+            "Over500_2026_P02_-_published.xlsx:2162",
+            "Over500_2026_P03_-_published.xlsx:2130",
+            "Over500_2026_P03_-_published.xlsx:3080",
+            "Over500_2026_P04_-_published.xlsx:3181",
+            "Over500_2026_P04_-_published.xlsx:3781"
+          ]
+        },
+        {
+          "supplier_norm": "SOUTHERN COMMUNICATIONS CORPORATE SOLUTIONS",
+          "notice_id": "P00001009",
+          "ratio": 1.0612145547673222,
+          "annualised_estimate": 45968.92,
+          "award_annual_rate": 43317.27,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P03_-_published.xlsx:668",
+            "Over500_2026_P03_-_published.xlsx:669",
+            "Over500_2026_P04_-_published.xlsx:1280"
+          ]
+        },
+        {
+          "supplier_norm": "SCHOOL OF SEXUALITY EDUCATION",
+          "notice_id": "P00001196",
+          "ratio": 1.011440305074802,
+          "annualised_estimate": 5000.0,
+          "award_annual_rate": 4943.45,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:857"
+          ]
+        },
+        {
+          "supplier_norm": "RICOH",
+          "notice_id": "IT-402-1584-P00001584 - AWARD",
+          "ratio": 1.0082036694167669,
+          "annualised_estimate": 37892.64,
+          "award_annual_rate": 37584.31,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:3793"
+          ]
+        },
+        {
+          "supplier_norm": "UBITRICITY DISTRIBUTED ENERGY SYSTEMS",
+          "notice_id": "P00000883",
+          "ratio": 0.7019582310812841,
+          "annualised_estimate": 74700.0,
+          "award_annual_rate": 106416.59,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:708"
+          ]
+        },
+        {
+          "supplier_norm": "INSIGHT DIRECT",
+          "notice_id": "P00001042",
+          "ratio": 0.5770480707398429,
+          "annualised_estimate": 184301.32,
+          "award_annual_rate": 319386.42,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:470",
+            "Over500_2026_P02_-_published.xlsx:477",
+            "Over500_2026_P03_-_published.xlsx:532",
+            "Over500_2026_P04_-_published.xlsx:499",
+            "Over500_2026_P04_-_published.xlsx:907",
+            "Over500_2026_P04_-_published.xlsx:908"
+          ]
+        },
+        {
+          "supplier_norm": "SWARCO SMART CHARGING",
+          "notice_id": "P00001146",
+          "ratio": 0.48663672863361607,
+          "annualised_estimate": 168131.52,
+          "award_annual_rate": 345496.98,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:741",
+            "Over500_2026_P04_-_published.xlsx:797",
+            "Over500_2026_P04_-_published.xlsx:826"
+          ]
+        },
+        {
+          "supplier_norm": "CARE OUTLOOK",
+          "notice_id": "IT-402-978-P00000978 - AWARD",
+          "ratio": 0.3983474617385352,
+          "annualised_estimate": 565730.84,
+          "award_annual_rate": 1420194.41,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:928",
+            "Over500_2026_P02_-_published.xlsx:929",
+            "Over500_2026_P02_-_published.xlsx:930",
+            "Over500_2026_P02_-_published.xlsx:932",
+            "Over500_2026_P02_-_published.xlsx:1389",
+            "Over500_2026_P02_-_published.xlsx:1390",
+            "Over500_2026_P02_-_published.xlsx:1392",
+            "Over500_2026_P02_-_published.xlsx:1393",
+            "Over500_2026_P02_-_published.xlsx:1394",
+            "Over500_2026_P02_-_published.xlsx:1395"
+          ]
+        },
+        {
+          "supplier_norm": "ASCIA CONSTRUCTION",
+          "notice_id": "IT-402-1549-P00001549 - AWARD",
+          "ratio": 0.392398829684098,
+          "annualised_estimate": 1330317.16,
+          "award_annual_rate": 3390216.94,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:669"
+          ]
+        },
+        {
+          "supplier_norm": "CAUSEWAY TECHNOLOGIES",
+          "notice_id": "RM6099",
+          "ratio": 0.19584222184342065,
+          "annualised_estimate": 6400.0,
+          "award_annual_rate": 32679.37,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P04_-_published.xlsx:491"
+          ]
+        },
+        {
+          "supplier_norm": "FELTHAM CONSTRUCTION",
+          "notice_id": "IT-402-1527-P00001527 - AWARD",
+          "ratio": 0.1127934753278131,
+          "annualised_estimate": 311988.44,
+          "award_annual_rate": 2766014.96,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:668",
+            "Over500_2026_P03_-_published.xlsx:680",
+            "Over500_2026_P04_-_published.xlsx:1286"
+          ]
+        },
+        {
+          "supplier_norm": "ALLIANCE LEISURE SERVICES",
+          "notice_id": "2019",
+          "ratio": 0.03147970878561038,
+          "annualised_estimate": 37400.0,
+          "award_annual_rate": 1188066.9,
+          "flagged": false,
+          "row_ids": [
+            "Over500_2026_P02_-_published.xlsx:736",
+            "Over500_2026_P03_-_published.xlsx:687",
+            "Over500_2026_P03_-_published.xlsx:731"
+          ]
+        }
+      ],
+      "file": "outputs/analytics-full/spend-vs-award.csv"
+    }
+  }
+}

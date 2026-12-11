@@ -1,0 +1,77 @@
+[
+  {
+    "test": "threshold_clustering",
+    "pass": true,
+    "row_id": "Over500_2026_P02_-_published.xlsx:77",
+    "threshold": 5000.0,
+    "expected": 363,
+    "got": 363,
+    "row_in_band": true
+  },
+  {
+    "test": "split_purchases",
+    "pass": true,
+    "row_id": "Over500_2026_P02_-_published.xlsx:44",
+    "window_id": "SW-00001",
+    "threshold": 1000.0,
+    "expected": 3485.29,
+    "got": 3485.29,
+    "span_days": 22,
+    "all_below_T": true
+  },
+  {
+    "test": "high_value_suppliers",
+    "pass": true,
+    "row_id": "Over500_2026_P02_-_published.xlsx:691",
+    "supplier_norm": "VOLKERHIGHWAYS",
+    "expected": 29511688.84,
+    "got": 29511688.84
+  },
+  {
+    "test": "off_contract",
+    "pass": true,
+    "row_id": "Over500_2026_P02_-_published.xlsx:691",
+    "supplier_norm": "VOLKERHIGHWAYS",
+    "expected": "none (no exact notice match)",
+    "got": "none"
+  },
+  {
+    "test": "duplicates",
+    "tier": "different_time",
+    "pass": true,
+    "row_id": "Over500_2026_P03_-_published.xlsx:2694",
+    "group_id": "DG-00004",
+    "expected": 637.56,
+    "got": 637.56,
+    "span_days": 7,
+    "timestamps": 2
+  },
+  {
+    "test": "duplicates",
+    "tier": "same_timestamp",
+    "pass": true,
+    "row_id": "Over500_2026_P03_-_published.xlsx:6",
+    "group_id": "DG-00001",
+    "expected": 625.0,
+    "got": 625.0,
+    "span_days": 0,
+    "timestamps": 1
+  },
+  {
+    "test": "expired_notice_spend",
+    "pass": true,
+    "row_id": "Over500_2026_P03_-_published.xlsx:704",
+    "supplier_norm": "HOPE AND CLAY",
+    "expected": "2024-10-11",
+    "got": "2024-10-11",
+    "window_start": "2026-05-01"
+  },
+  {
+    "test": "spend_vs_award",
+    "pass": true,
+    "row_id": "Over500_2026_P04_-_published.xlsx:427",
+    "supplier_norm": "NEC SOFTWARE SOLUTIONS",
+    "expected": 6.124737,
+    "got": 6.124737
+  }
+]
