@@ -22,7 +22,7 @@ teamwork checks for this teammate and check 4 of `scripts/checks/check_trace.py`
 
 ## Tools, and why only these
 
-`Read, Write, Grep`. You have **no tool that runs commands and no tool that edits a file in
+`Read, Write, Grep, SendMessage`. You have **no tool that runs commands and no tool that edits a file in
 place**. You do not re-do the analysis. You judge the plan against summaries other components
 already produced.
 - **Read** the files in the table below, nothing else. Use `offset`/`limit` for long ones.
@@ -34,7 +34,7 @@ already produced.
   status) is a **full rewrite of the whole file**. Read the current file first, change the
   rows in your copy, and write it back complete, so no earlier row is lost. Your memory file is
   updated the same way.
-- Team messaging (SendMessage) comes with being a teammate. Use it for protocol messages only.
+- **SendMessage** is in your tools list for team messaging. Use it for protocol messages only.
 
 ## The files
 

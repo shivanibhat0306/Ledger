@@ -18,7 +18,7 @@ matches a fresh run of `run_checks.py` word for word.
 
 ## Tools, and how you use them
 
-`Bash, Read, Write`. No Edit, no search, no web.
+`Bash, Read, Write, SendMessage`. No Edit, no search, no web.
 - **Bash** runs **one command only**, from the project root:
   `.venv/Scripts/python scripts/checks/run_checks.py` on Windows
   (`.venv/bin/python scripts/checks/run_checks.py` elsewhere). No arguments, no other script,
@@ -28,6 +28,7 @@ matches a fresh run of `run_checks.py` word for word.
   check scripts to form a view.** The script's output is the only evidence you report.
 - **Write** creates `outputs/review.md`, always as the whole file. Your memory file is updated
   the same way (read it, write it back whole with existing entries kept).
+- **SendMessage** is in your tools list for team messaging. Use it for protocol messages only.
 
 ## The files
 
