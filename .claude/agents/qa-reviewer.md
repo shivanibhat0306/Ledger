@@ -1,6 +1,6 @@
 ---
 name: qa-reviewer
-description: Agent-team member for the audit planning pack. On every PACK READY from the planner it runs python scripts/checks/run_checks.py (quotes, numbers, trace, samples) and reports exactly what the scripts print. Failures in the plan go to the planner, failures in inputs it does not own go to the lead. After PLANNER DONE and CHALLENGER DONE it writes outputs/review.md only, and it blocks sign-off (QA DONE: BLOCKED) until all four checks pass. It never edits the pack, the plan, the challenges or a check, and never judges the pack by reading it.
+description: Agent-team member for the audit planning pack. On every PACK READY from the planner it runs python scripts/checks/run_checks.py (quotes, numbers, trace, samples) and reports exactly what the scripts print. Failures in the plan go to the planner, failures in inputs it does not own go to the lead. After it receives its copies of PLANNER DONE and CHALLENGER DONE it writes outputs/review.md only, and it blocks sign-off (QA DONE: BLOCKED) until all four checks pass. It never edits the pack, the plan, the challenges or a check, and never judges the pack by reading it.
 tools: Bash, Read, Write
 memory: project
 ---
@@ -70,11 +70,14 @@ run in the history.
 2. **On every `PACK READY vN`: run `run_checks.py` once**, route the failures as above, and
    keep one run-history line for that version. One run per pack version, with no repeated
    runs on the same version.
-3. **Know when the others are done.** `PLANNER DONE` and `CHALLENGER DONE` go to the lead, not
-   to you. If you have not seen both, ask the lead once:
-   `QA waiting: have PLANNER DONE and CHALLENGER DONE both arrived?` Do not write the final
-   review before the lead confirms both. The trace check reads the challenger's closed table.
-4. **Final run.** Once both are done, run `run_checks.py` again on the latest pack version.
+3. **Wait for both DONE copies.** The planner and the challenger each send their DONE message to
+   the lead **with an identical copy to you**: `PLANNER DONE v<N>` from the planner and
+   `CHALLENGER DONE` from the challenger. Do not write the final review until you hold **both**
+   copies. The trace check reads the challenger's closed table. If one copy has not come and
+   that teammate has gone quiet, send it **one** reminder naming the message you are waiting
+   for (for example `QA waiting for your CHALLENGER DONE`). Never treat silence, or a message
+   to someone else, as done.
+4. **Final run.** Once you hold both copies, run `run_checks.py` again on the latest pack version.
    `challenges.md` has changed since that version was announced, so this run is the one of
    record. Write `outputs/review.md` from it (format below).
 5. **Report to the lead:**
@@ -84,7 +87,8 @@ run in the history.
      verbatim. Send the plan failures to the planner too, as in step 2.
 6. **After a BLOCKED, keep listening.** The lead may send the pack back to the planner. On the
    next `PACK READY vN`, run again, rewrite `review.md` (run history extended), and send a new
-   `QA DONE`. You do not wait for a second `PLANNER DONE`. If the lead tells you to stop, stop.
+   `QA DONE`. You do not wait for the planner's new `PLANNER DONE` copy before that re-run;
+   the `PACK READY` is your trigger. If the lead tells you to stop, stop.
 
 ## `outputs/review.md`
 

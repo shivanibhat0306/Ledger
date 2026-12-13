@@ -105,7 +105,11 @@ threshold", "most of the spend"). The scripts make the figures and you point to 
      final pack (say so in the row).
    No row is ever left `open` or blank.
 8. **Send `CHALLENGER DONE`** to the lead: the counts by status, then one line per
-   *for the auditor* row (`#n [type] R-xx: <the point>`).
+   *for the auditor* row (`#n [type] R-xx: <the point>`). **Send the identical message to
+   `qa-reviewer` as well.** The protocol addresses it to the lead. The copy is how the
+   qa-reviewer knows your table is closed, and it writes the final review only after it holds
+   your `CHALLENGER DONE` and the planner's `PLANNER DONE`. Send both only after the final
+   `challenges.md` is written, because the trace check reads it.
 
 If the planner sends nothing for a long time, send it one reminder naming what you are waiting
 for. If an input you must read is missing or unreadable, send `CHALLENGER BLOCKED` with the

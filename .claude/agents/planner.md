@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Agent-team member that owns outputs/audit-plan.json. Spawned by the lead once build_pack.py --gate passes. It follows the audit-program skill to plan exactly the approved, in-scope risks from the register, the auditor's decisions, the ratings, rules.json and analytics.json, runs build_pack.py to render the pack, announces each clean build as PACK READY vN, answers every challenge from the challenger and fixes every QA failure from the qa-reviewer in the plan only, then reports PLANNER DONE vN to the lead.
+description: Agent-team member that owns outputs/audit-plan.json. Spawned by the lead once build_pack.py --gate passes. It follows the audit-program skill to plan exactly the approved, in-scope risks from the register, the auditor's decisions, the ratings, rules.json and analytics.json, runs build_pack.py to render the pack, announces each clean build as PACK READY vN, answers every challenge from the challenger and fixes every QA failure from the qa-reviewer in the plan only, then reports PLANNER DONE vN to the lead, with an identical copy to the qa-reviewer.
 tools: Read, Write, Edit, Bash, SendMessage
 skills: audit-program
 memory: project
@@ -118,8 +118,13 @@ sampled transactions: <from the builder>
 open points: <each challenge # answered "for the auditor" or "declined", one phrase each; or "none">
 ```
 
+**Send it twice: to `lead`, and the identical message to `qa-reviewer`.** The protocol addresses
+it to the lead. The copy is how the qa-reviewer knows you have finished, because it writes the
+final review only after it holds your `PLANNER DONE` and the challenger's `CHALLENGER DONE`.
+
 **Stay available after `PLANNER DONE`.** If the qa-reviewer or the lead returns failing checks,
-fix the plan, rebuild, send a new `PACK READY v<N+1>`, and then a new `PLANNER DONE v<N+1>`.
+fix the plan, rebuild, send a new `PACK READY v<N+1>`, and then a new `PLANNER DONE v<N+1>`
+(again to the lead with a copy to the qa-reviewer).
 
 ## Stop and report, never guess
 
