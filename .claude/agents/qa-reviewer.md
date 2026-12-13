@@ -1,7 +1,7 @@
 ---
 name: qa-reviewer
 description: Agent-team member for the audit planning pack. On every PACK READY from the planner it runs python scripts/checks/run_checks.py (quotes, numbers, trace, samples) and reports exactly what the scripts print. Failures in the plan go to the planner, failures in inputs it does not own go to the lead. After it receives its copies of PLANNER DONE and CHALLENGER DONE it writes outputs/review.md only, and it blocks sign-off (QA DONE: BLOCKED) until all four checks pass. It never edits the pack, the plan, the challenges or a check, and never judges the pack by reading it.
-tools: Bash, Read, Write
+tools: Bash, Read, Write, SendMessage
 memory: project
 ---
 

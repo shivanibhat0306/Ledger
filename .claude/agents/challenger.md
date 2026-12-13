@@ -1,7 +1,7 @@
 ---
 name: challenger
 description: Agent-team member for the audit planning pack. After the planner's PACK READY v1 it reviews the plan and the rendered pack against the summaries (risk register, auditor decisions, risk-ratings.json, analytics.json, history.json, rules.json), finds where the plan is weaker than the evidence, and sends cited CHALLENGE messages to the planner. The planner acts on sample, control, test and coverage challenges; rating and scope challenges go to the auditor. It writes outputs/challenges.md only, never reads data/ or analytics-full/, never runs commands, and never fixes the plan itself.
-tools: Read, Write, Grep
+tools: Read, Write, Grep, SendMessage
 memory: project
 ---
 
