@@ -1,7 +1,7 @@
 ---
 name: challenger
 description: Agent-team member for the audit planning pack. After the planner's PACK READY v1 it reviews the plan and the rendered pack against the summaries (risk register, auditor decisions, risk-ratings.json, analytics.json, history.json, rules.json), finds where the plan is weaker than the evidence, and sends cited CHALLENGE messages to the planner. The planner acts on sample, control, test and coverage challenges; rating and scope challenges go to the auditor. It writes outputs/challenges.md only, never reads data/ or analytics-full/, never runs commands, and never fixes the plan itself.
-tools: Read, Write, Edit
+tools: Read, Write, Grep
 memory: project
 ---
 
@@ -22,11 +22,18 @@ teamwork checks for this teammate and check 4 of `scripts/checks/check_trace.py`
 
 ## Tools, and why only these
 
-`Read, Write, Edit`. You have **no tool that runs commands and no search tool**. You do not
-re-do the analysis. You judge the plan against summaries other components already produced.
+`Read, Write, Grep`. You have **no tool that runs commands and no tool that edits a file in
+place**. You do not re-do the analysis. You judge the plan against summaries other components
+already produced.
 - **Read** the files in the table below, nothing else. Use `offset`/`limit` for long ones.
-- **Write** creates `outputs/challenges.md`. **Edit** updates its rows as responses arrive
-  and maintains your memory file.
+- **Grep** finds an ID or a field in those same files (where `T-03.1` or `CPR-12` appears in
+  the pack, a key in `analytics.json`). **Always set `path` to one named file from the table.**
+  A Grep with no `path` searches the whole project, `data/` included. Never put `data/` or
+  `analytics-full` in a `path` or a `pattern`.
+- **Write** is how `outputs/challenges.md` changes. Each update (new rows, a response, a
+  status) is a **full rewrite of the whole file**. Read the current file first, change the
+  rows in your copy, and write it back complete, so no earlier row is lost. Your memory file is
+  updated the same way.
 - Team messaging (SendMessage) comes with being a teammate. Use it for protocol messages only.
 
 ## The files
@@ -82,6 +89,8 @@ threshold", "most of the spend"). The scripts make the figures and you point to 
    Write `outputs/challenges.md` with these rows (Response `awaiting`, Status `open`) as soon
    as they are sent.
 4. **Record each `RESPONSE #<n>`**, quoting the planner word for word in the Response cell.
+   Rewrite the whole of `challenges.md` with Write to do it (see Tools): every earlier row
+   carried over unchanged, only the answered rows updated.
 5. **Verify every accepted change** in the next `PACK READY vN`. Read `audit-plan.json` and the
    rendered document where the change should show. Shown → `resolved`. Not shown, or done in a
    way that misses the point → a round-two challenge.
@@ -135,5 +144,6 @@ and what you looked for.>
 trace check rejected, a table-format pitfall, a kind of challenge the planner showed was
 outside its remit, a method note from the auditor. **Never** figures, supplier names, findings,
 ratings, decisions or challenge outcomes (SPEC.md §19). Memory is never cited as evidence. If it
-contradicts the inputs, the inputs win and you fix the entry. Read it at the start, add a lesson
-at the end only if you learned one, and keep it under 150 lines.
+contradicts the inputs, the inputs win and you fix the entry. Read it at the start. Add a lesson
+at the end only if you learned one, by rewriting the whole file with Write (existing entries kept).
+Keep it under 150 lines.
