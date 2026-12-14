@@ -1,0 +1,25 @@
+test,item,group,row_id,source_file,sheet_row,pay_date,supplier,amount,service,narrative
+T-6.2,1,DG-00559,Over500_2026_P02_-_published.xlsx:2246,Over500_2026_P02_-_published.xlsx,2246,2026-05-19,Phoenix Child Care Limited -The Grange School,32711.33,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,1,DG-00559,Over500_2026_P02_-_published.xlsx:2248,Over500_2026_P02_-_published.xlsx,2248,2026-05-19,Phoenix Child Care Limited -The Grange School,32711.33,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,2,DG-00534,Over500_2026_P03_-_published.xlsx:2191,Over500_2026_P03_-_published.xlsx,2191,2026-06-17,Oaklands SEN School Berkshire Limited,20534.9,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,2,DG-00534,Over500_2026_P03_-_published.xlsx:2192,Over500_2026_P03_-_published.xlsx,2192,2026-06-17,Oaklands SEN School Berkshire Limited,20534.9,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,2,DG-00534,Over500_2026_P03_-_published.xlsx:2193,Over500_2026_P03_-_published.xlsx,2193,2026-06-17,Oaklands SEN School Berkshire Limited,20534.9,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,2,DG-00534,Over500_2026_P03_-_published.xlsx:2314,Over500_2026_P03_-_published.xlsx,2314,2026-06-17,Oaklands SEN School Berkshire Limited,20534.9,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,2,DG-00534,Over500_2026_P03_-_published.xlsx:3108,Over500_2026_P03_-_published.xlsx,3108,2026-06-17,Oaklands SEN School Berkshire Limited,20534.9,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,3,DG-00185,Over500_2026_P04_-_published.xlsx:2229,Over500_2026_P04_-_published.xlsx,2229,2026-07-01,Brighter Living Care Ltd,19317.76,Adult Social Care,Private Contractors
+T-6.2,3,DG-00185,Over500_2026_P04_-_published.xlsx:2968,Over500_2026_P04_-_published.xlsx,2968,2026-07-01,Brighter Living Care Ltd,19317.76,Adult Social Care,Private Contractors
+T-6.2,4,DG-00646,Over500_2026_P03_-_published.xlsx:2157,Over500_2026_P03_-_published.xlsx,2157,2026-06-03,Sukhbir Singh and Harvinder Singh T/A Calcot Services for Children (CSFC),18768.75,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,4,DG-00646,Over500_2026_P03_-_published.xlsx:2158,Over500_2026_P03_-_published.xlsx,2158,2026-06-03,Sukhbir Singh and Harvinder Singh T/A Calcot Services for Children (CSFC),18768.75,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,4,DG-00646,Over500_2026_P03_-_published.xlsx:3102,Over500_2026_P03_-_published.xlsx,3102,2026-06-03,Sukhbir Singh and Harvinder Singh T/A Calcot Services for Children (CSFC),18768.75,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,5,DG-00146,Over500_2026_P04_-_published.xlsx:2483,Over500_2026_P04_-_published.xlsx,2483,2026-07-29,Arch Futures,18648.0,Adult Social Care,Private Contractors
+T-6.2,5,DG-00146,Over500_2026_P04_-_published.xlsx:2572,Over500_2026_P04_-_published.xlsx,2572,2026-07-29,Arch Futures,18648.0,Adult Social Care,Private Contractors
+T-6.2,6,DG-00617,Over500_2026_P02_-_published.xlsx:2211,Over500_2026_P02_-_published.xlsx,2211,2026-05-19,Remedicare Education Services Limited,18000.0,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,6,DG-00617,Over500_2026_P02_-_published.xlsx:2212,Over500_2026_P02_-_published.xlsx,2212,2026-05-19,Remedicare Education Services Limited,18000.0,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,7,DG-00469,Over500_2026_P03_-_published.xlsx:1440,Over500_2026_P03_-_published.xlsx,1440,2026-06-24,LIAISE LODDON LTD,14721.68,Adult Social Care,Private Contractors
+T-6.2,7,DG-00469,Over500_2026_P03_-_published.xlsx:1514,Over500_2026_P03_-_published.xlsx,1514,2026-06-24,LIAISE LODDON LTD,14721.68,Adult Social Care,Private Contractors
+T-6.2,8,DG-00190,Over500_2026_P04_-_published.xlsx:1843,Over500_2026_P04_-_published.xlsx,1843,2026-07-08,BROADMEAD RESTHOME LTD,14058.16,Adult Social Care,Private Contractors
+T-6.2,8,DG-00190,Over500_2026_P04_-_published.xlsx:1903,Over500_2026_P04_-_published.xlsx,1903,2026-07-08,BROADMEAD RESTHOME LTD,14058.16,Adult Social Care,Private Contractors
+T-6.2,9,DG-00484,Over500_2026_P02_-_published.xlsx:2219,Over500_2026_P02_-_published.xlsx,2219,2026-05-12,MARY HARE SCHOOL,13871.0,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,9,DG-00484,Over500_2026_P02_-_published.xlsx:2220,Over500_2026_P02_-_published.xlsx,2220,2026-05-12,MARY HARE SCHOOL,13871.0,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,10,DG-00691,Over500_2026_P02_-_published.xlsx:2234,Over500_2026_P02_-_published.xlsx,2234,2026-05-11,The Unicorn School,13771.0,Education (DSG Funded) & Other Education Grants,Other agencies
+T-6.2,10,DG-00691,Over500_2026_P02_-_published.xlsx:2235,Over500_2026_P02_-_published.xlsx,2235,2026-05-11,The Unicorn School,13771.0,Education (DSG Funded) & Other Education Grants,Other agencies

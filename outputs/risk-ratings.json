@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-13",
   "revision": {
-    "number": 1,
-    "changed": {"R-6": "amended", "R-10": "rejected"}
+    "number": 3,
+    "changed": {"R-6": "amended", "R-10": "rejected", "R-9": "amended"}
   },
   "scale": {
     "source": "council",
@@ -244,8 +244,8 @@
       "theme": "Approval of high-value awards at the right level",
       "statement": "The payment data cannot show whether higher-value contracts were awarded as Key Decisions or by the Executive as the rules require; this risk rests on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].",
       "likelihood": {
-        "score": 2,
-        "justification": "No test in the analytics can see the approval route of an award, so this rule-only risk scores 2 on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63]."
+        "score": 3,
+        "justification": "Auditor at the gate: \"likelihood should be 3 as during the team run challenger found out that the split purchase check did find 4 groups of payment to one supplier within 30 days and that would add up to the key decision level\"; the split purchases test found {{$.tests.split_purchases.by_threshold.T500000.general_procurement.windows}} general procurement windows at the Key Decision threshold [metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows], against the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63]."
       },
       "impact": {
         "score": 4,
@@ -254,6 +254,7 @@
       },
       "repeat_finding": {"applied": false, "history_id": null, "note": null},
       "evidence": [
+        {"cite": "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows", "label": "general procurement windows at the Key Decision threshold"},
         {"cite": "rule:CPR-04", "label": "award as a Key Decision above the Key Decision threshold"},
         {"cite": "rule:CPR-05", "label": "approval under Appendix A where delegation is lacking"},
         {"cite": "rule:CPR-62", "label": "Key Decision band"},
@@ -261,7 +262,8 @@
         {"cite": "history:AUD-01", "label": "Contract Letting, Reasonable Assurance"}
       ],
       "proposed_focus": "For a sample of the highest-value contracts, test whether the award decision was taken at the level Appendix A requires and recorded as a Key Decision where required.",
-      "recommend_in_scope": true
+      "recommend_in_scope": true,
+      "auditor_override": true
     }
   ],
   "excluded": [
@@ -271,8 +273,7 @@
     "Statutory thresholds are null: threshold_goods_services, threshold_works_concession, threshold_light_touch and threshold_relevant are not supplied in rules.json, so the tiers at the statutory Threshold were not tested in threshold clustering or split purchases. They stay null until the auditor supplies them with a source; rules that depend on them (for example CPR-11, CPR-14, CPR-31, CPR-58, CPR-60, CPR-61, CPR-67, CPR-68, CPR-75) are untested.",
     "Skipped test: threshold_clustering at the statutory Threshold (null parameter).",
     "Skipped test: split_purchases at the statutory Threshold (null parameter).",
-    "R-8 (waivers and exceptions) and R-9 (Key Decision and delegated-authority approvals) are rule-only: the payment data cannot show a waiver or an approval route, so likelihood is set at 2 by the rubric, not by evidence.",
-    "R-10 (grants) is scored 3 because the grant count is a population above the lowest quote threshold, not a test of award compliance; no rule in rules.json addresses grants directly (clause 1.6.2, which counts funding or a grant as a contract, was excluded as a definition).",
+    "R-8 (waivers and exceptions) and R-9 (Key Decision and delegated-authority approvals) are rule-only: the payment data cannot show a waiver or an approval route, so likelihood is set at 2 by the rubric, not by evidence; R-9's likelihood was raised to 3 by the auditor at the gate (an override, not a rubric score).",
     "R-6 (duplicate payments): most groups are placement payments, where identical repeated amounts can be regular charges; the financial impact uses the script's potential excess, which is an upper bound, not a confirmed loss.",
     "The spend data covers {{$.population.months_covered}} months; annualised estimates are estimates and are never used for scoring.",
     "Payments to suppliers published as 'Redacted' ({{$.population.excluded.redacted.rows}} rows) are excluded from every supplier-level test.",

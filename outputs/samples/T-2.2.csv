@@ -1,0 +1,31 @@
+test,item,group,row_id,source_file,sheet_row,pay_date,supplier,amount,service,narrative
+T-2.2,1,SW-00934,Over500_2026_P03_-_published.xlsx:2132,Over500_2026_P03_-_published.xlsx,2132,2026-06-09,PAYPOINT MOBILE & ONLINE,15451.51,Environment,Private Contractors
+T-2.2,1,SW-00934,Over500_2026_P03_-_published.xlsx:2131,Over500_2026_P03_-_published.xlsx,2131,2026-06-09,PAYPOINT MOBILE & ONLINE,14706.08,Environment,Private Contractors
+T-2.2,1,SW-00934,Over500_2026_P03_-_published.xlsx:2139,Over500_2026_P03_-_published.xlsx,2139,2026-06-09,PAYPOINT MOBILE & ONLINE,14227.57,Environment,Private Contractors
+T-2.2,2,SW-00975,Over500_2026_P03_-_published.xlsx:248,Over500_2026_P03_-_published.xlsx,248,2026-06-17,SOUTHERN COACH LINES LTD,7058.87,Education & SEND,Transport Hire
+T-2.2,2,SW-00975,Over500_2026_P03_-_published.xlsx:175,Over500_2026_P03_-_published.xlsx,175,2026-06-16,SOUTHERN COACH LINES LTD,6754.78,Education & SEND,Transport Hire
+T-2.2,2,SW-00975,Over500_2026_P03_-_published.xlsx:339,Over500_2026_P03_-_published.xlsx,339,2026-06-17,SOUTHERN COACH LINES LTD,6657.26,Education & SEND,Transport Hire
+T-2.2,3,SW-00757,Over500_2026_P02_-_published.xlsx:2192,Over500_2026_P02_-_published.xlsx,2192,2026-05-21,ARDENT,11692.5,Environment,Private Contractors
+T-2.2,3,SW-00757,Over500_2026_P03_-_published.xlsx:696,Over500_2026_P03_-_published.xlsx,696,2026-06-16,ARDENT,11188.0,Environment,Consultants
+T-2.2,3,SW-00757,Over500_2026_P02_-_published.xlsx:2189,Over500_2026_P02_-_published.xlsx,2189,2026-05-20,ARDENT,9343.75,Environment,Private Contractors
+T-2.2,4,SW-00883,Over500_2026_P03_-_published.xlsx:667,Over500_2026_P03_-_published.xlsx,667,2026-06-09,Home Front Ltd,17160.76,Community Services,Payment to contractor
+T-2.2,4,SW-00883,Over500_2026_P03_-_published.xlsx:697,Over500_2026_P03_-_published.xlsx,697,2026-06-25,Home Front Ltd,17160.76,Community Services,Payment to contractor
+T-2.2,4,SW-00883,Over500_2026_P03_-_published.xlsx:679,Over500_2026_P03_-_published.xlsx,679,2026-06-25,Home Front Ltd,15875.26,Community Services,Payment to contractor
+T-2.2,5,SW-00968,Over500_2026_P03_-_published.xlsx:208,Over500_2026_P03_-_published.xlsx,208,2026-06-03,Sikandar Hayat t/a Prompt Cars,17607.5,Education & SEND,Transport Hire
+T-2.2,5,SW-00968,Over500_2026_P03_-_published.xlsx:162,Over500_2026_P03_-_published.xlsx,162,2026-06-03,Sikandar Hayat t/a Prompt Cars,9944.0,Education & SEND,Transport Hire
+T-2.2,5,SW-00968,Over500_2026_P03_-_published.xlsx:254,Over500_2026_P03_-_published.xlsx,254,2026-06-04,Sikandar Hayat t/a Prompt Cars,2520.0,Education & SEND,Transport Hire
+T-2.2,6,SW-00818,Over500_2026_P04_-_published.xlsx:227,Over500_2026_P04_-_published.xlsx,227,2026-07-22,COMPASS EXECUTIVE CARS (UK) LTD,4455.0,Education & SEND,Transport Hire
+T-2.2,6,SW-00818,Over500_2026_P04_-_published.xlsx:478,Over500_2026_P04_-_published.xlsx,478,2026-07-21,COMPASS EXECUTIVE CARS (UK) LTD,3885.0,Education & SEND,Transport Hire
+T-2.2,6,SW-00818,Over500_2026_P04_-_published.xlsx:235,Over500_2026_P04_-_published.xlsx,235,2026-07-15,COMPASS EXECUTIVE CARS (UK) LTD,3654.0,Education & SEND,Transport Hire
+T-2.2,7,SW-00984,Over500_2026_P02_-_published.xlsx:747,Over500_2026_P02_-_published.xlsx,747,2026-05-18,SUMMIT CONTRACTORS BUILD LTD,18425.0,Development & Housing,Minor Works
+T-2.2,7,SW-00984,Over500_2026_P03_-_published.xlsx:735,Over500_2026_P03_-_published.xlsx,735,2026-06-08,SUMMIT CONTRACTORS BUILD LTD,16128.59,Development & Housing,Minor Works
+T-2.2,7,SW-00984,Over500_2026_P03_-_published.xlsx:736,Over500_2026_P03_-_published.xlsx,736,2026-06-11,SUMMIT CONTRACTORS BUILD LTD,6817.5,Development & Housing,Minor Works
+T-2.2,8,SW-00953,Over500_2026_P03_-_published.xlsx:688,Over500_2026_P03_-_published.xlsx,688,2026-06-01,R&A Haines Building Contractors,20332.89,Development & Housing,Minor Works
+T-2.2,8,SW-00953,Over500_2026_P03_-_published.xlsx:733,Over500_2026_P03_-_published.xlsx,733,2026-06-01,R&A Haines Building Contractors,9666.85,Development & Housing,Minor Works
+T-2.2,8,SW-00953,Over500_2026_P02_-_published.xlsx:743,Over500_2026_P02_-_published.xlsx,743,2026-05-12,R&A Haines Building Contractors,6063.14,Development & Housing,Minor Works
+T-2.2,9,SW-00773,Over500_2026_P02_-_published.xlsx:677,Over500_2026_P02_-_published.xlsx,677,2026-05-01,Bolinda UK Ltd,12000.0,Community Services,Payment to contractor
+T-2.2,9,SW-00773,Over500_2026_P02_-_published.xlsx:679,Over500_2026_P02_-_published.xlsx,679,2026-05-05,Bolinda UK Ltd,10500.0,Community Services,Payment to contractor
+T-2.2,9,SW-00773,Over500_2026_P02_-_published.xlsx:678,Over500_2026_P02_-_published.xlsx,678,2026-05-01,Bolinda UK Ltd,8000.0,Community Services,Payment to contractor
+T-2.2,10,SW-00954,Over500_2026_P03_-_published.xlsx:742,Over500_2026_P03_-_published.xlsx,742,2026-06-30,R&A Haines Building Contractors,18707.55,Development & Housing,Minor Works
+T-2.2,10,SW-00954,Over500_2026_P03_-_published.xlsx:740,Over500_2026_P03_-_published.xlsx,740,2026-06-30,R&A Haines Building Contractors,16600.0,Development & Housing,Minor Works
+T-2.2,10,SW-00954,Over500_2026_P04_-_published.xlsx:833,Over500_2026_P04_-_published.xlsx,833,2026-07-22,R&A Haines Building Contractors,7942.07,Development & Housing,Minor Works

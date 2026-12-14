@@ -1,0 +1,920 @@
+{
+  "generated_at": "2026-12-13",
+  "memo": {
+    "purpose": [
+      "This memo plans an internal audit of the council's procurement controls. It turns the risks the auditor approved at the register gate into control objectives, tests and transaction samples that can be carried into fieldwork.",
+      "Every pattern named here is a risk indicator to investigate and a control to test. Nothing in this pack says that any supplier, officer or service has acted wrongly."
+    ],
+    "background": [
+      "The council publishes its expenditure over the publication threshold. The audit population is that published data: payments totalling £{{$.population.total_gbp}} between {{$.population.date_min}} and {{$.population.date_max}}, covering {{$.population.months_covered}} months after exclusions.",
+      "Analytics run over every payment flagged {{$.tests.split_purchases.headline_general_procurement_windows}} general procurement windows where payments to one supplier together reach a threshold none reaches alone, {{$.tests.threshold_clustering.rows_flagged}} payments just below a quote or tender threshold, {{$.tests.spend_vs_award.flagged}} suppliers whose spend rate runs ahead of the contract's award rate, {{$.tests.off_contract.no_exact_match}} high-value suppliers with no exactly matching contract notice, {{$.tests.expired_notice_spend.suppliers}} suppliers paid after every matched notice had ended and {{$.tests.duplicates.same_timestamp.groups}} groups of same-amount payments in the same payment run.",
+      "Past audits on the related themes (Contract Letting, Accounts Payable and the purchase of residential and nursing care) gave Reasonable Assurance; none was adverse, so no repeat-finding uplift was applied to any rating."
+    ],
+    "approach": [
+      "For each approved risk the plan names the controls the Contract Rules require and tests each one on a sample drawn by script from the analytics files. Samples are sized by the approved risk score: ten items for a score of nine or more and five below it.",
+      "Samples focus on general procurement; care and education placements are sampled only under the placements risk, because the Rules exempt them from competition on conditions of their own [rule:CPR-74].",
+      "Where two tests draw from overlapping files and ask for the same document, the later test excludes the suppliers and payments already drawn, so no document is requested twice for the same payment. The deliberate overlaps are tests that ask for a different document for the same payment: the decision-level tests, which ask for the award decision record; the anti-splitting windows, which ask for the procurement route record; and the three-quote test under the threshold risk, which asks for the quote record rather than the variation approval or the decision record. Each step says so. Where the public data cannot carry the population (a contracts register entry, a board approval, a notice approval, a tender record), the test is a document test on the suppliers already sampled.",
+      "Each test follows the same order: obtain the record for the sampled item, compare it with the rule's requirement, and conclude against a stated pass condition. Exceptions are reported as matters for management to explain, not as conclusions on the data alone."
+    ],
+    "limitations": [
+      "The spend data lists published payments over the publication threshold only; lower-value purchases and purchase-card spend are not in the population.",
+      "The contracts data is a Contracts Finder notice export, not the council's contracts register: {{$.contracts.coverage_note}} A missing notice is a prompt to check the register, never evidence.",
+      "The statutory procurement thresholds are still null in rules.json. Rules that depend on them are listed as not tested, and the placements board-approval test is a document test until the auditor supplies the threshold with a source.",
+      "The spend-versus-award ratio compares an annualised estimate of three months of spend with an average award rate; a variation, extension or uneven profile can explain it.",
+      "Payments to suppliers published as 'Redacted' ({{$.population.excluded.redacted.rows}} rows) are excluded from every supplier-level test and sample.",
+      "Duplicate-payment groups measure a potential excess, which is an upper bound and not a confirmed loss; many groups are regular placement charges.",
+      "The decision-level samples band suppliers on an annualised estimate of period spend, not on Total Contract Value, which the public data does not carry; the drawn population can understate the Key Decision and Executive bands, and the contract value is confirmed from the award file.",
+      "The waiver and exception rules cited only by the waivers risk, which the auditor placed out of scope, have no control or test in this pack, although the coverage count includes them as cited by a rated risk.",
+      "The three-quote band test under the threshold risk (T-1.3) draws fewer than ten payments: only that many general procurement payments just below the three-quote threshold remain once the payments already drawn in T-2.2, which asks for the same quote record, are excluded. The programme states the number drawn."
+    ]
+  },
+  "risks": [
+    {
+      "id": "R-2",
+      "objective": "Obtain assurance that requirements are not split into smaller purchases, and that where a series of payments to one supplier forms one requirement the procurement route for the combined value was followed.",
+      "controls": [
+        {
+          "id": "C-2.1",
+          "control": "Each requirement is valued as a whole and is not split or disaggregated to avoid the Rules [rule:CPR-13]; the combined value sets the procurement route.",
+          "cites": [
+            "rule:CPR-13",
+            "metric:$.tests.split_purchases.headline_general_procurement_windows"
+          ]
+        },
+        {
+          "id": "C-2.2",
+          "control": "Where a combined goods or services requirement reaches the three-quote band, invitations to quote go via the Procurement Portal to at least three sources and a contract notice is published [rule:CPR-65].",
+          "cites": [
+            "rule:CPR-65",
+            "metric:$.tests.split_purchases.by_threshold.T25000.general_procurement.windows"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-2.1",
+          "control": "C-2.1",
+          "step": "For each sampled window obtain the purchase orders and invoices for the largest payments drawn. Compare the goods or services, dates and ordering officer with the anti-splitting rule [rule:CPR-13] to judge whether the payments were one requirement. Pass: the payments are separate requirements, or the combined value was used to choose the procurement route.",
+          "evidence": "Purchase orders, invoices, requisition records and the procurement route record for the requirement",
+          "cites": [
+            "rule:CPR-13",
+            "metric:$.tests.split_purchases.headline_general_procurement_windows"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "split-purchases-windows.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "order_by": "window_total",
+            "ids_column": "row_ids",
+            "key": "window_id",
+            "per_group_n": 3,
+            "n": 10,
+            "distinct_by": "supplier_norm"
+          },
+          "pbc": [
+            "Purchase orders for the sampled payments",
+            "Invoices for the sampled payments",
+            "Procurement route record for the requirement"
+          ]
+        },
+        {
+          "id": "T-2.2",
+          "control": "C-2.2",
+          "step": "For each sampled window at the three-quote threshold obtain the quote record for the combined requirement. Compare the number of invitations, the use of the Procurement Portal and the contract notice with [rule:CPR-65]. Pass: where the payments are one requirement, at least three invitations to quote were sent via the Portal and a contract notice was published before the order.",
+          "evidence": "Procurement Portal quote record, contract notice, award decision",
+          "cites": [
+            "rule:CPR-65",
+            "metric:$.tests.split_purchases.by_threshold.T25000.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "split-purchases-windows.csv",
+            "where": {
+              "dominant_tag": "general_procurement",
+              "threshold": 25000
+            },
+            "order_by": "window_total",
+            "ids_column": "row_ids",
+            "key": "window_id",
+            "per_group_n": 3,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.1"
+            ]
+          },
+          "pbc": [
+            "Procurement Portal quote records for the sampled payments",
+            "Published contract notice",
+            "Invoices for the sampled payments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-5",
+      "objective": "Obtain assurance that spend with a contracted supplier stays within the awarded value, or that any variation or extension behind higher spend was approved before the spend as the Rules require.",
+      "controls": [
+        {
+          "id": "C-5.1",
+          "control": "A variation of the scope of an existing contract has prior written approval at the level the Rules set [rule:CPR-73] before spend exceeds the awarded value.",
+          "cites": [
+            "rule:CPR-73",
+            "metric:$.tests.spend_vs_award.flagged"
+          ],
+          "owner": "Monitoring Officer and S151 Officer (below the Threshold); relevant board (greater than the Threshold)"
+        },
+        {
+          "id": "C-5.2",
+          "control": "An extension to an existing contract is approved by the S151 Officer [rule:CPR-72] before payments continue beyond the original term or value.",
+          "cites": [
+            "rule:CPR-72",
+            "metric:$.tests.spend_vs_award.flagged"
+          ],
+          "owner": "S151 Officer"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-5.1",
+          "control": "C-5.1",
+          "step": "For each sampled supplier obtain the contract file, the awarded value and the cumulative payments to date, and inspect the largest payments drawn. Compare the spend with the awarded value and any variation approval with [rule:CPR-73]. Pass: cumulative spend is within the awarded value, or a variation was approved in writing at the required level before the spend exceeded it.",
+          "evidence": "Signed contract, contract award report, variation approvals, supplier payment ledger",
+          "cites": [
+            "rule:CPR-73",
+            "metric:$.tests.spend_vs_award.flagged"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "spend-vs-award.csv",
+            "where": {
+              "flagged": "True"
+            },
+            "order_by": "ratio",
+            "per_group_n": 3,
+            "n": 10
+          },
+          "pbc": [
+            "Signed contract and contract award report",
+            "Variation and extension approvals",
+            "Supplier payment ledger for the contract term"
+          ]
+        },
+        {
+          "id": "T-5.2",
+          "control": "C-5.2",
+          "step": "For each supplier drawn in T-5.1 whose contract term has ended or been exceeded, obtain the extension record. Compare the approval and its date with [rule:CPR-72]. Pass: an extension approved by the S151 Officer exists and pre-dates the payments made after the original term.",
+          "evidence": "Extension approval record, contract file, contracts register entry",
+          "cites": [
+            "rule:CPR-72",
+            "metric:$.tests.spend_vs_award.flagged"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the contracts of the suppliers already drawn in T-5.1; no separate transaction sample, so the same payments are not requested twice."
+          },
+          "pbc": [
+            "Variation and extension approvals",
+            "Signed contract and contract award report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-9",
+      "objective": "Obtain assurance that higher-value contracts were awarded at the decision level the Rules require, as Key Decisions or by the Executive.",
+      "controls": [
+        {
+          "id": "C-9.1",
+          "control": "A contract award above the Key Decision value is taken as a Key Decision [rule:CPR-04]: within the Key Decision band by the relevant Service Director in consultation with the Portfolio Holder, on the recommendation of the relevant Executive Director, the S151 Officer and the Monitoring Officer, with the relevant board approving the written award report [rule:CPR-62], and with approval under Appendix A where delegation is lacking [rule:CPR-05]. Every contract is entered under a decision of the Council, the Executive or within the Scheme of Delegation [rule:CPR-02].",
+          "cites": [
+            "rule:CPR-04",
+            "rule:CPR-62",
+            "rule:CPR-05",
+            "rule:CPR-02",
+            "metric:$.tests.high_value_suppliers.suppliers",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ],
+          "owner": "relevant Service Director in consultation with the relevant Portfolio Holder (Key Decision; following recommendation by the relevant Executive Director, S151 officer and Monitoring Officer); relevant board"
+        },
+        {
+          "id": "C-9.2",
+          "control": "A contract in the highest value band is approved by the Executive and reported to it quarterly [rule:CPR-63].",
+          "cites": [
+            "rule:CPR-63",
+            "metric:$.tests.high_value_suppliers.suppliers"
+          ],
+          "owner": "Executive"
+        },
+        {
+          "id": "C-9.3",
+          "control": "A works, concession or light touch contract above the Key Decision value is let by a full competitive tender with at least five written tenders sought via the Procurement Portal, whichever side of the statutory Threshold it falls [rule:CPR-67] [rule:CPR-68].",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-68",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-9.1",
+          "control": "C-9.1",
+          "step": "For each sampled supplier whose annualised spend estimate falls in the Key Decision band obtain the award decision record, the written award report and the contract value from the award file (the estimate only selects the sample). Compare the decision maker, the recommendations, the Key Decision record and the board approval with [rule:CPR-04] and [rule:CPR-62]. Check that the decision record shows the contract was entered under a decision of the Council, the Executive or within the Scheme of Delegation [rule:CPR-02]. Pass: the award was taken as a recorded Key Decision by the required decision maker on the required recommendations, the relevant board approved the written award report, and the decision record shows the contract was entered under a decision of the Council, the Executive or within the Scheme of Delegation [rule:CPR-02]. Some suppliers may also be drawn under R-1, R-2, R-3, R-4 or R-5; this test asks for the award decision record, a different document, so payments are not excluded.",
+          "evidence": "Key Decision record, Forward Plan entry, delegated decision record, contract award report",
+          "cites": [
+            "rule:CPR-04",
+            "rule:CPR-62",
+            "rule:CPR-02",
+            "metric:$.tests.high_value_suppliers.suppliers",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "high-value-suppliers.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "where_min": {
+              "annualised_estimate": 500000
+            },
+            "where_max": {
+              "annualised_estimate": 2500000
+            },
+            "order_by": "annualised_estimate",
+            "per_group_n": 2,
+            "n": 10
+          },
+          "pbc": [
+            "Key Decision and delegated decision records",
+            "Written award report and the relevant board's approval",
+            "Signed contract and contract award report"
+          ]
+        },
+        {
+          "id": "T-9.2",
+          "control": "C-9.2",
+          "step": "For each sampled supplier whose annualised spend estimate reaches the Executive approval band obtain the Executive decision, the quarterly report and the contract value from the award file (the estimate only selects the sample). Compare them with [rule:CPR-63]. Pass: the Executive approved the award and it was reported to the Executive. Payments drawn under other risks are not excluded, because this test asks for the Executive decision, a different document.",
+          "evidence": "Executive decision record and minutes, quarterly report to the Executive",
+          "cites": [
+            "rule:CPR-63",
+            "metric:$.tests.high_value_suppliers.suppliers",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "high-value-suppliers.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "where_min": {
+              "annualised_estimate": 2500000
+            },
+            "order_by": "annualised_estimate",
+            "per_group_n": 2,
+            "n": 10
+          },
+          "pbc": [
+            "Executive decision records and minutes",
+            "Signed contract and contract award report"
+          ]
+        },
+        {
+          "id": "T-9.3",
+          "control": "C-9.1",
+          "step": "For each sampled general procurement window whose combined payments to one supplier exceed the Key Decision value obtain the purchase orders for the largest payments drawn and the award decision record for the requirement. Compare the requirement and its decision route with [rule:CPR-04] and [rule:CPR-62]. Pass: the payments fall under a contract awarded as a recorded Key Decision by the required decision maker, or they are separate requirements each approved at its own level. Windows also drawn in T-2.1 are deliberately kept, because this test asks for the Key Decision record, a different document from the procurement route record. A supplier also drawn in T-9.1 is kept: one award decision record answers both tests, so it is requested once.",
+          "evidence": "Purchase orders, Key Decision record, Forward Plan entry, contract award report",
+          "cites": [
+            "rule:CPR-04",
+            "rule:CPR-62",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "split-purchases-windows.csv",
+            "where": {
+              "dominant_tag": "general_procurement",
+              "threshold": 500000
+            },
+            "order_by": "window_total",
+            "ids_column": "row_ids",
+            "key": "window_id",
+            "per_group_n": 3,
+            "n": 10
+          },
+          "pbc": [
+            "Purchase orders for the sampled payments",
+            "Key Decision and delegated decision records",
+            "Signed contract and contract award report"
+          ]
+        },
+        {
+          "id": "T-9.4",
+          "control": "C-9.3",
+          "step": "For each supplier or window drawn in T-9.1 and T-9.3 whose contract is for works, a concession or light touch services, obtain the tender record. Compare the number of written tenders sought and the use of the Procurement Portal with [rule:CPR-67] and [rule:CPR-68]. Pass: a full competitive tender was run and at least five written tenders were sought via the Portal before the award.",
+          "evidence": "Procurement Portal tender record, tender opening record, contract award report",
+          "cites": [
+            "rule:CPR-67",
+            "rule:CPR-68",
+            "metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the tender records of the suppliers and windows already drawn in T-9.1 and T-9.3; the contract type and tender record are not in the public data, so there is no separate transaction sample."
+          },
+          "pbc": [
+            "Procurement Portal tender records for the sampled contracts",
+            "Signed contract and contract award report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-1",
+      "objective": "Obtain assurance that purchases near a quotation or tender threshold were quoted, tendered and published as the Rules require for the value of the whole requirement.",
+      "controls": [
+        {
+          "id": "C-1.1",
+          "control": "For a requirement in the lowest quote band at least one quote is sought from an appropriate source [rule:CPR-64].",
+          "cites": [
+            "rule:CPR-64",
+            "metric:$.tests.threshold_clustering.by_threshold.T1000.below_count"
+          ]
+        },
+        {
+          "id": "C-1.2",
+          "control": "Every invitation to tender for a goods or services contract above the tender-publication threshold is published [rule:CPR-07].",
+          "cites": [
+            "rule:CPR-07",
+            "metric:$.tests.threshold_clustering.by_threshold.T5000.below_count"
+          ]
+        },
+        {
+          "id": "C-1.3",
+          "control": "A requirement at or above the three-quote threshold is quoted via the Procurement Portal to at least three sources with a published contract notice [rule:CPR-65].",
+          "cites": [
+            "rule:CPR-65",
+            "metric:$.tests.threshold_clustering.by_threshold.T25000.below_count"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-1.1",
+          "control": "C-1.1",
+          "step": "For each sampled payment just below the one-quote threshold obtain the purchase order and the related orders with the same supplier. Compare the value of the whole requirement and the quote record with [rule:CPR-64]. Pass: the whole requirement is below the band, or at least one quote was obtained before the order.",
+          "evidence": "Purchase order, quote record, invoice",
+          "cites": [
+            "rule:CPR-64",
+            "metric:$.tests.threshold_clustering.by_threshold.T1000.below_count"
+          ],
+          "sample": {
+            "kind": "rows",
+            "source": "threshold-clustering.csv",
+            "where": {
+              "tag": "general_procurement",
+              "threshold": 1000
+            },
+            "order_by": "Net amount",
+            "distinct_by": "supplier_norm",
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.1",
+              "T-2.2"
+            ]
+          },
+          "pbc": [
+            "Purchase orders for the sampled payments",
+            "Quote records for the sampled payments",
+            "Invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-1.2",
+          "control": "C-1.2",
+          "step": "For each sampled payment just below the tender-publication threshold obtain the purchase order and the contract value of the whole requirement. Compare the value and any published invitation to tender with [rule:CPR-07]. Pass: the whole requirement is below the publication threshold, or the invitation to tender was published.",
+          "evidence": "Purchase order, quote or tender record, published invitation to tender",
+          "cites": [
+            "rule:CPR-07",
+            "metric:$.tests.threshold_clustering.by_threshold.T5000.below_count"
+          ],
+          "sample": {
+            "kind": "rows",
+            "source": "threshold-clustering.csv",
+            "where": {
+              "tag": "general_procurement",
+              "threshold": 5000
+            },
+            "order_by": "Net amount",
+            "distinct_by": "supplier_norm",
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.1",
+              "T-2.2"
+            ]
+          },
+          "pbc": [
+            "Purchase orders for the sampled payments",
+            "Quote records for the sampled payments",
+            "Published invitation to tender"
+          ]
+        },
+        {
+          "id": "T-1.3",
+          "control": "C-1.3",
+          "step": "For each sampled payment just below the three-quote threshold obtain the quote record and the value of the whole requirement. Compare the number of quotes, the use of the Procurement Portal and any contract notice with [rule:CPR-64] and [rule:CPR-65]. Pass: the whole requirement is below the three-quote band and a quote exists, or three quotes via the Portal and a published notice exist and pre-date the order. Payments already drawn in T-2.2 are excluded, because that test asks for the same quote record; a supplier also drawn in T-2.1, T-5.1 or T-9.1 is deliberately kept, because those tests ask for a different document (the procurement route record, the variation approval, the award decision record).",
+          "evidence": "Procurement Portal quote record, purchase order, contract notice",
+          "cites": [
+            "rule:CPR-65",
+            "rule:CPR-64",
+            "metric:$.tests.threshold_clustering.by_threshold.T25000.below_count"
+          ],
+          "sample": {
+            "kind": "rows",
+            "source": "threshold-clustering.csv",
+            "where": {
+              "tag": "general_procurement",
+              "threshold": 25000
+            },
+            "order_by": "Net amount",
+            "distinct_by": "supplier_norm",
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.2"
+            ]
+          },
+          "pbc": [
+            "Procurement Portal quote records for the sampled payments",
+            "Purchase orders for the sampled payments",
+            "Published contract notice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-3",
+      "objective": "Obtain assurance that suppliers paid above the contract-notice publication threshold were engaged under a compliant, recorded award, using the council's own contracts register rather than the published notices alone.",
+      "controls": [
+        {
+          "id": "C-3.1",
+          "control": "A contract at or above the three-quote threshold is let after invitations to quote via the Procurement Portal to at least three sources and a published contract notice [rule:CPR-65], or for works, concession and light touch contracts the equivalent route [rule:CPR-66]. The resulting contract is put in writing in a form approved by the Monitoring Officer [rule:CPR-34].",
+          "cites": [
+            "rule:CPR-65",
+            "rule:CPR-66",
+            "rule:CPR-34",
+            "metric:$.tests.off_contract.no_exact_match"
+          ]
+        },
+        {
+          "id": "C-3.2",
+          "control": "Every contract award is notified so that it is recorded on the Council Contracts Register [rule:CPR-36], and the register of contracts is published [rule:CPR-08].",
+          "cites": [
+            "rule:CPR-36",
+            "rule:CPR-08",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "owner": "relevant Service Director"
+        },
+        {
+          "id": "C-3.3",
+          "control": "Where an award relies on an exemption from competition, either because the contract is excluded under the Procurement Legislation [rule:CPR-69] or because it is awarded under a Purchasing Scheme with no further competition [rule:CPR-71], the Monitoring Officer gives prior written approval and, where applicable, the relevant board approves.",
+          "cites": [
+            "rule:CPR-69",
+            "rule:CPR-71",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "owner": "Monitoring Officer; relevant board where applicable"
+        },
+        {
+          "id": "C-3.4",
+          "control": "Every contract notice published on the CDP is approved and issued by the Service Lead for Procurement and Commissioning or their delegate [rule:CPR-12].",
+          "cites": [
+            "rule:CPR-12",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "owner": "Service Lead for Procurement and Commissioning or their delegate"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-3.1",
+          "control": "C-3.1",
+          "step": "For each sampled supplier with no exact notice match obtain the award file behind the largest payments drawn. Compare the quotes, the Portal record and the contract notice with [rule:CPR-65] or [rule:CPR-66] for the contract type. Check that the signed contract is in writing in a form approved by the Monitoring Officer [rule:CPR-34]. Pass: a compliant award exists, the signed contract is in the approved form, with the required quotes and a published notice, or an exemption is relied on and carries the prior written approval that [rule:CPR-69] or [rule:CPR-71] requires (tested in T-3.3).",
+          "evidence": "Contract award report, Procurement Portal quote record, contract notice, signed contract",
+          "cites": [
+            "rule:CPR-65",
+            "rule:CPR-66",
+            "rule:CPR-34",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "off-contract.csv",
+            "where": {
+              "dominant_tag": "general_procurement"
+            },
+            "where_not_match": {
+              "match_class": "^exact$"
+            },
+            "order_by": "total_gbp",
+            "per_group_n": 3,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-5.1",
+              "T-2.1",
+              "T-2.2",
+              "T-1.1",
+              "T-1.2",
+              "T-1.3"
+            ]
+          },
+          "pbc": [
+            "Signed contract and contract award report",
+            "Procurement Portal quote records for the sampled payments",
+            "Published contract notice"
+          ]
+        },
+        {
+          "id": "T-3.2",
+          "control": "C-3.2",
+          "step": "For each supplier drawn in T-3.1 obtain the council's contracts register entry. Compare the entry with the award and the published register as [rule:CPR-36] and [rule:CPR-08] require. Pass: the contract is on the register with its value and duration, and appears in the published register.",
+          "evidence": "Council contracts register entry, published register of contracts",
+          "cites": [
+            "rule:CPR-36",
+            "rule:CPR-08",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the register entries of the suppliers already drawn in T-3.1; the register is held outside the public data, so there is no separate transaction sample."
+          },
+          "pbc": [
+            "Council contracts register extract"
+          ]
+        },
+        {
+          "id": "T-3.3",
+          "control": "C-3.3",
+          "step": "For each supplier drawn in T-3.1 whose award relies on an exemption from competition, obtain the exemption record. Compare the approval, its date and any board approval with [rule:CPR-69] or [rule:CPR-71], whichever the exemption claims. Pass: the Monitoring Officer's written approval, and the relevant board's approval where applicable, exist and pre-date the award.",
+          "evidence": "Exemption record, Monitoring Officer's written approval, relevant board minutes",
+          "cites": [
+            "rule:CPR-69",
+            "rule:CPR-71",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the exemption records of the suppliers already drawn in T-3.1; exemptions are not visible in the public data, so there is no separate transaction sample."
+          },
+          "pbc": [
+            "Monitoring Officer's prior written approval of exemptions",
+            "Relevant board minutes and decision records"
+          ]
+        },
+        {
+          "id": "T-3.4",
+          "control": "C-3.4",
+          "step": "For each supplier drawn in T-3.1 whose award has a published contract notice, obtain the notice and its approval record. Compare who approved and issued the notice with [rule:CPR-12]. Pass: the notice was approved and issued by the Service Lead for Procurement and Commissioning or their delegate before publication.",
+          "evidence": "Published contract notice, notice approval and issue record",
+          "cites": [
+            "rule:CPR-12",
+            "metric:$.tests.off_contract.no_exact_match"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the contract notices of the suppliers already drawn in T-3.1; the notice approval is held in council records, so there is no separate transaction sample."
+          },
+          "pbc": [
+            "Published contract notice",
+            "Contract notice approval records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-4",
+      "objective": "Obtain assurance that payments to a supplier after its contract term ended were made under an approved extension or a new compliant award.",
+      "controls": [
+        {
+          "id": "C-4.1",
+          "control": "An extension to an existing contract is approved by the S151 Officer [rule:CPR-72] before payments continue past the contract's end date.",
+          "cites": [
+            "rule:CPR-72",
+            "metric:$.tests.expired_notice_spend.suppliers"
+          ],
+          "owner": "S151 Officer"
+        },
+        {
+          "id": "C-4.2",
+          "control": "Any extension or new award is notified so that it is recorded on the Council Contracts Register [rule:CPR-36].",
+          "cites": [
+            "rule:CPR-36",
+            "metric:$.tests.expired_notice_spend.suppliers"
+          ],
+          "owner": "relevant Service Director"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-4.1",
+          "control": "C-4.1",
+          "step": "For each sampled supplier obtain the contract file and any extension approval for the largest payments drawn. Compare the approval and its date with [rule:CPR-72]. Pass: an extension approved by the S151 Officer, or a new compliant award, exists and pre-dates the payments.",
+          "evidence": "Extension approval record, contract file, contract award report",
+          "cites": [
+            "rule:CPR-72",
+            "metric:$.tests.expired_notice_spend.suppliers"
+          ],
+          "sample": {
+            "kind": "suppliers",
+            "source": "expired-notice-spend.csv",
+            "order_by": "total_gbp",
+            "per_group_n": 3,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-5.1",
+              "T-3.1"
+            ]
+          },
+          "pbc": [
+            "Variation and extension approvals",
+            "Signed contract and contract award report",
+            "Invoices for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-4.2",
+          "control": "C-4.2",
+          "step": "For each supplier drawn in T-4.1 obtain the council's contracts register entry. Compare the recorded term and any extension with [rule:CPR-36]. Pass: the register shows the extension or new award covering the payment dates.",
+          "evidence": "Council contracts register entry",
+          "cites": [
+            "rule:CPR-36",
+            "metric:$.tests.expired_notice_spend.suppliers"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test on the register entries of the suppliers already drawn in T-4.1; the register is held outside the public data, so there is no separate transaction sample."
+          },
+          "pbc": [
+            "Council contracts register extract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-6",
+      "objective": "Obtain assurance that accounts payable controls ensure each payment is made once, against a distinct valid and undisputed invoice.",
+      "controls": [
+        {
+          "id": "C-6.1",
+          "control": "Each payment is made against a distinct valid, undisputed invoice, as the contract payment terms require [rule:CPR-47], and accounts payable duplicate checks stop a second payment of the same invoice.",
+          "cites": [
+            "rule:CPR-47",
+            "metric:$.tests.duplicates.same_timestamp.groups",
+            "history:AUD-15"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-6.1",
+          "control": "C-6.1",
+          "step": "For each sampled general procurement group obtain the invoice behind every payment in the group. Compare invoice numbers, dates and goods or services with the payment terms [rule:CPR-47]. Pass: each payment matches a distinct valid invoice, or a second payment was identified and recovered.",
+          "evidence": "Invoices, accounts payable duplicate-check report, credit notes or recovery records",
+          "cites": [
+            "rule:CPR-47",
+            "metric:$.tests.duplicates.same_timestamp.general_procurement_groups"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "duplicates-groups.csv",
+            "where": {
+              "tier": "same_timestamp",
+              "tag": "general_procurement"
+            },
+            "order_by": "amount",
+            "ids_column": "row_ids",
+            "key": "group_id",
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.1",
+              "T-2.2"
+            ]
+          },
+          "pbc": [
+            "Invoices for the sampled payments",
+            "Accounts payable duplicate-check report",
+            "Credit notes or recovery records"
+          ]
+        },
+        {
+          "id": "T-6.2",
+          "control": "C-6.1",
+          "step": "For each sampled placement group obtain the invoices and the placement agreement. Compare each payment with the agreed charges and the payment terms [rule:CPR-47]. Pass: each payment is a distinct agreed charge for a distinct period or person, or a second payment was identified and recovered.",
+          "evidence": "Invoices, placement agreements, accounts payable duplicate-check report",
+          "cites": [
+            "rule:CPR-47",
+            "metric:$.tests.duplicates.same_timestamp.placement_groups"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "duplicates-groups.csv",
+            "where": {
+              "tier": "same_timestamp",
+              "tag": "care_or_education_placement"
+            },
+            "order_by": "amount",
+            "ids_column": "row_ids",
+            "key": "group_id",
+            "n": 10,
+            "distinct_by": "supplier_norm"
+          },
+          "pbc": [
+            "Invoices for the sampled payments",
+            "Placement agreements for the sampled payments",
+            "Accounts payable duplicate-check report"
+          ]
+        },
+        {
+          "id": "T-6.3",
+          "control": "C-6.1",
+          "step": "For each sampled general procurement group of same-amount payments made on different dates obtain the invoice behind every payment in the group. Compare invoice numbers, dates, periods and goods or services with the payment terms [rule:CPR-47]. Pass: each payment matches a distinct valid invoice for a distinct supply or period, or a second payment was identified and recovered. Payments drawn in earlier tests that also ask for the invoices are excluded; a supplier also drawn in T-5.1, T-9.1, T-9.3, T-1.2, T-1.3 or T-3.1 is deliberately kept, because those tests ask for a different document (the contract, the award decision record, the purchase order or the quote record).",
+          "evidence": "Invoices, accounts payable duplicate-check report, credit notes or recovery records",
+          "cites": [
+            "rule:CPR-47",
+            "metric:$.tests.duplicates.different_time.general_procurement_groups"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "duplicates-groups.csv",
+            "where": {
+              "tier": "different_time",
+              "tag": "general_procurement"
+            },
+            "order_by": "amount",
+            "ids_column": "row_ids",
+            "key": "group_id",
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-2.1",
+              "T-2.2",
+              "T-1.1",
+              "T-4.1",
+              "T-6.1"
+            ],
+            "distinct_by": "supplier_norm"
+          },
+          "pbc": [
+            "Invoices for the sampled payments",
+            "Accounts payable duplicate-check report",
+            "Credit notes or recovery records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-7",
+      "objective": "Obtain assurance that the placements exemption is applied only on its conditions: the reasons for the choice of provider are recorded, and higher-value arrangements are approved by the relevant board.",
+      "controls": [
+        {
+          "id": "C-7.1",
+          "control": "For each individual placement or care package the reasons for the choice of provider are recorded on the individual's case notes [rule:CPR-74].",
+          "cites": [
+            "rule:CPR-74",
+            "metric:$.tests.split_purchases.by_threshold.T25000.placements.windows",
+            "history:AUD-18"
+          ],
+          "owner": "Service Directors"
+        },
+        {
+          "id": "C-7.2",
+          "control": "Where the exemption is applied to an arrangement above the statutory Threshold, the contract is approved by the relevant board [rule:CPR-75].",
+          "cites": [
+            "rule:CPR-75",
+            "metric:$.tests.high_value_suppliers.by_dominant_tag.care_or_education_placement.suppliers"
+          ],
+          "owner": "relevant board"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T-7.1",
+          "control": "C-7.1",
+          "step": "For each sampled placement window obtain the case notes for the largest payments drawn. Compare the recorded reasons for the choice of provider with [rule:CPR-74]. Pass: the case notes record the reasons for the choice of provider before the placement started.",
+          "evidence": "Case notes, placement agreement, provider selection record",
+          "cites": [
+            "rule:CPR-74",
+            "metric:$.tests.split_purchases.by_threshold.T25000.placements.windows"
+          ],
+          "sample": {
+            "kind": "groups",
+            "source": "split-purchases-windows.csv",
+            "where": {
+              "dominant_tag": "care_or_education_placement"
+            },
+            "order_by": "window_total",
+            "ids_column": "row_ids",
+            "key": "window_id",
+            "distinct_by": "supplier_norm",
+            "per_group_n": 2,
+            "n": 10,
+            "exclude_drawn_in": [
+              "T-6.2"
+            ]
+          },
+          "pbc": [
+            "Case notes recording the choice of provider",
+            "Placement agreements for the sampled payments"
+          ]
+        },
+        {
+          "id": "T-7.2",
+          "control": "C-7.2",
+          "step": "Obtain the relevant board's approvals of exempted placement arrangements for the period. Compare them with the approval requirement in [rule:CPR-75] for the arrangements drawn in T-7.1. Pass: each arrangement whose value exceeds the Threshold, once the auditor supplies it, has a recorded board approval.",
+          "evidence": "Relevant board minutes and decision records",
+          "cites": [
+            "rule:CPR-75",
+            "metric:$.tests.high_value_suppliers.by_dominant_tag.care_or_education_placement.suppliers"
+          ],
+          "sample": {
+            "kind": "none",
+            "note": "Document test: the statutory Threshold is null in rules.json, so no value band can be drawn from the data until the auditor supplies it with a source."
+          },
+          "pbc": [
+            "Relevant board minutes and decision records"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules_not_tested": [
+    {
+      "reason": "Evidence is held in council records outside the public data; not tested in this audit",
+      "rule_ids": [
+        "CPR-03",
+        "CPR-09",
+        "CPR-10",
+        "CPR-15",
+        "CPR-16",
+        "CPR-17",
+        "CPR-18",
+        "CPR-19",
+        "CPR-20",
+        "CPR-30",
+        "CPR-32",
+        "CPR-33",
+        "CPR-35",
+        "CPR-37",
+        "CPR-38",
+        "CPR-39",
+        "CPR-40",
+        "CPR-41",
+        "CPR-42",
+        "CPR-43",
+        "CPR-44",
+        "CPR-45",
+        "CPR-46",
+        "CPR-48",
+        "CPR-49",
+        "CPR-50",
+        "CPR-51",
+        "CPR-52",
+        "CPR-53",
+        "CPR-54",
+        "CPR-55",
+        "CPR-56",
+        "CPR-57",
+        "CPR-59",
+        "CPR-70"
+      ]
+    },
+    {
+      "reason": "Definition or general duty with no testable action: the published payment data this duty produces is the audit population itself",
+      "rule_ids": [
+        "CPR-06"
+      ]
+    },
+    {
+      "reason": "Relates to a risk the auditor placed out of scope",
+      "rule_ids": [
+        "CPR-23",
+        "CPR-24",
+        "CPR-25",
+        "CPR-27",
+        "CPR-29"
+      ]
+    },
+    {
+      "reason": "Depends on a statutory threshold still null in rules.json; cannot be tested until the auditor supplies it with a source",
+      "rule_ids": [
+        "CPR-01",
+        "CPR-11",
+        "CPR-14",
+        "CPR-31",
+        "CPR-58",
+        "CPR-60",
+        "CPR-61"
+      ]
+    }
+  ]
+}

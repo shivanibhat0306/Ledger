@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-13",
+  "figures": {
+    "sample_recipe_values": [
+      2.0,
+      3.0,
+      10.0,
+      1000.0,
+      5000.0,
+      25000.0,
+      500000.0,
+      2500000.0
+    ],
+    "approved_in_scope": 8,
+    "not_in_scope": 2,
+    "register_risks": 9,
+    "controls": 19,
+    "tests": 22,
+    "sampled_transactions": 263,
+    "sampled_gbp": 27415701.02,
+    "rules_total": 75,
+    "rules_cited": 27,
+    "rules_not_tested": 48,
+    "register_revision": 3,
+    "decisions": 10,
+    "pbc_items": 38
+  }
+}

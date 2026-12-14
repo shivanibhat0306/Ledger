@@ -1,0 +1,21 @@
+test,item,group,row_id,source_file,sheet_row,pay_date,supplier,amount,service,narrative
+T-6.3,1,DG-00688,Over500_2026_P02_-_published.xlsx:2160,Over500_2026_P02_-_published.xlsx,2160,2026-05-12,TWO SAINTS LTD,27147.69,Development & Housing,Private Contractors
+T-6.3,1,DG-00688,Over500_2026_P02_-_published.xlsx:2161,Over500_2026_P02_-_published.xlsx,2161,2026-05-13,TWO SAINTS LTD,27147.69,Development & Housing,Private Contractors
+T-6.3,2,DG-00550,Over500_2026_P02_-_published.xlsx:8,Over500_2026_P02_-_published.xlsx,8,2026-05-13,Pavillion Publishing and Media Ltd,9084.6,Adult Social Care,Training
+T-6.3,2,DG-00550,Over500_2026_P02_-_published.xlsx:643,Over500_2026_P02_-_published.xlsx,643,2026-05-14,Pavillion Publishing and Media Ltd,9084.6,Executive Director People - Children's Services,Subscriptions
+T-6.3,3,DG-00472,Over500_2026_P03_-_published.xlsx:459,Over500_2026_P03_-_published.xlsx,459,2026-06-25,LOCAL GOVERNMENT PROPERTY CONSULTANTS (LGPC),4925.0,"Finance, Property & Procurement",Professional Fees
+T-6.3,3,DG-00472,Over500_2026_P03_-_published.xlsx:467,Over500_2026_P03_-_published.xlsx,467,2026-06-25,LOCAL GOVERNMENT PROPERTY CONSULTANTS (LGPC),4925.0,"Finance, Property & Procurement",Professional Fees
+T-6.3,4,DG-00188,Over500_2026_P03_-_published.xlsx:427,Over500_2026_P03_-_published.xlsx,427,2026-06-17,BRITISH TELECOM,4364.06,"Transformation, Customer & ICT",Telephones
+T-6.3,4,DG-00188,Over500_2026_P03_-_published.xlsx:431,Over500_2026_P03_-_published.xlsx,431,2026-06-17,BRITISH TELECOM,4364.06,"Transformation, Customer & ICT",Telephones
+T-6.3,5,DG-00316,Over500_2026_P02_-_published.xlsx:202,Over500_2026_P02_-_published.xlsx,202,2026-05-06,CRESCENT SIGNS LTD,2300.0,Environment,Direct Transport Costs
+T-6.3,5,DG-00316,Over500_2026_P02_-_published.xlsx:203,Over500_2026_P02_-_published.xlsx,203,2026-05-13,CRESCENT SIGNS LTD,2300.0,Environment,Direct Transport Costs
+T-6.3,6,DG-00694,Over500_2026_P02_-_published.xlsx:233,Over500_2026_P02_-_published.xlsx,233,2026-05-05,Valley Cars,2004.0,Education & SEND,Transport Hire
+T-6.3,6,DG-00694,Over500_2026_P02_-_published.xlsx:234,Over500_2026_P02_-_published.xlsx,234,2026-05-06,Valley Cars,2004.0,Education & SEND,Transport Hire
+T-6.3,7,DG-00401,Over500_2026_P04_-_published.xlsx:128,Over500_2026_P04_-_published.xlsx,128,2026-07-28,Glen Cleaning Company Ltd,1533.99,Children's Social Care,Cleaning
+T-6.3,7,DG-00401,Over500_2026_P04_-_published.xlsx:129,Over500_2026_P04_-_published.xlsx,129,2026-07-28,Glen Cleaning Company Ltd,1533.99,Children's Social Care,Cleaning
+T-6.3,8,DG-00037,Over500_2026_P02_-_published.xlsx:754,Over500_2026_P02_-_published.xlsx,754,2026-05-13,AERO PROPERTY CONSULTANTS,1280.0,Education & SEND,Consultants
+T-6.3,8,DG-00037,Over500_2026_P02_-_published.xlsx:756,Over500_2026_P02_-_published.xlsx,756,2026-05-13,AERO PROPERTY CONSULTANTS,1280.0,Education & SEND,Consultants
+T-6.3,9,DG-00313,Over500_2026_P02_-_published.xlsx:192,Over500_2026_P02_-_published.xlsx,192,2026-05-22,CONNICK TREE CARE,1133.0,Environment,Grounds Maintenance
+T-6.3,9,DG-00313,Over500_2026_P02_-_published.xlsx:196,Over500_2026_P02_-_published.xlsx,196,2026-05-28,CONNICK TREE CARE,1133.0,Environment,Grounds Maintenance
+T-6.3,10,DG-00345,Over500_2026_P04_-_published.xlsx:15,Over500_2026_P04_-_published.xlsx,15,2026-07-29,EDGE TRAINING AND CONSULTANCY LTD,700.0,Adult Social Care,Training
+T-6.3,10,DG-00345,Over500_2026_P04_-_published.xlsx:548,Over500_2026_P04_-_published.xlsx,548,2026-07-29,EDGE TRAINING AND CONSULTANCY LTD,700.0,Adult Social Care,Professional Fees

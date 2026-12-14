@@ -1,0 +1,31 @@
+test,item,group,row_id,source_file,sheet_row,pay_date,supplier,amount,service,narrative
+T-2.1,1,SW-01037,Over500_2026_P02_-_published.xlsx:709,Over500_2026_P02_-_published.xlsx,709,2026-05-05,VolkerHighways Ltd,311353.42,Environment,Payment to contractor
+T-2.1,1,SW-01037,Over500_2026_P02_-_published.xlsx:711,Over500_2026_P02_-_published.xlsx,711,2026-05-26,VolkerHighways Ltd,200305.25,Environment,Payment to contractor
+T-2.1,1,SW-01037,Over500_2026_P02_-_published.xlsx:702,Over500_2026_P02_-_published.xlsx,702,2026-05-13,VolkerHighways Ltd,195844.36,Environment,Payment to contractor
+T-2.1,2,SW-01036,Over500_2026_P02_-_published.xlsx:473,Over500_2026_P02_-_published.xlsx,473,2026-05-27,SoftwareONE UK Ltd,375697.68,"Transformation, Customer & ICT",IT
+T-2.1,2,SW-01036,Over500_2026_P02_-_published.xlsx:474,Over500_2026_P02_-_published.xlsx,474,2026-05-27,SoftwareONE UK Ltd,85871.04,"Transformation, Customer & ICT",IT
+T-2.1,2,SW-01036,Over500_2026_P02_-_published.xlsx:653,Over500_2026_P02_-_published.xlsx,653,2026-05-27,SoftwareONE UK Ltd,59650.56,"Transformation, Customer & ICT",Subscriptions
+T-2.1,3,SW-00768,Over500_2026_P03_-_published.xlsx:13,Over500_2026_P03_-_published.xlsx,13,2026-06-01,The Better Group Ltd,24088.98,Children's Social Care,Training
+T-2.1,3,SW-00768,Over500_2026_P03_-_published.xlsx:2397,Over500_2026_P03_-_published.xlsx,2397,2026-06-01,The Better Group Ltd,22361.26,Adult Social Care,Payment to contractor
+T-2.1,3,SW-00768,Over500_2026_P02_-_published.xlsx:9,Over500_2026_P02_-_published.xlsx,9,2026-05-28,The Better Group Ltd,20457.43,Adult Social Care,Training
+T-2.1,4,SW-01016,Over500_2026_P04_-_published.xlsx:450,Over500_2026_P04_-_published.xlsx,450,2026-07-08,WEAVAWAY TRAVEL LTD,9615.23,Education & SEND,Transport Hire
+T-2.1,4,SW-01016,Over500_2026_P04_-_published.xlsx:452,Over500_2026_P04_-_published.xlsx,452,2026-07-08,WEAVAWAY TRAVEL LTD,9483.38,Education & SEND,Transport Hire
+T-2.1,4,SW-01016,Over500_2026_P04_-_published.xlsx:183,Over500_2026_P04_-_published.xlsx,183,2026-07-08,WEAVAWAY TRAVEL LTD,8226.54,Education & SEND,Transport Hire
+T-2.1,5,SW-00443,Over500_2026_P02_-_published.xlsx:284,Over500_2026_P02_-_published.xlsx,284,2026-05-28,FD TRAVELS LIMITED T/A SCHOOL EXPRESS,3120.0,Education & SEND,Transport Hire
+T-2.1,5,SW-00443,Over500_2026_P02_-_published.xlsx:424,Over500_2026_P02_-_published.xlsx,424,2026-05-28,FD TRAVELS LIMITED T/A SCHOOL EXPRESS,2940.0,Education & SEND,Transport Hire
+T-2.1,5,SW-00443,Over500_2026_P02_-_published.xlsx:427,Over500_2026_P02_-_published.xlsx,427,2026-05-28,FD TRAVELS LIMITED T/A SCHOOL EXPRESS,2925.0,Education & SEND,Transport Hire
+T-2.1,6,SW-00965,Over500_2026_P04_-_published.xlsx:735,Over500_2026_P04_-_published.xlsx,735,2026-07-13,Roadside Technologies Ltd,21000.0,Environment,Payment to contractor
+T-2.1,6,SW-00965,Over500_2026_P04_-_published.xlsx:733,Over500_2026_P04_-_published.xlsx,733,2026-07-13,Roadside Technologies Ltd,11188.22,Environment,Payment to contractor
+T-2.1,6,SW-00965,Over500_2026_P04_-_published.xlsx:1287,Over500_2026_P04_-_published.xlsx,1287,2026-07-13,Roadside Technologies Ltd,10298.22,Environment,Payment to contractor
+T-2.1,7,SW-00916,Over500_2026_P03_-_published.xlsx:269,Over500_2026_P03_-_published.xlsx,269,2026-06-12,Newbury & District Ltd,14852.0,Environment,Public Transport
+T-2.1,7,SW-00916,Over500_2026_P03_-_published.xlsx:268,Over500_2026_P03_-_published.xlsx,268,2026-06-01,Newbury & District Ltd,13826.61,Environment,Public Transport
+T-2.1,7,SW-00916,Over500_2026_P02_-_published.xlsx:440,Over500_2026_P02_-_published.xlsx,440,2026-05-19,Newbury & District Ltd,12907.01,Environment,Public Transport
+T-2.1,8,SW-00354,Over500_2026_P02_-_published.xlsx:404,Over500_2026_P02_-_published.xlsx,404,2026-05-26,BROADWAY CARS,4015.38,Education & SEND,Transport Hire
+T-2.1,8,SW-00354,Over500_2026_P02_-_published.xlsx:412,Over500_2026_P02_-_published.xlsx,412,2026-05-27,BROADWAY CARS,3900.0,Education & SEND,Transport Hire
+T-2.1,8,SW-00354,Over500_2026_P02_-_published.xlsx:416,Over500_2026_P02_-_published.xlsx,416,2026-05-27,BROADWAY CARS,3900.0,Education & SEND,Transport Hire
+T-2.1,9,SW-00846,Over500_2026_P03_-_published.xlsx:440,Over500_2026_P03_-_published.xlsx,440,2026-06-16,Elior UK PLC,23516.69,Adult Social Care,Catering
+T-2.1,9,SW-00846,Over500_2026_P03_-_published.xlsx:433,Over500_2026_P03_-_published.xlsx,433,2026-06-17,Elior UK PLC,18592.3,Adult Social Care,Catering
+T-2.1,9,SW-00846,Over500_2026_P04_-_published.xlsx:983,Over500_2026_P04_-_published.xlsx,983,2026-07-15,Elior UK PLC,18219.82,Adult Social Care,Catering
+T-2.1,10,SW-00999,Over500_2026_P03_-_published.xlsx:649,Over500_2026_P03_-_published.xlsx,649,2026-06-18,Triple Value Impact,24244.0,Chief Executive,General Expenses
+T-2.1,10,SW-00999,Over500_2026_P03_-_published.xlsx:641,Over500_2026_P03_-_published.xlsx,641,2026-06-17,Triple Value Impact,13275.0,Chief Executive,General Expenses
+T-2.1,10,SW-00999,Over500_2026_P03_-_published.xlsx:2393,Over500_2026_P03_-_published.xlsx,2393,2026-06-17,Triple Value Impact,13110.0,Chief Executive,General Expenses

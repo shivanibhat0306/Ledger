@@ -1,8 +1,8 @@
 # Procurement audit planning: risk register
 
-*Generated 2026-12-11 from `rules.json`, `analytics.json`, `history.json` via `risk-ratings.json`. Status: REVISION 1 for auditor sign-off. Every rating below cites a rule, a named metric or a history item; all figures are inserted from analytics.json by the builder.*
+*Generated 2026-12-13 from `rules.json`, `analytics.json`, `history.json` via `risk-ratings.json`. Status: REVISION 3 for auditor sign-off. Every rating below cites a rule, a named metric or a history item; all figures are inserted from analytics.json by the builder.*
 
-*Revision 1, following auditor comments dated 2026-12-11. Changed: R-6 (amended), R-10 (rejected).*
+*Revision 3, following auditor comments dated 2026-12-13. Changed: R-6 (amended), R-10 (rejected), R-9 (amended).*
 
 **Indicators, not findings.** Every risk describes a pattern in public data or a control to test. Nothing here asserts wrongdoing by the council, a department, an officer or a supplier.
 
@@ -43,12 +43,12 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1�
 |---|---|---|---|---|---|---|---|---|
 | R-2 | Splitting to avoid a threshold | 4 | 3 | 12 | High | Medium - High | yes | yes |
 | R-5 | Spend over the awarded value | 3 | 4 | 12 | High | Medium - High | yes | yes |
+| R-9 | Key Decision and delegated-authority approvals at the higher bands | 3 | 4 | 12 | High | Medium - High | yes | yes |
 | R-1 | Quotes and tenders at the thresholds | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-3 | High-value suppliers without evidence of a compliant award | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-4 | Spend on contracts past their expiry | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-6 | Duplicate payments | 3 | 3 | 9 | High | Medium - High | yes | yes |
 | R-7 | Care and education placements and their exemption | 3 | 3 | 9 | High | Medium - High | yes | yes |
-| R-9 | Key Decision and delegated-authority approvals at the higher bands | 2 | 4 | 8 | High | Medium - High | no | yes |
 | R-8 | Waivers and exceptions | 2 | 3 | 6 | Moderate | Moderate | no | no |
 
 ## Risks
@@ -100,6 +100,31 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1�
 
 **Proposed focus.** For each flagged supplier, compare cumulative payments with the awarded value and test whether any variation or extension was approved before the spend exceeded it.  
 **Sample source:** `outputs/analytics-full/spend-vs-award.csv`
+
+### R-9: Key Decision and delegated-authority approvals at the higher bands
+
+**Theme:** Approval of high-value awards at the right level  
+**Score:** 12 (High; band Medium - High)
+
+**Auditor override.** This score was set by the auditor at the gate (see `outputs/auditor-comments.md`); the justification below quotes the decision and keeps its own citations.
+
+**Risk.** The payment data cannot show whether higher-value contracts were awarded as Key Decisions or by the Executive as the rules require; this risk rests on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].
+
+**Likelihood 3 (Likely).** Auditor at the gate: "likelihood should be 3 as during the team run challenger found out that the split purchase check did find 4 groups of payment to one supplier within 30 days and that would add up to the key decision level"; the split purchases test found 4 general procurement windows at the Key Decision threshold [metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows], against the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].
+
+**Impact 4 (Major; driving column: compliance).** A high-value award made without the Key Decision or Executive approval the rules require [rule:CPR-04] [rule:CPR-63] fits the council's Major compliance descriptor, a high possibility of legal challenge or regulatory intervention [history:scoring_method].
+
+**Evidence.**
+
+- [metric:$.tests.split_purchases.by_threshold.T500000.general_procurement.windows] = **4**, general procurement windows at the Key Decision threshold
+- [rule:CPR-04] clause 4.3 (p.3): "Any contract award with a value over £500,000 is a Key Decision of the Council."
+- [rule:CPR-05] clause 4.4 (p.3): "Where a Service Director does not have delegated authority to enter into a contract, approval in accordance with Appendix A is required before the contract can …"
+- [rule:CPR-62] clause App A row 3 (p.11): "The award of these contracts shall be a Key Decision delegated to the relevant Service Director in consultation with the relevant Portfolio Holder (following re…"
+- [rule:CPR-63] clause App A row 4 (p.11): "Contracts with a value in excess of £2.5million shall require Executive approval, which may be given as below. The Executive shall receive quarterly reports det…"
+- [history:AUD-01] Contract Letting, Reasonable Assurance (audit-completed-work-2024-25-annual.pdf, p.1)
+
+**Proposed focus.** For a sample of the highest-value contracts, test whether the award decision was taken at the level Appendix A requires and recorded as a Key Decision where required.  
+**Sample source:** ``
 
 ### R-1: Quotes and tenders at the thresholds
 
@@ -230,28 +255,6 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1�
 **Proposed focus.** For a sample of placement payments, test whether the reasons for the choice of provider are recorded on the case notes and whether higher-value arrangements were approved by the relevant board.  
 **Sample source:** `outputs/analytics-full/split-purchases-windows.csv`
 
-### R-9: Key Decision and delegated-authority approvals at the higher bands
-
-**Theme:** Approval of high-value awards at the right level  
-**Score:** 8 (High; band Medium - High)
-
-**Risk.** The payment data cannot show whether higher-value contracts were awarded as Key Decisions or by the Executive as the rules require; this risk rests on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].
-
-**Likelihood 2 (Unlikely).** No test in the analytics can see the approval route of an award, so this rule-only risk scores 2 on the approval rules [rule:CPR-04] [rule:CPR-62] [rule:CPR-63].
-
-**Impact 4 (Major; driving column: compliance).** A high-value award made without the Key Decision or Executive approval the rules require [rule:CPR-04] [rule:CPR-63] fits the council's Major compliance descriptor, a high possibility of legal challenge or regulatory intervention [history:scoring_method].
-
-**Evidence.**
-
-- [rule:CPR-04] clause 4.3 (p.3): "Any contract award with a value over £500,000 is a Key Decision of the Council."
-- [rule:CPR-05] clause 4.4 (p.3): "Where a Service Director does not have delegated authority to enter into a contract, approval in accordance with Appendix A is required before the contract can …"
-- [rule:CPR-62] clause App A row 3 (p.11): "The award of these contracts shall be a Key Decision delegated to the relevant Service Director in consultation with the relevant Portfolio Holder (following re…"
-- [rule:CPR-63] clause App A row 4 (p.11): "Contracts with a value in excess of £2.5million shall require Executive approval, which may be given as below. The Executive shall receive quarterly reports det…"
-- [history:AUD-01] Contract Letting, Reasonable Assurance (audit-completed-work-2024-25-annual.pdf, p.1)
-
-**Proposed focus.** For a sample of the highest-value contracts, test whether the award decision was taken at the level Appendix A requires and recorded as a Key Decision where required.  
-**Sample source:** ``
-
 ### R-8: Waivers and exceptions
 
 **Theme:** Waivers of competition and exceptions to the rules  
@@ -284,8 +287,7 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1�
 - Statutory thresholds are null: threshold_goods_services, threshold_works_concession, threshold_light_touch and threshold_relevant are not supplied in rules.json, so the tiers at the statutory Threshold were not tested in threshold clustering or split purchases. They stay null until the auditor supplies them with a source; rules that depend on them (for example CPR-11, CPR-14, CPR-31, CPR-58, CPR-60, CPR-61, CPR-67, CPR-68, CPR-75) are untested.
 - Skipped test: threshold_clustering at the statutory Threshold (null parameter).
 - Skipped test: split_purchases at the statutory Threshold (null parameter).
-- R-8 (waivers and exceptions) and R-9 (Key Decision and delegated-authority approvals) are rule-only: the payment data cannot show a waiver or an approval route, so likelihood is set at 2 by the rubric, not by evidence.
-- R-10 (grants) is scored 3 because the grant count is a population above the lowest quote threshold, not a test of award compliance; no rule in rules.json addresses grants directly (clause 1.6.2, which counts funding or a grant as a contract, was excluded as a definition).
+- R-8 (waivers and exceptions) and R-9 (Key Decision and delegated-authority approvals) are rule-only: the payment data cannot show a waiver or an approval route, so likelihood is set at 2 by the rubric, not by evidence; R-9's likelihood was raised to 3 by the auditor at the gate (an override, not a rubric score).
 - R-6 (duplicate payments): most groups are placement payments, where identical repeated amounts can be regular charges; the financial impact uses the script's potential excess, which is an upper bound, not a confirmed loss.
 - The spend data covers 3 months; annualised estimates are estimates and are never used for scoring.
 - Payments to suppliers published as 'Redacted' (2,015 rows) are excluded from every supplier-level test.
@@ -296,7 +298,7 @@ Council scale from `risk-management-strategy-2024-27.pdf` (p.18): likelihood 1�
 
 ## Auditor decisions
 
-Read from `outputs/auditor-comments.md` dated 2026-12-11. Undecided risks are not listed.
+Read from `outputs/auditor-comments.md` dated 2026-12-13. Undecided risks are not listed.
 
 | ID | Decision | Comment | Applied as |
 |---|---|---|---|
@@ -308,5 +310,5 @@ Read from `outputs/auditor-comments.md` dated 2026-12-11. Undecided risks are no
 | R-6 | amend | update the likelihood to 3 and impact score as 3 both they seem to be high as the money is a maximum, not a loss and there could be some payments that could be actually done twice | amended |
 | R-7 | approve |  | kept as rated |
 | R-8 | approve |  | kept as rated |
-| R-9 | approve |  | kept as rated |
+| R-9 | amend | likelihood should be 3 as during the team run challenger found out that the split purchase check did find 4 groups of payment to one supplier within 30 days and that would add up to the key decision level | amended |
 | R-10 | reject | there are no rules for grants | rejected |
