@@ -33,4 +33,4 @@ VERDICT: READY FOR SIGN-OFF (4/4 checks pass)
 Signed off by: Shivani Bhat
 Date: 2026-12-13
 Decision (sign off / return to the team): sign off
-Comment: I am keeping the R-6's impact score as 3. The reason is th £3.7m is the maximum that could haveeb overpaid and it is no a confirmed lodd. also, many matches are regular placement payments. I did raise the likelihood for R-9 as the challenger found a split purchase that was paid in 4 groups of payment to one supplier withing 30 days that add up to the key decision level. Also, there is no rule in the rulebook that covers the duplicate payments and so R-6 controls cite a loosely realted rule.
+Comment: I am keeping the R-6's impact score as 3. The reason is the £3.7m is the maximum that could have overpaid and it is not a confirmed loss. also, many matches are regular placement payments. I did raise the likelihood for R-9 as the challenger found a split purchase that was paid in 4 groups of payment to one supplier within 30 days that add up to the key decision level. Also, there is no rule in the rulebook that covers the duplicate payments and so R-6 controls cite a loosely related rule.
