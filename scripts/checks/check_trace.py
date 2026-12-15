@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QA check: traceability of the pack.            TODO (YOU) #12
+"""QA check: traceability of the pack.
 
 The other three QA checks are provided. This one is yours, because it is the
 check that holds the whole harness together: it proves that nothing in the
