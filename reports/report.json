@@ -1,9 +1,9 @@
 {
   "assignment": "LEDGER",
   "student": "Shivani Bhat",
-  "video": "",
-  "url": "",
-  "generatedAt": "2026-12-15T09:23:22+00:00",
+  "video": "https://www.loom.com/share/25665863c52a41bc8afe33860a49b88e",
+  "url": "https://ledger-five-bice.vercel.app",
+  "generatedAt": "2026-12-16T06:10:09+00:00",
   "score": {
     "automated": 75,
     "automatedMax": 80,
@@ -807,7 +807,7 @@
   },
   "quality": {
     "project": "Ledger",
-    "checkedAt": "2026-12-15T09:23:22.247Z",
+    "checkedAt": "2026-12-16T06:10:08.712Z",
     "runs": 15,
     "errors": 1,
     "warnings": 2,

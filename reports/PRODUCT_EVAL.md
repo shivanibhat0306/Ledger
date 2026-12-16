@@ -1,9 +1,9 @@
 # Product Evaluation: Ledger
 
 - **Student:** Shivani Bhat
-- **Generated:** 2026-12-15T09:23:22+00:00
-- **Deployed URL:** (not deployed yet)
-- **Video demo:** (not recorded yet)
+- **Generated:** 2026-12-16T06:10:09+00:00
+- **Deployed URL:** https://ledger-five-bice.vercel.app
+- **Video demo:** https://www.loom.com/share/25665863c52a41bc8afe33860a49b88e
 - **Every number below came from a run.** The grader re-derives them from the deployment's /data.
 
 ## Verdict
